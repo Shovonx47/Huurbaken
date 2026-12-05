@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Renders app/global-not-found.tsx for URLs that match no route at all.
+  experimental: {
+    globalNotFound: true,
+  },
   async headers() {
     return [
       {
@@ -21,7 +25,16 @@ const nextConfig: NextConfig = {
           {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
           {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
           {key: 'X-Frame-Options', value: 'DENY'},
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains',
+          },
         ],
+      },
+      {
+        // Immutable, hashed build assets.
+        source: '/_next/static/:path*',
+        headers: [{key: 'Cache-Control', value: 'public, max-age=31536000, immutable'}],
       },
     ];
   },

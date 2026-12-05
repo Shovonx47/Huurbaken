@@ -2,8 +2,8 @@
 
 Huurbaken is a fictional company built for the 24-hour challenge.
 
-It is structured as a Dutch residential buyer (Amsterdam) that acquires rented homes and
-buildings directly from their owners across the Netherlands: no broker, no viewing tours, and a
+It is structured as a German residential buyer (Berlin) that acquires rented homes and
+buildings directly from their owners across Germany: no broker, no viewing tours, and a
 notarised sale with the tenancy in place.
 
 **Current scope.** Full editorial site across all six locales (`nl`, `en`, `de`, `fr`, `it`, `es`): `/`, `/how-it-works`, `/why-huurbaken`, `/faq`, `/about`, `/get-an-offer` (contact-first entry; the multi-step interactive valuation form arrives next), `/privacy`, `/legal-notice`, and internal `/styleguide` (`noindex`).
@@ -146,10 +146,10 @@ No component kit with a recognisable default look: Base UI is headless and every
 
 Every animation and interactive scene builds on a single brand idea: _"the light left on"_. Timing curves live in `src/motion/tokens.ts`.
 
-- **Division of labour**: **GSAP** (`ScrollTrigger`, `SplitText`, `gsap.quickTo`) drives timelines, scroll scrubbing, text line-mask splits, custom pointer tracking, page transitions and the opening sequence; **motion** handles component UI state (`MobileMenu`, `Stat`); **R3F `useFrame` + `maath` damping** drives 3D transforms and uniforms. No element has the same property animated by two libraries.
+- **Division of labour**: **GSAP** (`ScrollTrigger`, `SplitText`, `gsap.quickTo`) drives timelines, scroll scrubbing, text line-mask splits, custom pointer tracking and the opening sequence; routes change instantly with no curtain or wipe; **motion** handles component UI state (`MobileMenu`, `Stat`); **R3F `useFrame` + `maath` damping** drives 3D transforms and uniforms. No element has the same property animated by two libraries.
 - **Quality tiers (`low` / `med` / `high`)**: Determined from WebGL2 support, `saveData`, hardware concurrency, memory, viewport width and `drei` `useDetectGPU`, then stepped down dynamically by `PerformanceMonitor` (or overridden via `?quality=low|med|high`). `low` shows crisp static AVIF/WebP posters and CSS gradients (zero WebGL bundle loaded); `med` renders DPR up to `1.25` without postprocessing; `high` renders DPR up to `1.75` with mipmap `Bloom` and full instance counts.
 - **Context & lifecycle safeguards**: Separate per-scene canvases dynamically import only after `<html data-motion>` settles to `"idle"` + `requestIdleCallback` inside viewport proximity (`IntersectionObserver`), unmount offscreen cleanly (enforced max `2` live WebGL contexts via `context-registry.ts`), pause `frameloop` to `"never"` during intro and route transitions and `"demand"` when hidden, dispose geometries/textures/shaders cleanly on unmount, fall back to static posters on `webglcontextlost`, and restore cleanly on `webglcontextrestored`.
-- **Accessibility & reduced motion**: Honouring both OS `prefers-reduced-motion` and the persistent footer **Reduce motion** toggle (`localStorage`, pre-paint `<head>` script) disables Lenis, the intro, transition wipes, cursor tracking, reveals and 3D canvases.
+- **Accessibility & reduced motion**: Honouring both OS `prefers-reduced-motion` and the persistent footer **Reduce motion** toggle (`localStorage`, pre-paint `<head>` script) disables Lenis, the intro, cursor tracking, reveals and 3D canvases.
 - **Budgets**: `three`, R3F, `drei` and postprocessing live exclusively in lazy chunks (`scripts/capture-posters.mjs` generates <= 90 KB AVIF/WebP posters for instant SSR LCP). Initial route JS remains within ~60 KB gzip of the Phase 2 baseline.
 
 ## Structure
@@ -178,5 +178,5 @@ src/components/     Header, MobileMenu, LanguageSwitcher, LocaleFlag, Footer,
                     BlockReveal, StyleguideMotionLab, JsonLd, transitions/
 src/i18n/           config, routing, raw-navigation, navigation, messages, request, metadata
 src/lib/            nav, site, color, comparison, images, jsonld, rich, utils
-tests/              e2e.spec.ts (Playwright + axe-core + WebGL + transition verification suite)
+tests/              e2e.spec.ts (Playwright + axe-core + WebGL + navigation verification suite)
 ```

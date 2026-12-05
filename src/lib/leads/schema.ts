@@ -22,7 +22,7 @@ export const TIMEFRAME_OPTIONS = [
 
 export const CONTACT_TIME_OPTIONS = ['morning', 'afternoon', 'evening', 'any'] as const;
 
-export const AREA_TIERS = ['amsterdam', 'randstad', 'netherlands'] as const;
+export const AREA_TIERS = ['berlin', 'major_cities', 'germany'] as const;
 export const CONDITION_LEVELS = ['good', 'average', 'needs_work'] as const;
 
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
@@ -32,23 +32,23 @@ export type ContactTimeOption = (typeof CONTACT_TIME_OPTIONS)[number];
 export type AreaTier = (typeof AREA_TIERS)[number];
 export type ConditionLevel = (typeof CONDITION_LEVELS)[number];
 
-/** Normalises a valid Dutch postcode (`1017eg` / `1017  EG`) into `1017 EG`. Returns `null` if invalid. */
-export function normalizeDutchPostcode(raw: string): string | null {
-  const cleaned = raw.trim().toUpperCase().replace(/\s+/g, '');
-  const match = /^([1-9]\d{3})([A-Z]{2})$/.exec(cleaned);
+/** Normalises a valid German Postleitzahl (`10115` / ` 10115 `) into `10115`. Returns `null` if invalid. */
+export function normalizeGermanPostcode(raw: string): string | null {
+  const cleaned = raw.trim().replace(/\s+/g, '');
+  const match = /^(?:0[1-9]|[1-9]\d)\d{3}$/.exec(cleaned);
   if (!match) {
     return null;
   }
-  return `${match[1]} ${match[2]}`;
+  return cleaned;
 }
 
-/** Parses international or Dutch telephone numbers (default region NL) to E.164 format. */
+/** Parses international or German telephone numbers (default region DE) to E.164 format. */
 export function normalizePhoneToE164(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed) {
     return null;
   }
-  const parsed = parsePhoneNumberFromString(trimmed, 'NL');
+  const parsed = parsePhoneNumberFromString(trimmed, 'DE');
   if (!parsed || !parsed.isValid()) {
     return null;
   }
@@ -146,7 +146,7 @@ export const leadFormSchema = z.object({
   postcode: z
     .string({error: () => 'postcodeInvalid'})
     .trim()
-    .refine((val) => normalizeDutchPostcode(val) !== null, {message: 'postcodeInvalid'}),
+    .refine((val) => normalizeGermanPostcode(val) !== null, {message: 'postcodeInvalid'}),
   occupancy: z.enum(OCCUPANCY_OPTIONS, {error: () => 'occupancyRequired'}),
   monthlyRentEur: z
     .string()
@@ -229,7 +229,7 @@ export type NormalizedLeadSubmission = {
 
 /** Converts Zod-validated input values into canonical DB/email fields. */
 export function normalizeLeadValues(data: ValidatedLeadFormValues): NormalizedLeadSubmission {
-  const postcode = normalizeDutchPostcode(data.postcode);
+  const postcode = normalizeGermanPostcode(data.postcode);
   const phone = normalizePhoneToE164(data.phone);
   const rentCents = parseEuroToCents(data.monthlyRentEur ?? '');
 

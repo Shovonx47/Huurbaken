@@ -51,6 +51,7 @@ export default async function PrivacyPage({params}: PageProps) {
         legalName: COMPANY.legalName,
         street: COMPANY.address.street,
         postalCode: COMPANY.address.postalCode,
+        city: COMPANY.address.city,
         email: COMPANY.privacyEmail,
         phone: COMPANY.phone,
       }),
@@ -64,10 +65,19 @@ export default async function PrivacyPage({params}: PageProps) {
       body: t('sections.retention.body', {months: COMPANY.leadRetentionMonths}),
     },
     {title: t('sections.storage.title'), body: t('sections.storage.body')},
-    {title: t('sections.rights.title'), body: t('sections.rights.body')},
+    {
+      title: t('sections.rights.title'),
+      body: t('sections.rights.body', {
+        authority: COMPANY.dataProtectionAuthority.name,
+        authorityUrl: COMPANY.dataProtectionAuthority.url,
+      }),
+    },
     {
       title: t('sections.contact.title'),
-      body: t('sections.contact.body', {email: COMPANY.privacyEmail}),
+      body: t('sections.contact.body', {
+        email: COMPANY.privacyEmail,
+        city: COMPANY.address.city,
+      }),
     },
   ];
 

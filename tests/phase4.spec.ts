@@ -108,8 +108,8 @@ test.describe('Lead form happy path in all six locales', () => {
         locale,
         {
           email,
-          city: 'Amsterdam',
-          postcode: '1017eg',
+          city: 'Berlin',
+          postcode: '10115',
           units: '4',
           rent: '4500',
           message: `Verzoek in ${locale}`,
@@ -127,8 +127,8 @@ test.describe('Lead form happy path in all six locales', () => {
       const row = rows[0];
       expect(row.reference).toBe(reference);
       expect(row.locale).toBe(locale);
-      expect(row.postcode).toBe('1017 EG');
-      expect(row.phone).toBe('+31208943120');
+      expect(row.postcode).toBe('10115');
+      expect(row.phone).toBe('+493023125410');
       expect(row.monthly_rent_cents).toBe(450_000);
       expect(row.units).toBe(4);
       expect(row.property_type).toBe('single_apartment');
@@ -161,8 +161,8 @@ test.describe('Validation, focus management and inert input', () => {
 
     await page.locator('#lead-propertyType-0').check();
     await page.locator('#lead-units').fill('4');
-    await page.locator('#lead-postcode').fill('1017eg');
-    await page.locator('#lead-city').fill('Amsterdam');
+    await page.locator('#lead-postcode').fill('10115');
+    await page.locator('#lead-city').fill('Berlin');
     await page.locator('#lead-occupancy-0').check();
     await pressNext(page, 'de');
 
@@ -179,12 +179,31 @@ test.describe('Validation, focus management and inert input', () => {
     await expect(summary).toContainText(messages.leadForm.errors.consentRequired);
   });
 
+  test('accepts only five-digit German postcodes and rejects Dutch formats', async ({page}) => {
+    await setClientIp(page, uniqueIp(11));
+    await openForm(page, 'de');
+    await page.locator('#lead-propertyType-0').check();
+    await page.locator('#lead-units').fill('4');
+    await page.locator('#lead-city').fill('Berlin');
+    await page.locator('#lead-occupancy-0').check();
+
+    for (const invalid of ['1234', 'ABCDE', '123456', '1017 EG', '00000']) {
+      await page.locator('#lead-postcode').fill(invalid);
+      await pressNext(page, 'de');
+      await expect(page.locator('#lead-postcode-error')).toBeVisible();
+    }
+
+    await page.locator('#lead-postcode').fill('10115');
+    await pressNext(page, 'de');
+    await expect(page.locator('#lead-monthlyRentEur')).toBeVisible();
+  });
+
   test('keeps markup in text fields inert on the page, in storage and in the emails', async ({
     page,
   }) => {
     await setClientIp(page, uniqueIp(11));
     const email = `inert-${Date.now()}@example.invalid`;
-    const payload = '<b>Amsterdam</b><script>window.__xss = true</script>';
+    const payload = '<b>Berlin</b><script>window.__xss = true</script>';
     await openForm(page, 'en');
     await completeForm(page, 'en', {email, city: payload, name: payload, message: payload});
     const reference = await waitForThankYou(page);
@@ -219,15 +238,15 @@ test.describe('Validation, focus management and inert input', () => {
     await openForm(page, 'nl');
     await page.locator('#lead-propertyType-0').check();
     await page.locator('#lead-units').fill('2');
-    await page.locator('#lead-postcode').fill('1017eg');
-    await page.locator('#lead-city').fill('Amsterdam');
+    await page.locator('#lead-postcode').fill('10115');
+    await page.locator('#lead-city').fill('Berlin');
     await page.locator('#lead-occupancy-0').check();
     await pressNext(page, 'nl');
     await page.locator('#lead-monthlyRentEur').fill('2200');
     await pressNext(page, 'nl');
     await page.locator('#lead-name').fill('Snel Test');
     await page.locator('#lead-email').fill(email);
-    await page.locator('#lead-phone').fill('020 894 3120');
+    await page.locator('#lead-phone').fill('030 23125 410');
     await page.locator('#lead-consent').check();
     await waitForTurnstile(page);
     await pressSubmit(page, 'nl');
@@ -436,7 +455,7 @@ test.describe('Captured email content', () => {
     await setClientIp(page, uniqueIp(20));
     const email = `mail-${Date.now()}@example.invalid`;
     await openForm(page, 'en');
-    await completeForm(page, 'en', {email, name: 'Ada Lovelace', city: 'Amsterdam'});
+    await completeForm(page, 'en', {email, name: 'Ada Lovelace', city: 'Berlin'});
     const reference = await waitForThankYou(page);
     const emails = await waitForEmailsFor(reference);
     const notification = emails.find((mail) => mail.kind === 'notification');
@@ -496,8 +515,8 @@ test.describe('Draft, keyboard and accessibility', () => {
     await openForm(page, 'en');
     await page.locator('#lead-propertyType-0').check();
     await page.locator('#lead-units').fill('7');
-    await page.locator('#lead-postcode').fill('1017eg');
-    await page.locator('#lead-city').fill('Amsterdam');
+    await page.locator('#lead-postcode').fill('10115');
+    await page.locator('#lead-city').fill('Berlin');
     await page.locator('#lead-occupancy-0').check();
     await pressNext(page, 'en');
     await expect(page.locator('#lead-monthlyRentEur')).toBeVisible();
@@ -505,14 +524,14 @@ test.describe('Draft, keyboard and accessibility', () => {
     await page.reload({waitUntil: 'load'});
     await expect(page.locator('#lead-monthlyRentEur')).toBeVisible();
     await pressBack(page, 'en');
-    await expect(page.locator('#lead-city')).toHaveValue('Amsterdam');
+    await expect(page.locator('#lead-city')).toHaveValue('Berlin');
     await expect(page.locator('#lead-units')).toHaveValue('7');
 
     await page.getByRole('button', {name: /language/i}).click();
     await page.getByRole('menuitem', {name: /Deutsch/i}).click();
     await page.waitForURL('**/de/get-an-offer');
     await page.locator('#lead-city').waitFor({state: 'visible'});
-    await expect(page.locator('#lead-city')).toHaveValue('Amsterdam');
+    await expect(page.locator('#lead-city')).toHaveValue('Berlin');
     await expect(page.locator('#lead-units')).toHaveValue('7');
   });
 
@@ -528,9 +547,9 @@ test.describe('Draft, keyboard and accessibility', () => {
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-units')).toBe(true);
     await page.keyboard.type('4');
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-postcode')).toBe(true);
-    await page.keyboard.type('1017eg');
+    await page.keyboard.type('10115');
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-city')).toBe(true);
-    await page.keyboard.type('Amsterdam');
+    await page.keyboard.type('Berlin');
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-occupancy-0')).toBe(true);
     await page.keyboard.press('Space');
     expect(
@@ -556,7 +575,7 @@ test.describe('Draft, keyboard and accessibility', () => {
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-email')).toBe(true);
     await page.keyboard.type(email);
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-phone')).toBe(true);
-    await page.keyboard.type('020 894 3120');
+    await page.keyboard.type('030 23125 410');
     expect(await tabUntil(page, () => document.activeElement?.id === 'lead-consent')).toBe(true);
     await page.keyboard.press('Space');
     await waitForTurnstile(page);
@@ -581,8 +600,8 @@ test.describe('Draft, keyboard and accessibility', () => {
 
     await page.locator('#lead-propertyType-0').check();
     await page.locator('#lead-units').fill('3');
-    await page.locator('#lead-postcode').fill('1017eg');
-    await page.locator('#lead-city').fill('Amsterdam');
+    await page.locator('#lead-postcode').fill('10115');
+    await page.locator('#lead-city').fill('Berlin');
     await page.locator('#lead-occupancy-0').check();
     await pressNext(page, 'de');
     await expectNoSeriousAxe(page, 'step 2');
@@ -590,7 +609,7 @@ test.describe('Draft, keyboard and accessibility', () => {
     await page.locator('#lead-name').waitFor({state: 'visible'});
     await page.locator('#lead-name').fill('Axe Test');
     await page.locator('#lead-email').fill(`axe-${Date.now()}@example.invalid`);
-    await page.locator('#lead-phone').fill('020 894 3120');
+    await page.locator('#lead-phone').fill('030 23125 410');
     await waitForTurnstile(page);
     await expectNoSeriousAxe(page, 'step 3');
 
@@ -607,8 +626,8 @@ test.describe('Draft, keyboard and accessibility', () => {
     expect(await page.evaluate(() => document.documentElement.dataset.reducedMotion)).toBe('true');
     await page.locator('#lead-propertyType-0').check();
     await page.locator('#lead-units').fill('2');
-    await page.locator('#lead-postcode').fill('1017eg');
-    await page.locator('#lead-city').fill('Amsterdam');
+    await page.locator('#lead-postcode').fill('10115');
+    await page.locator('#lead-city').fill('Berlin');
     await page.locator('#lead-occupancy-0').check();
     await pressNext(page, 'en');
     await expect(page.locator('#lead-monthlyRentEur')).toBeVisible();

@@ -20,10 +20,15 @@ export function buildOrganizationJsonLd(description: string): WithContext<Organi
     name: COMPANY.brandName,
     legalName: COMPANY.legalName,
     url: SITE.url,
+    logo: new URL('/icons/icon-512.png', SITE.url).toString(),
     email: COMPANY.email,
     telephone: COMPANY.phone,
     foundingDate: String(COMPANY.foundedYear),
     vatID: COMPANY.vatId,
+    areaServed: {
+      '@type': 'Country',
+      name: 'Germany',
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: COMPANY.address.street,

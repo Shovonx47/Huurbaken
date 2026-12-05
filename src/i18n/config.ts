@@ -123,7 +123,7 @@ export const PATHNAMES = Object.fromEntries(
 ) as { [P in RoutePath]: Record<Locale, string> };
 
 /** All dates, times and relative labels are rendered in Dutch time. */
-export const TIME_ZONE = 'Europe/Amsterdam';
+export const TIME_ZONE = 'Europe/Berlin';
 
 type NumberFormats = Record<string, Intl.NumberFormatOptions>;
 type DateTimeFormats = Record<string, Intl.DateTimeFormatOptions>;

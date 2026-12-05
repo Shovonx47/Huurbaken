@@ -159,13 +159,13 @@ export async function completeForm(
   const mountedAt = options.mountedAt ?? Date.now();
   const values = {
     units: draft.units ?? '4',
-    city: draft.city ?? 'Amsterdam',
-    postcode: draft.postcode ?? '1017eg',
+    city: draft.city ?? 'Berlin',
+    postcode: draft.postcode ?? '10115',
     rent: draft.rent ?? '4500',
     message: draft.message ?? 'Ik wil graag een bod ontvangen.',
-    name: draft.name ?? 'Sanne de Vries',
+    name: draft.name ?? 'Lena Hoffmann',
     email: draft.email ?? `lead-${Date.now()}@example.invalid`,
-    phone: draft.phone ?? '020 894 3120',
+    phone: draft.phone ?? '030 23125 410',
     consent: draft.consent ?? true,
   };
 

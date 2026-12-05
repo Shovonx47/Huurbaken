@@ -15,6 +15,15 @@ const eslintConfig = defineConfig([
     'node_modules/**',
   ]),
   {
+    // The root error and 404 boundaries render outside the locale router and
+    // every provider, so they cannot use the locale-aware Link. Plain anchors
+    // are the only navigation primitive available there.
+    files: ['src/app/global-error.tsx', 'src/app/global-not-found.tsx'],
+    rules: {
+      '@next/next/no-html-link-for-pages': 'off',
+    },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     plugins: {i18next},
     rules: {

@@ -41,6 +41,8 @@ const serverSchema = {
 };
 
 const clientSchema = {
+  // Optional canonical origin; never required, so a missing value cannot fail a build.
+  NEXT_PUBLIC_SITE_URL: optionalTrimmed,
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalTrimmed,
   NEXT_PUBLIC_WHATSAPP_NUMBER: optionalTrimmed,
   NEXT_PUBLIC_GTM_ID: optionalTrimmed,
@@ -70,6 +72,7 @@ export type ValidatedServerEnv = {
   leadWebhookSecret?: string;
   whatsappNumber?: string;
   gtmId?: string;
+  siteUrl?: string;
 };
 
 export type ServerEnvResult =
@@ -104,6 +107,7 @@ export function getServerEnv(): ServerEnvResult {
       server: serverSchema,
       client: clientSchema,
       experimental__runtimeEnv: {
+        NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
         NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
         NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
         NEXT_PUBLIC_GTM_ID: process.env.NEXT_PUBLIC_GTM_ID,
@@ -168,10 +172,10 @@ export function getServerEnv(): ServerEnvResult {
       smtpHost: rawEnv.SMTP_HOST ?? 'localhost',
       smtpPort: rawEnv.SMTP_PORT ?? 465,
       smtpSecure: rawEnv.SMTP_SECURE,
-      smtpUser: rawEnv.SMTP_USER ?? 'capture@huurbaken.nl',
+      smtpUser: rawEnv.SMTP_USER ?? 'capture@huurbaken.de',
       smtpPass: rawEnv.SMTP_PASS ?? '',
-      leadFromEmail: rawEnv.LEAD_FROM_EMAIL ?? rawEnv.SMTP_USER ?? 'hallo@huurbaken.nl',
-      leadNotifyEmail: rawEnv.LEAD_NOTIFY_EMAIL ?? 'hallo@huurbaken.nl',
+      leadFromEmail: rawEnv.LEAD_FROM_EMAIL ?? rawEnv.SMTP_USER ?? 'hallo@huurbaken.de',
+      leadNotifyEmail: rawEnv.LEAD_NOTIFY_EMAIL ?? 'hallo@huurbaken.de',
       sendConfirmationEmail: rawEnv.SEND_CONFIRMATION_EMAIL,
       emailTransport: rawEnv.EMAIL_TRANSPORT,
       leadStorage: rawEnv.LEAD_STORAGE,
@@ -187,6 +191,7 @@ export function getServerEnv(): ServerEnvResult {
       leadWebhookSecret: rawEnv.LEAD_WEBHOOK_SECRET,
       whatsappNumber: rawEnv.NEXT_PUBLIC_WHATSAPP_NUMBER,
       gtmId: rawEnv.NEXT_PUBLIC_GTM_ID,
+      siteUrl: rawEnv.NEXT_PUBLIC_SITE_URL,
     },
   };
 }

@@ -191,13 +191,19 @@ function walkFiles(dir: string): string[] {
   return results;
 }
 
-function scanTreeForGmbh() {
-  for (const root of ['src', 'messages', 'docs']) {
+function scanTreeForEntityNames() {
+  for (const root of ['src', 'messages', 'docs', 'scripts']) {
     const dir = join(process.cwd(), root);
     for (const file of walkFiles(dir)) {
+      if (file.replace(/\\/g, '/').endsWith('scripts/check-i18n.ts')) continue;
       const content = readFileSync(file, 'utf8');
-      if (/\bGmbH\b/i.test(content)) {
-        errors.push(`Forbidden "GmbH" reference found in ${file}`);
+      if (/\bB\.\s?V\./.test(content)) {
+        errors.push(`Forbidden "B.V." reference found in ${file}`);
+      }
+      // The German legal form belongs to company.ts and documentation, never to message copy.
+      const isCompanySource = file.replace(/\\/g, '/').endsWith('src/content/company.ts');
+      if (!isCompanySource && file.includes(`${join('messages', '')}`) && /\bGmbH\b/.test(content)) {
+        errors.push(`Forbidden "GmbH" reference found in ${file}; use {legalName}`);
       }
     }
   }
@@ -255,43 +261,43 @@ function checkContentRules(
     }
   }
 
-  // Enforce Dutch entity/legal migration: reject stale German brand or statute references.
-  const staleGermanPatterns: readonly {label: string; pattern: RegExp}[] = [
-    {label: 'BGB statute', pattern: /\bBGB\b/},
-    {label: 'DDG statute', pattern: /\bDDG\b/},
-    {label: 'HRB / Amtsgericht register', pattern: /\b(?:HRB|Amtsgericht)\b/i},
-    {label: 'Nettokaltmiete term', pattern: /\bNettokaltmiete\b/i},
-    {label: 'Berlin city reference', pattern: /\b(?:Berlin|Berlijn|Berlino|Berlín)\b/i},
-    {label: 'German legal entity GmbH', pattern: /\bGmbH\b/i},
-    {label: 'Charlottenburg register', pattern: /\bCharlottenburg\b/i},
-    {label: 'Linienstraße address', pattern: /\bLinienstra(?:ß|ss)e\b/i},
-    {label: 'huurbaken.de domain', pattern: /\bhuurbaken\.de\b/i},
-    {label: 'Wilmersdorf reference', pattern: /\bWilmersdorf\b/i},
-    {label: '+49 phone prefix', pattern: /\+49\b/},
+  // Enforce the German entity/legal migration: reject the Dutch company and law references.
+  const staleDutchPatterns: readonly {label: string; pattern: RegExp}[] = [
+    {label: 'Dutch legal entity B.V.', pattern: /\bB\.\s?V\./i},
+    {label: 'KvK register', pattern: /\bKvK\b/},
+    {label: 'BTW / btw tax', pattern: /\bbtw\b/i},
+    {label: 'AVG privacy law', pattern: /\bAVG\b/},
+    {label: 'Autoriteit Persoonsgegevens', pattern: /Autoriteit\s+Persoonsgegevens/i},
+    {label: 'Dutch Civil Code BW', pattern: /\bBW\b/},
+    {label: 'koop breekt geen huur', pattern: /koop\s+breekt\s+geen\s+huur/i},
+    {label: '+31 phone prefix', pattern: /\+31\b/},
+    {label: 'huurbaken.nl domain', pattern: /\bhuurbaken\.nl\b/i},
+    {label: 'Amsterdam reference', pattern: /\b(?:Amsterdam|Amsterdamse)\b/},
+    {label: 'Randstad reference', pattern: /\bRandstad\b/},
+    {label: 'Netherlands as company location', pattern: /\b(?:Nederland|Netherlands|Pays-Bas|Paesi Bassi|Países Bajos|Niederlande)\b/i},
+    {label: 'Dutch-law article 7:226', pattern: /\b7:226\b/},
   ];
-  for (const {label, pattern} of staleGermanPatterns) {
+  for (const {label, pattern} of staleDutchPatterns) {
     if (pattern.test(value)) {
-      errors.push(`${locale}: "${key}" contains outdated non-Dutch reference (${label})`);
+      errors.push(`${locale}: "${key}" contains outdated Dutch reference (${label})`);
     }
   }
 
-  // Fail if "B.V." appears in any message outside the legal and privacy namespaces.
-  const inLegalOrPrivacy = key.startsWith('legalNotice.') || key.startsWith('privacy.');
-  if (!inLegalOrPrivacy && /\bB\.?\s?V\./i.test(value)) {
-    errors.push(
-      `${locale}: "${key}" contains "B.V." outside the legalNotice and privacy namespaces`,
-    );
+  // German statute citations carry non-breaking spaces after § and before the code.
+  for (const {code} of [{code: 'BGB'}, {code: 'DDG'}, {code: 'UStG'}, {code: 'MStV'}, {code: 'TDDDG'}]) {
+    const loose = new RegExp(`§[\\s\u00a0][^§\\n]{0,12}?${code}`, 'g');
+    for (const match of value.matchAll(loose)) {
+      if (!match[0].includes('\u00a0')) {
+        errors.push(
+          `${locale}: "${key}" cites ${code} without non-breaking spaces ("§\\u00a0<nr>\\u00a0${code}")`,
+        );
+      }
+    }
   }
 
-  // Ensure statutory article citation uses non-breaking spaces if mentioned explicitly.
-  for (const match of value.matchAll(/\bBW\b/g)) {
-    const windowStart = Math.max(0, (match.index ?? 0) - 24);
-    const snippet = value.slice(windowStart, (match.index ?? 0) + 2);
-    if (!/art\.\u00a0\d+:\d+\u00a0BW$/.test(snippet)) {
-      errors.push(
-        `${locale}: "${key}" mentions BW without exact "art.\\u00a0<nr>\\u00a0BW" citation`,
-      );
-    }
+  // Fail if "GmbH" is typed into message copy; it must arrive through {legalName}.
+  if (/\bGmbH\b/.test(value)) {
+    errors.push(`${locale}: "${key}" types "GmbH"; use {legalName} from company.ts`);
   }
 
   // Fail on hardcoded digits or unformatted % / currency literals unless allow-listed.
@@ -434,7 +440,7 @@ function main() {
     `i18n:check: ${LOCALES.length} locales x ${reference.size} keys, reference messages/${REFERENCE_LOCALE}.json`,
   );
 
-  scanTreeForGmbh();
+  scanTreeForEntityNames();
   report();
 }
 

@@ -2,6 +2,7 @@
   "name": "huurbaken",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@10",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -10,10 +11,17 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "i18n:check": "tsx scripts/check-i18n.ts",
+    "seo:check": "tsx scripts/check-seo.ts",
+    "og:generate": "node scripts/generate-og.mjs",
+    "check:secrets": "tsx scripts/check-secrets.ts",
     "supabase:check": "tsx scripts/check-supabase.ts",
     "smtp:test": "tsx scripts/test-smtp.ts",
     "prebuild": "npm run lint && npm run typecheck && npm run i18n:check",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:cross-browser": "playwright test --config=playwright.cross-browser.config.ts"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -59,7 +67,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9.39.5",
     "eslint-config-next": "16.5.0",
     "eslint-plugin-i18next": "^6.1.5",
     "prettier": "^3.10.2",

@@ -72,10 +72,7 @@ export default async function ThankYouPage({params, searchParams}: PageProps) {
         min: COMPANY.closingWeeks.min,
         max: COMPANY.closingWeeks.max,
       }),
-      body: t('steps.s3.body', {
-        min: COMPANY.closingWeeks.min,
-        max: COMPANY.closingWeeks.max,
-      }),
+      body: t('steps.s3.body', {name: COMPANY.brandName}),
     },
   ];
 

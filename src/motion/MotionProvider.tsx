@@ -2,7 +2,7 @@
 
 import Lenis from 'lenis';
 import {MotionConfig} from 'motion/react';
-import {useLocale, useTranslations} from 'next-intl';
+import {useTranslations} from 'next-intl';
 import {
   createContext,
   useCallback,
@@ -18,11 +18,7 @@ import {
 import {CustomCursor} from '@/components/transitions/CustomCursor';
 import {LoadingIntro} from '@/components/transitions/LoadingIntro';
 import {ScrollProgressBar} from '@/components/transitions/ScrollProgressBar';
-import {
-  TransitionOverlay,
-  type TransitionOverlayHandle,
-} from '@/components/transitions/TransitionOverlay';
-import {ROUTES, type Locale, type RouteKey} from '@/i18n/config';
+import {ROUTES, type RouteKey} from '@/i18n/config';
 import {usePathname as useRawPathname} from '@/i18n/raw-navigation';
 import {ensureGsapRegistered, gsap, ScrollTrigger} from '@/motion/gsap-setup';
 import {reportSceneProgress} from '@/motion/loading-bus';
@@ -31,7 +27,6 @@ import {
   readStoredReducedMotion,
   writeStoredReducedMotion,
 } from '@/motion/reduced-motion';
-import {MOTION_DURATION} from '@/motion/tokens';
 import {
   detectInitialQualityTier,
   hasSaveDataEnabled,
@@ -92,64 +87,6 @@ export function routePathToKey(pathname: string): RouteKey {
   return 'home';
 }
 
-/**
- * Waits ONLY for a new route's primary above-the-fold LCP image or poster to decode
- * after DOM commit, bounded cleanly by `Promise.race` with `timeoutMs` (700 ms max).
- * Never waits for WebGL scenes, lazy 3D chunks, offscreen images, or the loading bus.
- */
-function waitForLcpPosterOrImage(timeoutMs = MOTION_DURATION.lcpDecodeTimeoutMs): Promise<void> {
-  return new Promise((resolve) => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      resolve();
-    };
-
-    const capTimer = window.setTimeout(finish, timeoutMs);
-
-    requestAnimationFrame(() => {
-      if (settled) return;
-      const primaryImg = document.querySelector<HTMLImageElement>(
-        'main img[fetchpriority="high"], main section:first-of-type img, main img',
-      );
-      if (!primaryImg || primaryImg.complete || typeof primaryImg.decode !== 'function') {
-        window.clearTimeout(capTimer);
-        finish();
-        return;
-      }
-
-      Promise.race([
-        primaryImg.decode().catch(() => undefined),
-        new Promise<void>((r) => window.setTimeout(r, timeoutMs)),
-      ]).finally(() => {
-        window.clearTimeout(capTimer);
-        finish();
-      });
-    });
-  });
-}
-
-type NavTraceEntry = {
-  from: string;
-  to: string;
-  exitStartMs: number;
-  routerPushMs?: number;
-  routeCommittedMs?: number;
-  posterDecodedMs?: number;
-  enterStartMs?: number;
-  enterEndMs?: number;
-  watchdogFired?: boolean;
-};
-
-const NAV_ARRIVAL_KEY = 'huurbaken-nav-arrival';
-
-type TraceWindow = Window & {
-  __hbNavTraces?: NavTraceEntry[];
-  __hbActiveTrace?: NavTraceEntry;
-  __hbGsapDebug?: () => unknown;
-};
-
 function focusMainHeading() {
   const h1 = document.querySelector('main h1, h1');
   if (h1 instanceof HTMLElement) {
@@ -161,7 +98,6 @@ function focusMainHeading() {
 }
 
 export function MotionProvider({children}: {children: ReactNode}) {
-  const locale = useLocale() as Locale;
   const pathname = useRawPathname();
   const tTitles = useTranslations('motion.routeTitles');
   const tMotion = useTranslations('motion');
@@ -176,20 +112,9 @@ export function MotionProvider({children}: {children: ReactNode}) {
   const [introActive, setIntroActive] = useState(false);
   const [introRunId, setIntroRunId] = useState(0);
   const [introCompletedVersion, setIntroCompletedVersion] = useState(0);
-  const [transitionMode, setTransitionMode] = useState<'idle' | 'route' | 'language'>('idle');
-  const [transitionTitle, setTransitionTitle] = useState('');
   const [announcement, setAnnouncement] = useState('');
 
   const lenisRef = useRef<Lenis | null>(null);
-  const overlayRef = useRef<TransitionOverlayHandle | null>(null);
-  const navTokenRef = useRef(0);
-  const pendingNavRef = useRef<{
-    token: number;
-    isLanguageSwitch: boolean;
-    routeKey: RouteKey;
-  } | null>(null);
-  const watchdogRef = useRef<number | null>(null);
-  const popstateRef = useRef(false);
   const initialMountRef = useRef(true);
 
   const reducedMotion = userReducedMotion ?? osReduced;
@@ -262,7 +187,6 @@ export function MotionProvider({children}: {children: ReactNode}) {
     writeStoredReducedMotion(next);
     if (next) {
       setIntroActive(false);
-      setTransitionMode('idle');
       setMotionState('idle');
     }
   }, []);
@@ -275,25 +199,9 @@ export function MotionProvider({children}: {children: ReactNode}) {
     });
   }, []);
 
-  // Keep <html data-motion="..."> and <html data-reduced-motion="..."> synchronized for checks.
   useEffect(() => {
     document.documentElement.dataset.motion = showIntro ? 'intro' : motionState;
-    (window as TraceWindow).__hbGsapDebug = () => ({
-      tickerFrame: gsap.ticker.frame,
-      tickerTime: +gsap.ticker.time.toFixed(3),
-      globalTime: +gsap.globalTimeline.time().toFixed(3),
-      globalPaused: gsap.globalTimeline.paused(),
-      childrenCount: gsap.globalTimeline.getChildren(false, true, true).length,
-      listenersCount: (gsap.ticker as unknown as {_listeners?: unknown[]})._listeners?.length ?? -1,
-      listenersNames: (
-        (gsap.ticker as unknown as {_listeners?: Array<{name?: string; toString?: () => string}>})
-          ._listeners ?? []
-      ).map((fn) => fn.name || String(fn).slice(0, 60)),
-      qualityTier,
-      motionState,
-      showIntro,
-    });
-  }, [motionState, showIntro, qualityTier]);
+  }, [motionState, showIntro]);
 
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = reducedMotion ? 'true' : 'false';
@@ -333,14 +241,6 @@ export function MotionProvider({children}: {children: ReactNode}) {
     };
   }, [reducedMotion]);
 
-  useEffect(() => {
-    const onPopState = () => {
-      popstateRef.current = true;
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
   const stopScroll = useCallback(() => {
     lenisRef.current?.stop();
   }, []);
@@ -357,191 +257,23 @@ export function MotionProvider({children}: {children: ReactNode}) {
     }
   }, []);
 
-  const clearWatchdog = useCallback(() => {
-    if (watchdogRef.current !== null) {
-      window.clearTimeout(watchdogRef.current);
-      watchdogRef.current = null;
-    }
-  }, []);
-
-  // Commit phase when pathname/locale updates after navigation, cross-locale mount, or back/forward.
+  // After an internal navigation commits: reset scroll, announce and focus the new heading.
   useEffect(() => {
-    const routeKey = routePathToKey(pathname);
-    const resolvedTitle = tTitles(routeKey);
-
     if (initialMountRef.current) {
       initialMountRef.current = false;
-      let arrival: {isLanguageSwitch?: boolean} | null = null;
-      try {
-        const raw = window.sessionStorage.getItem(NAV_ARRIVAL_KEY);
-        if (raw) {
-          window.sessionStorage.removeItem(NAV_ARRIVAL_KEY);
-          arrival = JSON.parse(raw) as {isLanguageSwitch?: boolean};
-        }
-      } catch {
-        arrival = null;
-      }
-
-      if (arrival) {
-        const finishCrossLocaleMount = async () => {
-          scrollToTop();
-          if (!reducedMotion && overlayRef.current && arrival.isLanguageSwitch) {
-            setTransitionMode('language');
-            setMotionState('transition');
-            document.documentElement.dataset.motion = 'transition';
-            await overlayRef.current.playLanguageCrossfadeIn();
-          }
-          document.documentElement.dataset.motion = 'idle';
-          setTransitionMode('idle');
-          setMotionState('idle');
-          setAnnouncement(tMotion('announceRoute', {title: resolvedTitle}));
-          focusMainHeading();
-          ScrollTrigger.refresh();
-        };
-        void finishCrossLocaleMount();
-      }
       return;
     }
 
-    const pending = pendingNavRef.current;
+    const routeKey = routePathToKey(pathname);
+    scrollToTop();
+    setAnnouncement(tMotion('announceRoute', {title: tTitles(routeKey)}));
+    focusMainHeading();
+    ScrollTrigger.refresh();
+  }, [pathname, scrollToTop, tTitles, tMotion]);
 
-    if (pending && pending.token === navTokenRef.current) {
-      pendingNavRef.current = null;
-      clearWatchdog();
-
-      if (reducedMotion) {
-        queueMicrotask(() => {
-          scrollToTop();
-          overlayRef.current?.cancelAndClear();
-          document.documentElement.dataset.motion = 'idle';
-          setTransitionMode('idle');
-          setMotionState('idle');
-          setAnnouncement(tMotion('announceRoute', {title: resolvedTitle}));
-          focusMainHeading();
-          ScrollTrigger.refresh();
-        });
-        return;
-      }
-
-      const finishRouteArrival = async () => {
-        const trace = (window as TraceWindow).__hbActiveTrace;
-        if (trace) {
-          trace.routeCommittedMs = +(performance.now() - trace.exitStartMs).toFixed(1);
-        }
-        scrollToTop();
-        await waitForLcpPosterOrImage(MOTION_DURATION.lcpDecodeTimeoutMs);
-        const nowAfterDecode = performance.now();
-        if (trace) {
-          trace.posterDecodedMs = +(nowAfterDecode - trace.exitStartMs).toFixed(1);
-          trace.enterStartMs = trace.posterDecodedMs;
-        }
-
-        if (overlayRef.current) {
-          if (pending.isLanguageSwitch) {
-            await overlayRef.current.playLanguageCrossfadeIn();
-          } else {
-            await overlayRef.current.playRouteEnter();
-          }
-        }
-
-        if (trace) {
-          trace.enterEndMs = +(performance.now() - trace.exitStartMs).toFixed(1);
-          (window as TraceWindow).__hbActiveTrace = undefined;
-        }
-        document.documentElement.dataset.motion = 'idle';
-        setTransitionMode('idle');
-        setMotionState('idle');
-        setAnnouncement(tMotion('announceRoute', {title: resolvedTitle}));
-        focusMainHeading();
-        ScrollTrigger.refresh();
-      };
-
-      void finishRouteArrival();
-      return;
-    }
-
-    if (popstateRef.current) {
-      popstateRef.current = false;
-      const runPopEnter = async () => {
-        await waitForLcpPosterOrImage(MOTION_DURATION.lcpDecodeTimeoutMs);
-        if (!reducedMotion && overlayRef.current) {
-          document.documentElement.dataset.motion = 'transition';
-          setTransitionMode('language');
-          setMotionState('transition');
-          await overlayRef.current.playLanguageCrossfadeIn();
-        }
-        document.documentElement.dataset.motion = 'idle';
-        setTransitionMode('idle');
-        setMotionState('idle');
-        setAnnouncement(tMotion('announceRoute', {title: resolvedTitle}));
-        focusMainHeading();
-        ScrollTrigger.refresh();
-      };
-      void runPopEnter();
-    }
-  }, [pathname, locale, reducedMotion, clearWatchdog, scrollToTop, tTitles, tMotion]);
-
-  const navigateWithTransition = useCallback(
-    ({routeKey, targetPath, isLanguageSwitch, perform}: NavigateOptions) => {
-      clearWatchdog();
-      const token = navTokenRef.current + 1;
-      navTokenRef.current = token;
-
-      const label = tTitles(routeKey);
-      pendingNavRef.current = {token, isLanguageSwitch, routeKey};
-
-      if (isLanguageSwitch) {
-        try {
-          window.sessionStorage.setItem(NAV_ARRIVAL_KEY, JSON.stringify({isLanguageSwitch: true}));
-        } catch {
-          // Ignore storage restriction
-        }
-      }
-
-      if (reducedMotion || !overlayRef.current) {
-        perform();
-        return;
-      }
-
-      document.documentElement.dataset.motion = 'transition';
-      setTransitionTitle(label);
-      setTransitionMode(isLanguageSwitch ? 'language' : 'route');
-      setMotionState('transition');
-
-      const win = window as TraceWindow;
-      const trace: NavTraceEntry = {
-        from: pathname,
-        to: targetPath,
-        exitStartMs: performance.now(),
-      };
-      win.__hbNavTraces = win.__hbNavTraces ?? [];
-      win.__hbNavTraces.push(trace);
-      win.__hbActiveTrace = trace;
-
-      watchdogRef.current = window.setTimeout(() => {
-        if (navTokenRef.current === token) {
-          console.error('transition watchdog');
-          document.documentElement.dataset.watchdog = 'transition';
-          trace.watchdogFired = true;
-          pendingNavRef.current = null;
-          overlayRef.current?.cancelAndClear();
-          document.documentElement.dataset.motion = 'idle';
-          setTransitionMode('idle');
-          setMotionState('idle');
-        }
-      }, MOTION_DURATION.transitionWatchdogMs);
-
-      trace.routerPushMs = +(performance.now() - trace.exitStartMs).toFixed(1);
-      perform();
-
-      if (isLanguageSwitch) {
-        void overlayRef.current.playLanguageCrossfadeOut();
-      } else {
-        void overlayRef.current.playRouteExit(label);
-      }
-    },
-    [clearWatchdog, pathname, reducedMotion, tTitles],
-  );
+  const navigateWithTransition = useCallback(({perform}: NavigateOptions) => {
+    perform();
+  }, []);
 
   const replayIntro = useCallback(() => {
     if (reducedMotion) return;
@@ -551,31 +283,8 @@ export function MotionProvider({children}: {children: ReactNode}) {
     setIntroActive(true);
   }, [reducedMotion]);
 
-  const previewTransition = useCallback(
-    (kind: 'route' | 'language') => {
-      if (reducedMotion || !overlayRef.current) return;
-      const currentKey = routePathToKey(pathname);
-      const label = tTitles(currentKey);
-      setTransitionTitle(label);
-      setTransitionMode(kind);
-      setMotionState('transition');
-
-      const run = async () => {
-        if (kind === 'language') {
-          await overlayRef.current?.playLanguageCrossfadeOut();
-          await overlayRef.current?.playLanguageCrossfadeIn();
-        } else {
-          await overlayRef.current?.playRouteExit(label);
-          await overlayRef.current?.playRouteEnter();
-        }
-        setTransitionMode('idle');
-        setMotionState('idle');
-      };
-
-      void run();
-    },
-    [pathname, reducedMotion, tTitles],
-  );
+  // Kept as a no-op: the motion lab's route preview buttons no longer animate anything.
+  const previewTransition = useCallback(() => {}, []);
 
   const handleIntroComplete = useCallback(() => {
     document.documentElement.dataset.motion = 'idle';
@@ -633,7 +342,6 @@ export function MotionProvider({children}: {children: ReactNode}) {
         <ScrollProgressBar />
         <CustomCursor />
         {children}
-        <TransitionOverlay handleRef={overlayRef} title={transitionTitle} mode={transitionMode} />
         {showIntro ? (
           <LoadingIntro key={introRunId} active onComplete={handleIntroComplete} />
         ) : null}

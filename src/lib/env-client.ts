@@ -15,11 +15,13 @@ const optionalTrimmed = z
  */
 export const clientEnv = createEnv({
   client: {
+    NEXT_PUBLIC_SITE_URL: optionalTrimmed,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalTrimmed,
     NEXT_PUBLIC_WHATSAPP_NUMBER: optionalTrimmed,
     NEXT_PUBLIC_GTM_ID: optionalTrimmed,
   },
   experimental__runtimeEnv: {
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
     NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
     NEXT_PUBLIC_GTM_ID: process.env.NEXT_PUBLIC_GTM_ID,

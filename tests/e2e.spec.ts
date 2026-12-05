@@ -67,8 +67,11 @@ const BANNED_PUBLIC_PATTERNS: readonly RegExp[] = [
   /\bgame[\s-]?chang(?:ing|er)\b/i,
   /\bcutting[\s-]?edge\b/i,
   /\bwhether\s+you(?:'re|\s+are)\b/i,
-  /\b(?:Berlin|Berlijn|Berlino|Berl[ií]n|Charlottenburg|Wilmersdorf|BGB|GmbH|DDG|Nettokaltmiete)\b/i,
-  /\bhuurbaken\.de\b/i,
+  /\b(?:Amsterdam|Amsterdamse|Randstad|Nederland|Netherlands|KvK|BTW|AVG|Autoriteit\s+Persoonsgegevens)\b/i,
+  /\bB\.\s?V\./,
+  /\+31\b/,
+  /\bhuurbaken\.nl\b/i,
+  /\b\d{4}\s?[A-Z]{2}\b/,
 ];
 
 function localizedUrl(locale: string, path: RoutePath): string {
@@ -161,7 +164,7 @@ test.describe('Full site verification across all 6 locales and 10 routes', () =>
             expect(bodyText, `Banned pattern ${pattern} on ${url}`).not.toMatch(pattern);
           }
 
-          // Legal entity "Huurbaken B.V." must stay strictly on Legal Notice and Privacy pages
+          // The full legal name must stay strictly on Legal Notice and Privacy pages
           if (route !== ROUTES.legalNotice && route !== ROUTES.privacy) {
             expect(
               bodyText,
@@ -171,6 +174,7 @@ test.describe('Full site verification across all 6 locales and 10 routes', () =>
           const footerText = await page.locator('footer').innerText();
           expect(footerText).toContain(`© ${new Date().getFullYear()} ${COMPANY.brandName}`);
           expect(footerText).not.toContain('B.V.');
+          expect(footerText).not.toContain('huurbaken.nl');
 
           // Logo must stay in header/footer only on public pages
           const logoInsideMain = await page
@@ -230,7 +234,8 @@ test.describe('Full site verification across all 6 locales and 10 routes', () =>
           const org = jsonLdBlocks.find((b) => b['@type'] === 'Organization');
           expect(org.name).toBe(COMPANY.brandName);
           expect(org.legalName).toBe(COMPANY.legalName);
-          expect(org.address?.addressCountry).toBe('NL');
+          expect(org.address?.addressCountry).toBe('DE');
+          expect(org.address?.addressLocality).toBe('Berlin');
           expect(org.email).toBe(COMPANY.email);
           expect(org.telephone).toBe(COMPANY.phone);
         } else if (route !== ROUTES.styleguide) {

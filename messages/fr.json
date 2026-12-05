@@ -15,8 +15,9 @@
     "hoursValue": "Du lundi au vendredi, de {open} à {close}",
     "meta": {
       "titleTemplate": "%s | {name}",
-      "defaultTitle": "{name} achète des logements loués directement auprès des propriétaires",
-      "defaultDescription": "{name} achète des logements et des immeubles loués directement auprès de leurs propriétaires : pas d'agence, pas de visites, une vente notariée en {min, number} à {max, number} semaines."
+      "defaultTitle": "{name} achète des logements loués aux propriétaires",
+      "defaultDescription": "{name} achète des logements loués directement auprès de leurs propriétaires : pas d'agence, pas de visites, une vente notariée en {min, number} à {max, number} semaines.",
+      "ogImageAlt": "Huurbaken : vos locataires restent, votre immeuble est vendu."
     },
     "whatsappAction": "Message sur WhatsApp",
     "whatsappPrefill": "Bonjour {name}, je souhaite échanger confidentiellement au sujet d’une offre pour un bien loué.",
@@ -36,11 +37,11 @@
     "about": "À propos"
   },
   "footer": {
-    "tagline": "Nous achetons des logements et des immeubles loués directement auprès de leurs propriétaires. Établis à Amsterdam.",
+    "tagline": "Nous achetons des logements et des immeubles loués directement auprès de leurs propriétaires. Établis à Berlin.",
     "companyTitle": "Entreprise",
     "legalTitle": "Informations légales",
     "addressTitle": "Adresse",
-    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "address": "{name}\n{street}\n{postalCode} Berlin",
     "phoneLabel": "Téléphone",
     "emailLabel": "E-mail",
     "privacy": "Confidentialité",
@@ -49,7 +50,7 @@
     "reduceMotion": "Réduire les animations"
   },
   "home": {
-    "eyebrow": "01 · Acquisition directe · Amsterdam",
+    "eyebrow": "01 · Acquisition directe · Berlin",
     "headline": "Vos locataires restent. Votre immeuble est <em>vendu</em>.",
     "lead": "{name} achète des logements et des immeubles loués directement au propriétaire. Une première offre sous {hours, number} heures, un notaire à la date de votre choix.",
     "secondaryCta": "Découvrir notre méthode",
@@ -87,12 +88,12 @@
         "s2": {
           "number": "Étape 02",
           "title": "Offre sous {hours, number} heures",
-          "summary": "Sous {hours, number} heures, nous vous rappelons avec une première estimation fondée sur le loyer nu (kale huur), l’état technique et les baux en cours."
+          "summary": "Sous {hours, number} heures, nous vous rappelons avec une première estimation fondée sur le loyer nu (Nettokaltmiete), l’état technique et les baux en cours."
         },
         "s3": {
           "number": "Étape 03",
           "title": "Signature notariée à votre date",
-          "summary": "Après une brève visite et l’étude du contrat de bail, nous signons en {min, number} à {max, number} semaines chez le notaire de votre choix. {name} paie les frais de notaire et de Kadaster."
+          "summary": "Après une brève visite et l’étude du contrat de bail, nous signons en {min, number} à {max, number} semaines chez le notaire de votre choix. {name} paie les frais de notaire et de Grundbuch."
         }
       }
     },
@@ -117,7 +118,7 @@
           "cost": {
             "aspect": "Frais",
             "market": "Commission d'agence souvent partagée et frais de préparation du dossier.",
-            "huurbaken": "{commission, number, percent} de commission ; {name} règle les frais de notaire et de Kadaster."
+            "huurbaken": "{commission, number, percent} de commission ; {name} règle les frais de notaire et de Grundbuch."
           },
           "time": {
             "aspect": "Délai",
@@ -142,7 +143,7 @@
           "tenants": {
             "aspect": "Locataires",
             "market": "Inquiétude des occupants durant de longs mois de commercialisation.",
-            "huurbaken": "Lors du transfert de propriété, {name} reprend le bail selon le Code civil néerlandais ({section}). Loyer, durée et caution restent inchangés."
+            "huurbaken": "Lors du transfert de propriété, {name} reprend le bail selon le Code civil allemand ({section}). Loyer, durée et caution restent inchangés."
           }
         }
       }
@@ -152,19 +153,19 @@
       "heading": "Ce que retiennent les <em>vendeurs</em>",
       "items": {
         "q1": {
-          "quote": "Nous voulions vendre un immeuble hérité de huit logements à Amsterdam-Zuid sans inquiéter nos locataires de longue date. Cinq semaines ont suffi entre le premier appel et la signature.",
+          "quote": "Nous voulions vendre un immeuble hérité de huit logements à Berlin-Mitte sans inquiéter nos locataires de longue date. Cinq semaines ont suffi entre le premier appel et la signature.",
           "author": "Sabine K.",
-          "meta": "Amsterdam-Zuid · Immeuble de huit logements"
+          "meta": "Berlin-Mitte · Immeuble de huit logements"
         },
         "q2": {
           "quote": "Une agence annonçait six mois de visites. Deux jours après l'envoi de l'état locatif, Huurbaken a formulé une offre réaliste tout en reprenant chaque bail tel quel.",
           "author": "Thomas R.",
-          "meta": "Utrecht · Immeuble mixte"
+          "meta": "Leipzig · Immeuble mixte"
         },
         "q3": {
           "quote": "Notre appartement était loué au même couple depuis quatorze ans. Savoir que le bail demeurait protégé selon {section} a emporté notre décision.",
           "author": "Hanna M.",
-          "meta": "Rotterdam · Appartement loué"
+          "meta": "Hambourg · Appartement loué"
         }
       }
     },
@@ -176,17 +177,17 @@
         "q1": {
           "id": "home-faq-1",
           "question": "En combien de temps vais-je recevoir une première offre ?",
-          "answer": "Vous recevez une première estimation par téléphone sous {hours, number} heures après avoir transmis les données du bien. Elle repose sur le loyer nu (kale huur), le quartier, l’état et les baux."
+          "answer": "Vous recevez une première estimation par téléphone sous {hours, number} heures après avoir transmis les données du bien. Elle repose sur le loyer nu (Nettokaltmiete), le quartier, l’état et les baux."
         },
         "q2": {
           "id": "home-faq-2",
           "question": "Mes locataires doivent-ils quitter les lieux avant la vente ?",
-          "answer": "Non, vos locataires restent dans leur logement. Au transfert de propriété, {name} reprend le bail selon le Code civil néerlandais ({section}). Loyer, durée et dépôt de garantie restent exactement identiques."
+          "answer": "Non, vos locataires restent dans leur logement. Au transfert de propriété, {name} reprend le bail selon le Code civil allemand ({section}). Loyer, durée et dépôt de garantie restent exactement identiques."
         },
         "q3": {
           "id": "home-faq-3",
           "question": "Dois-je payer une commission ou des frais de notaire ?",
-          "answer": "Non, la cession entraîne {commission, number, percent} de commission et aucun frais d’acte pour le vendeur. {name} prend en charge le notaire ainsi que l’inscription au Kadaster."
+          "answer": "Non, la cession entraîne {commission, number, percent} de commission et aucun frais d’acte pour le vendeur. {name} prend en charge le notaire ainsi que l’inscription au Grundbuch."
         },
         "q4": {
           "id": "home-faq-4",
@@ -221,7 +222,7 @@
       "s2": {
         "number": "02",
         "title": "Offre indicative sous {hours, number} heures",
-        "body": "Sous {hours, number} heures, notre équipe vous rappelle avec une première valorisation appuyée sur le loyer nu (kale huur), la localisation, l’état du bâti et la situation locative."
+        "body": "Sous {hours, number} heures, notre équipe vous rappelle avec une première valorisation appuyée sur le loyer nu (Nettokaltmiete), la localisation, l’état du bâti et la situation locative."
       },
       "s3": {
         "number": "03",
@@ -236,7 +237,7 @@
       "s5": {
         "number": "05",
         "title": "Rendez-vous chez le notaire à votre date",
-        "body": "La vente se conclut en {min, number} à {max, number} semaines chez le notaire de votre choix, à la date qui vous convient. {name} règle sur fonds propres et couvre les frais de notaire et de Kadaster."
+        "body": "La vente se conclut en {min, number} à {max, number} semaines chez le notaire de votre choix, à la date qui vous convient. {name} règle sur fonds propres et couvre les frais de notaire et de Grundbuch."
       }
     },
     "checklist": {
@@ -245,22 +246,22 @@
       "intro": "Quelques chiffres suffisent pour la première étude. Les pièces complémentaires sont réunies calmement avant la signature.",
       "items": {
         "i1": "Adresse exacte, type d'immeuble et nombre de lots d'habitation ou d'activité.",
-        "i2": "Loyer nu actuel (kale huur) et aperçu des charges locatives.",
+        "i2": "Loyer nu actuel (Nettokaltmiete) et aperçu des charges locatives.",
         "i3": "Copies des contrats de bail (huurovereenkomst) et de leurs avenants éventuels.",
-        "i4": "Surface habitable indicative et, dès qu’il est disponible, extrait récent du Kadaster.",
+        "i4": "Surface habitable indicative et, dès qu’il est disponible, extrait récent du Grundbuch.",
         "i5": "Précisions sur les travaux récents de toiture, chauffage ou façade."
       }
     },
     "tenants": {
       "eyebrow": "03 · Protection des locataires",
       "heading": "Ce qu'il advient de vos <em>locataires</em>",
-      "p1": "Rien ne change dans le quotidien de vos locataires. Lors du transfert de propriété, {name} reprend le bail existant en vertu du Code civil néerlandais ({section}). Loyer, durée et dépôt de garantie restent exactement les mêmes.",
+      "p1": "Rien ne change dans le quotidien de vos locataires. Lors du transfert de propriété, {name} reprend le bail existant en vertu du Code civil allemand ({section}). Loyer, durée et dépôt de garantie restent exactement les mêmes.",
       "p2": "Les loyers convenus, les dépôts de garantie et la protection contre le congé demeurent intacts. Notre gestion ne contacte les occupants qu'une fois le transfert de propriété achevé."
     },
     "cta": {
       "eyebrow": "04 · Estimation",
       "heading": "Prêt pour une première <em>estimation</em> ?",
-      "body": "Contactez directement notre équipe d’Amsterdam pour recevoir une proposition sans engagement sous {hours, number} heures.",
+      "body": "Contactez directement notre équipe d’Berlin pour recevoir une proposition sans engagement sous {hours, number} heures.",
       "phoneLabel": "Ligne directe"
     }
   },
@@ -281,17 +282,17 @@
       "p2": {
         "number": "02",
         "title": "Confidentialité permanente",
-        "body": "Votre immeuble ne figure sur aucun site d’annonces. Les pièces transmises restent au sein de notre équipe à Amsterdam."
+        "body": "Votre immeuble ne figure sur aucun site d’annonces. Les pièces transmises restent au sein de notre équipe à Berlin."
       },
       "p3": {
         "number": "03",
         "title": "Baux maintenus en l'état",
-        "body": "Lors du transfert de propriété, {name} reprend chaque bail existant selon le Code civil néerlandais ({section}). Loyer, durée et dépôt de garantie restent exactement les mêmes."
+        "body": "Lors du transfert de propriété, {name} reprend chaque bail existant selon le Code civil allemand ({section}). Loyer, durée et dépôt de garantie restent exactement les mêmes."
       },
       "p4": {
         "number": "04",
         "title": "Frais connus dès le départ",
-        "body": "La commission vendeur est de {commission, number, percent}. {name} règle également les frais de notaire et d’inscription au Kadaster."
+        "body": "La commission vendeur est de {commission, number, percent}. {name} règle également les frais de notaire et d’inscription au Grundbuch."
       }
     },
     "comparison": {
@@ -300,12 +301,12 @@
     },
     "whatWeBuy": {
       "eyebrow": "03 · Critères",
-      "heading": "Ce que nous achetons aux <em>Pays-Bas</em>",
-      "intro": "Depuis {year}, {name} a acquis plus de {units, number} lots loués dans des métropoles et villes régionales néerlandaises. Chaque dossier fait l’objet d’une étude individuelle.",
+      "heading": "Ce que nous achetons aux <em>Allemagne</em>",
+      "intro": "Depuis {year}, {name} a acquis plus de {units, number} lots loués dans des métropoles et villes régionales allemandes. Chaque dossier fait l’objet d’une étude individuelle.",
       "items": {
         "t1": {
           "title": "Appartements loués",
-          "body": "Appartements loués de longue date dans les villes néerlandaises, y compris avec des baux anciens."
+          "body": "Appartements loués de longue date dans les villes allemandes, y compris avec des baux anciens."
         },
         "t2": {
           "title": "Immeubles collectifs",
@@ -335,7 +336,7 @@
     },
     "eyebrow": "01 · Questions fréquentes",
     "heading": "Douze réponses directes pour les <em>propriétaires</em>",
-    "intro": "Vous trouverez ci-dessous le détail concret d’une vente directe pour un logement ou un immeuble loué aux Pays-Bas.",
+    "intro": "Vous trouverez ci-dessous le détail concret d’une vente directe pour un logement ou un immeuble loué aux Allemagne.",
     "legalNote": "Cette page fournit une information pratique générale sur notre processus d'acquisition et ne constitue pas un conseil juridique ou fiscal personnalisé.",
     "groups": {
       "process": {
@@ -344,7 +345,7 @@
           "q1": {
             "id": "faq-process-1",
             "question": "En combien de temps vais-je recevoir une première offre ?",
-            "answer": "Nous vous rappelons sous {hours, number} heures avec une offre indicative. Notre équipe analyse aussitôt le loyer nu (kale huur), l’état de l’immeuble et les ventes comparables du secteur."
+            "answer": "Nous vous rappelons sous {hours, number} heures avec une offre indicative. Notre équipe analyse aussitôt le loyer nu (Nettokaltmiete), l’état de l’immeuble et les ventes comparables du secteur."
           },
           "q2": {
             "id": "faq-process-2",
@@ -364,7 +365,7 @@
           "q1": {
             "id": "faq-tenants-1",
             "question": "Mes locataires doivent-ils quitter leur logement ?",
-            "answer": "Non, vos locataires restent chez eux sans interruption. Lors du transfert de propriété, {name} reprend le bail existant en vertu du Code civil néerlandais ({section}). Loyer, durée et dépôt de garantie restent exactement identiques."
+            "answer": "Non, vos locataires restent chez eux sans interruption. Lors du transfert de propriété, {name} reprend le bail existant en vertu du Code civil allemand ({section}). Loyer, durée et dépôt de garantie restent exactement identiques."
           },
           "q2": {
             "id": "faq-tenants-2",
@@ -389,12 +390,12 @@
           "q2": {
             "id": "faq-price-2",
             "question": "Qui règle les frais de notaire et d'enregistrement foncier ?",
-            "answer": "{name} prend en charge les honoraires du notaire ainsi que les droits d’inscription au Kadaster. Le prix convenu vous revient sans déduction de ces frais d’acquisition."
+            "answer": "{name} prend en charge les honoraires du notaire ainsi que les droits d’inscription au Grundbuch. Le prix convenu vous revient sans déduction de ces frais d’acquisition."
           },
           "q3": {
             "id": "faq-price-3",
             "question": "Comment Huurbaken établit-il son prix d'achat ?",
-            "answer": "L’évaluation repose sur le loyer nu (kale huur), la qualité technique du bâti, l’emplacement et les baux existants. Nous valorisons le bien pour une détention durable."
+            "answer": "L’évaluation repose sur le loyer nu (Nettokaltmiete), la qualité technique du bâti, l’emplacement et les baux existants. Nous valorisons le bien pour une détention durable."
           }
         }
       },
@@ -414,7 +415,7 @@
           "q3": {
             "id": "faq-privacy-3",
             "question": "Qui consulte les baux et pièces que je transmets ?",
-            "answer": "Seule notre équipe d’acquisition à Amsterdam consulte vos documents pour préparer l’offre. Sur demande, nous supprimons tous les fichiers si la vente n’a pas lieu."
+            "answer": "Seule notre équipe d’acquisition à Berlin consulte vos documents pour préparer l’offre. Sur demande, nous supprimons tous les fichiers si la vente n’a pas lieu."
           }
         }
       }
@@ -422,18 +423,18 @@
     "cta": {
       "eyebrow": "02 · Autre question",
       "heading": "Posez-nous votre question en <em>direct</em>",
-      "body": "Appelez ou écrivez à notre bureau pour toute question relative à un logement ou immeuble loué aux Pays-Bas.",
+      "body": "Appelez ou écrivez à notre bureau pour toute question relative à un logement ou immeuble loué aux Allemagne.",
       "phoneLabel": "Ligne directe"
     }
   },
   "about": {
     "meta": {
       "title": "À propos",
-      "description": "Fondée à Amsterdam en {year}, {name} a acquis plus de {units, number} logements loués directement auprès de propriétaires particuliers aux Pays-Bas."
+      "description": "Fondée à Berlin en {year}, {name} a acquis plus de {units, number} logements loués directement auprès de propriétaires particuliers aux Allemagne."
     },
     "eyebrow": "01 · À propos",
-    "heading": "Acheteurs directs implantés à <em>Amsterdam</em>",
-    "intro": "Fondée en {year}, {name} acquiert des logements et immeubles d’habitation loués directement auprès de propriétaires privés aux Pays-Bas pour les conserver durablement.",
+    "heading": "Acheteurs directs implantés à <em>Berlin</em>",
+    "intro": "Fondée en {year}, {name} acquiert des logements et immeubles d’habitation loués directement auprès de propriétaires privés aux Allemagne pour les conserver durablement.",
     "story": {
       "eyebrow": "02 · Parcours",
       "heading": "Plus de {units, number} logements acquis depuis <em>{year}</em>",
@@ -443,7 +444,7 @@
     "nameStory": {
       "eyebrow": "03 · Le nom",
       "heading": "L'origine du nom <em>{name}</em>",
-      "body": "En néerlandais, huur signifie loyer et baken désigne une balise côtière. Ensemble, ces deux mots résument notre rôle : offrir un repère clair au vendeur, préserver la stabilité des baux et maintenir une ligne transparente jusqu'à la remise des clés."
+      "body": "En allemand, huur signifie loyer et baken désigne une balise côtière. Ensemble, ces deux mots résument notre rôle : offrir un repère clair au vendeur, préserver la stabilité des baux et maintenir une ligne transparente jusqu'à la remise des clés."
     },
     "principles": {
       "eyebrow": "04 · Principes",
@@ -457,37 +458,37 @@
         "p2": {
           "number": "02",
           "title": "Capital propre",
-          "body": "Acheter sans recours bancaire permet de tenir nos délais et de prendre en charge les frais de notaire et de Kadaster."
+          "body": "Acheter sans recours bancaire permet de tenir nos délais et de prendre en charge les frais de notaire et de Grundbuch."
         },
         "p3": {
           "number": "03",
           "title": "Chiffres clairs",
-          "body": "Chaque estimation s’appuie sur le loyer nu (kale huur), l’état réel du bâti et la localisation plutôt que sur des fourchettes floues."
+          "body": "Chaque estimation s’appuie sur le loyer nu (Nettokaltmiete), l’état réel du bâti et la localisation plutôt que sur des fourchettes floues."
         }
       }
     },
     "team": {
       "eyebrow": "05 · Équipe",
       "heading": "Vos interlocuteurs",
-      "intro": "Quatre spécialistes assurent personnellement les évaluations, le suivi notarial et les échanges depuis Amsterdam.",
+      "intro": "Quatre spécialistes assurent personnellement les évaluations, le suivi notarial et les échanges depuis Berlin.",
       "members": {
         "m1": {
           "name": "Hendrik",
           "initials": "HV",
           "role": "Directeur général",
-          "bio": "Dirige les acquisitions et validations finales après quinze ans dans la gestion résidentielle néerlandaise."
+          "bio": "Dirige les acquisitions et validations finales après quinze ans dans la gestion résidentielle allemande."
         },
         "m2": {
           "name": "Katrin",
           "initials": "KL",
           "role": "Responsable des estimations",
-          "bio": "Analyse le loyer nu, la structure des baux et les marchés locaux dans tous les Pays-Bas."
+          "bio": "Analyse le loyer nu, la structure des baux et les marchés locaux dans tous les Allemagne."
         },
         "m3": {
           "name": "Lukas",
           "initials": "LB",
           "role": "Transactions et notariat",
-          "bio": "Prépare les extraits du Kadaster, coordonne les rendez-vous chez le notaire et veille au règlement."
+          "bio": "Prépare les extraits du Grundbuch, coordonne les rendez-vous chez le notaire et veille au règlement."
         },
         "m4": {
           "name": "Marleen",
@@ -498,14 +499,14 @@
       }
     },
     "office": {
-      "eyebrow": "06 · Amsterdam-Centrum",
+      "eyebrow": "06 · Berlin-Mitte",
       "heading": "Nos bureaux",
-      "address": "{name}\n{street}\n{postalCode} Amsterdam"
+      "address": "{name}\n{street}\n{postalCode} Berlin"
     },
     "cta": {
       "eyebrow": "07 · Contact direct",
       "heading": "Échangez avec <em>nous</em> au sujet de votre bien",
-      "body": "Appelez directement notre bureau d’Amsterdam pour un premier entretien sans engagement.",
+      "body": "Appelez directement notre bureau d’Berlin pour un premier entretien sans engagement.",
       "phoneLabel": "Ligne directe"
     }
   },
@@ -516,33 +517,33 @@
     },
     "eyebrow": "01 · Contact direct",
     "heading": "Demander une offre <em>sans engagement</em>",
-    "lead1": "Échangez directement avec notre équipe d’acquisition à Amsterdam pour obtenir une première estimation sous {hours, number} heures. Chaque prise de contact reste confidentielle et sans obligation.",
+    "lead1": "Échangez directement avec notre équipe d’acquisition à Berlin pour obtenir une première estimation sous {hours, number} heures. Chaque prise de contact reste confidentielle et sans obligation.",
     "lead2": "Aucun dossier de présentation ni expertise préalable n’est nécessaire avant votre appel. L’adresse, le nombre de lots et le loyer nu actuel suffisent pour une première analyse.",
     "detailsTitle": "Coordonnées directes",
     "addressTitle": "Adresse du bureau",
-    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "address": "{name}\n{street}\n{postalCode} Berlin",
     "prepare": {
       "eyebrow": "02 · Utile lors de l'appel",
       "heading": "Trois éléments pour accélérer l'estimation",
       "i1": "Adresse du bien et année de construction approximative.",
       "i2": "Nombre de logements ou de locaux et surface habitable totale.",
-      "i3": "Loyer nu actuel (kale huur) et état d’occupation des lots."
+      "i3": "Loyer nu actuel (Nettokaltmiete) et état d’occupation des lots."
     },
     "sidebarEyebrow": "Offre sous {hours, number} heures",
-    "privacyLink": "Protection de votre demande (RGPD)"
+    "privacyLink": "Comment nous protégeons votre demande (RGPD)"
   },
   "legalNotice": {
     "meta": {
       "title": "Mentions légales",
-      "description": "Informations légales, immatriculation KvK et coordonnées de {name} à Amsterdam."
+      "description": "Données légales, registre et coordonnées de {name} à Berlin."
     },
-    "eyebrow": "Informations légales",
-    "heading": "Mentions <em>légales</em>",
-    "intro": "Mentions obligatoires relatives à {name}.",
+    "eyebrow": "Informations juridiques",
+    "heading": "<em>Mentions légales</em>",
+    "intro": "Informations conformément au § 5 DDG et aux obligations légales d’information de {name}.",
     "sections": {
       "company": {
-        "title": "Société et siège",
-        "body": "{legalName}\n{street}\n{postalCode} Amsterdam\nPays-Bas"
+        "title": "Prestataire et adresse",
+        "body": "{legalName}\n{street}\n{postalCode} {city}\nAllemagne"
       },
       "contact": {
         "title": "Contact",
@@ -550,27 +551,31 @@
         "emailLabel": "E-mail"
       },
       "management": {
-        "title": "Direction",
-        "body": "Représentée par son directeur général {director}."
+        "title": "Représentation",
+        "body": "Représentée par le gérant {director}."
       },
       "register": {
         "title": "Registre du commerce",
-        "body": "Immatriculée auprès de {court}\nNuméro d'enregistrement : {registerNumber}"
+        "body": "Immatriculée auprès du {court}\nNuméro de registre : {registerNumber}"
       },
       "vat": {
-        "title": "Numéro de TVA intracommunautaire",
-        "body": "Numéro d’identification TVA (BTW) : {vatId}"
+        "title": "Numéro d’identification à la TVA conformément au § 27a UStG",
+        "body": "Numéro de TVA : {vatId}"
       },
       "editorial": {
-        "title": "Responsable de la publication",
-        "body": "{director}\n{name}, {street}, {postalCode} Amsterdam"
+        "title": "Responsable du contenu conformément au § 18 Abs. 2 MStV",
+        "body": "{director}\n{name}, {street}, {postalCode} {city}"
+      },
+      "dispute": {
+        "title": "Règlement des litiges de consommation",
+        "body": "Nous ne sommes ni disposés ni tenus de participer à une procédure de règlement des litiges devant un organisme de conciliation des consommateurs."
       }
     }
   },
   "privacy": {
     "meta": {
       "title": "Confidentialité",
-      "description": "Politique de confidentialité expliquant comment {name} traite les demandes de contact et journaux techniques selon le RGPD."
+      "description": "Déclaration de confidentialité sur le traitement des demandes et des journaux serveur par {name} conformément au RGPD."
     },
     "eyebrow": "Protection des données",
     "heading": "Politique de <em>confidentialité</em>",
@@ -578,39 +583,39 @@
     "sections": {
       "controller": {
         "title": "1. Responsable du traitement",
-        "body": "Le responsable du traitement au sens du Règlement général sur la protection des données (RGPD) est {legalName}, {street}, {postalCode} Amsterdam, Pays-Bas. Vous pouvez nous joindre à {email} ou par téléphone au {phone}."
+        "body": "Le responsable du traitement au sens du règlement général sur la protection des données (RGPD) est {legalName}, {street}, {postalCode} {city}, Allemagne. Vous pouvez nous joindre à {email} ou par téléphone au {phone}."
       },
       "data": {
         "title": "2. Données traitées",
-        "body": "Lors de la consultation du site, les journaux techniques du serveur enregistrent votre adresse IP, la date, l'heure, la page demandée et le navigateur utilisé. Lorsque vous nous contactez par téléphone ou par e-mail au sujet d'un bien, nous traitons vos coordonnées ainsi que les informations transmises sur l'immeuble."
+        "body": "Lors de votre visite, les journaux serveur techniques enregistrent votre adresse IP, la date, l’heure, la page demandée et le type de navigateur. Via le formulaire, nous traitons l’adresse, le nombre de logements, le loyer, la situation locative, votre nom, votre adresse e-mail, votre numéro de téléphone et votre message."
       },
       "purposes": {
-        "title": "3. Finalités et bases légales",
-        "body": "Les journaux serveur garantissent la fiabilité et la sécurité techniques du site sur la base de notre intérêt légitime (article 6, paragraphe 1, point f du RGPD). Les données de contact et d'immeuble servent uniquement à étudier votre demande et à préparer une offre sans engagement (article 6, paragraphe 1, point b du RGPD)."
+        "title": "3. Finalités et bases juridiques",
+        "body": "Les journaux serveur assurent la sécurité et la stabilité technique du site sur la base de notre intérêt légitime (Art. 6 Abs. 1 lit. f RGPD). Nous traitons votre demande pour préparer une offre sans engagement (Art. 6 Abs. 1 lit. b RGPD). Nous ne chargeons Google Tag Manager qu’avec votre consentement (Art. 6 Abs. 1 lit. a RGPD)."
       },
       "retention": {
         "title": "6. Durée de conservation",
-        "body": "Les demandes reçues sont supprimées ou anonymisées après {months, number} mois, sauf obligation légale commerciale ou fiscale liée à une vente conclue. Les journaux techniques expirent automatiquement après de courts cycles."
+        "body": "Nous supprimons ou anonymisons les demandes envoyées après {months, number} mois, sauf obligations légales de conservation. Les journaux serveur techniques expirent selon des cycles courts."
       },
       "rights": {
         "title": "8. Vos droits",
-        "body": "Conformément au RGPD, vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition, ainsi que du droit d’introduire une réclamation auprès de l’autorité néerlandaise Autoriteit Persoonsgegevens."
+        "body": "Vous disposez des droits d’accès, de rectification, d’effacement, de limitation du traitement, de portabilité et d’opposition (Art. 15 à 21 RGPD). Vous pouvez introduire une réclamation auprès d’une autorité de contrôle, en l’occurrence {authority}, {authorityUrl}. Aucune décision automatisée produisant des effets juridiques n’est prise."
       },
       "contact": {
         "title": "9. Contact confidentialité",
-        "body": "Pour exercer vos droits ou poser une question sur vos données, écrivez à {email} ou adressez un courrier à notre bureau d’Amsterdam mentionné ci-dessus."
+        "body": "Pour toute question sur la protection des données ou pour exercer vos droits, écrivez à {email} ou à notre bureau de {city}."
       },
       "processors": {
         "title": "4. Sous-traitants et destinataires",
-        "body": "Votre demande est partagée uniquement avec notre équipe d’acquisition et nos prestataires européens liés par contrat de sous-traitance : hébergement PostgreSQL dans l’Union européenne, envoi d’e-mails chiffré et Cloudflare Turnstile contre les envois automatisés."
+        "body": "Nous ne partageons votre demande qu’avec notre équipe d’acquisition et avec des sous-traitants liés par un contrat de sous-traitance : Vercel pour l’hébergement, Supabase pour le stockage en base de données au sein de l’Union européenne, Google pour l’envoi des e-mails, Cloudflare Turnstile contre les abus automatisés et Upstash pour la limitation de débit. Google Tag Manager n’est chargé que s’il est activé et que vous y avez consenti."
       },
       "transfers": {
-        "title": "5. Transferts hors EEE",
-        "body": "Les dossiers sont conservés dans l’Espace économique européen. Lorsque le routage de sécurité ou d’e-mail transite hors de l’EEE, des clauses contractuelles types de la Commission européenne s’appliquent."
+        "title": "5. Transferts hors de l’EEE",
+        "body": "Les données sont stockées au sein de l’Espace économique européen. Lorsqu’un sous-traitant traite hors de l’EEE, cela repose sur une décision d’adéquation de la Commission européenne ou sur les clauses contractuelles types."
       },
       "storage": {
-        "title": "7. Sécurité et limitation d’envoi",
-        "body": "Les données du formulaire circulent de manière chiffrée. Pour prévenir les abus sans conserver votre adresse IP, notre limite de fréquence utilise une empreinte cryptographique unidirectionnelle associée à une clé serveur."
+        "title": "7. Sécurité et stockage sur votre appareil",
+        "body": "Nous n’utilisons que le stockage techniquement nécessaire : un cookie de langue, votre réglage de mouvement et la progression du formulaire dans le sessionStorage. Selon le § 25 Abs. 2 TDDDG, aucun consentement n’est requis ; nous n’affichons de bannière de consentement que lorsque Google Tag Manager est activé."
       }
     }
   },
@@ -712,8 +717,8 @@
       "thankYou": "Demande enregistrée"
     },
     "posters": {
-      "heroAlt": "Rue résidentielle néerlandaise au crépuscule avec une fenêtre éclairée en ambre.",
-      "processAlt": "Photographie de soirée d’un immeuble d’habitation néerlandais aux fenêtres éclairées.",
+      "heroAlt": "Rue résidentielle allemande au crépuscule avec une fenêtre éclairée en ambre.",
+      "processAlt": "Photographie de soirée d’un immeuble d’habitation allemand aux fenêtres éclairées.",
       "beaconAlt": "Silhouette nocturne de la ville sous une lueur chaude à l’horizon."
     }
   },
@@ -724,7 +729,7 @@
     "stepAnnouncement": "Étape {current, number} sur {total, number} : {title}",
     "unavailable": {
       "title": "Le formulaire en ligne est momentanément indisponible",
-      "body": "Veuillez appeler directement notre équipe à Amsterdam au {phone} ou nous écrire par e-mail afin que nous prenions vos coordonnées immédiatement."
+      "body": "Veuillez appeler directement notre équipe à Berlin au {phone} ou nous écrire par e-mail afin que nous prenions vos coordonnées immédiatement."
     },
     "serverErrors": {
       "tooFast": "Cet envoi a été transmis trop rapidement. Veuillez vérifier vos réponses et valider à nouveau.",
@@ -770,12 +775,12 @@
       },
       "city": {
         "label": "Ville ou commune",
-        "placeholder": "Amsterdam"
+        "placeholder": "Berlin"
       },
       "postcode": {
-        "label": "Code postal néerlandais",
-        "placeholder": "1017 EG",
-        "hint": "Quatre chiffres et deux lettres, par exemple 1017 EG."
+        "label": "Code postal",
+        "placeholder": "10115",
+        "hint": "Cinq chiffres, par exemple 10115."
       },
       "occupancy": {
         "label": "Occupation actuelle",
@@ -786,7 +791,7 @@
         }
       },
       "monthlyRentEur": {
-        "label": "Loyer mensuel net (kale huur, EUR, facultatif)",
+        "label": "Loyer net mensuel hors charges",
         "placeholder": "4 250",
         "hint": "Laissez vide si vous ne disposez pas du montant exact sous la main."
       },
@@ -815,8 +820,8 @@
       },
       "phone": {
         "label": "Numéro de téléphone",
-        "placeholder": "+31 6 12345678",
-        "hint": "Format néerlandais ou international pour notre rappel."
+        "placeholder": "+49 30 12345678",
+        "hint": "Un numéro allemand ou international avec indicatif pays."
       },
       "contactTime": {
         "label": "Créneau d’appel souhaité (facultatif)",
@@ -845,7 +850,7 @@
       "unitsRequired": "Indiquez le nombre de lots.",
       "unitsRange": "Indiquez un nombre entier de lots jusqu’à {maxUnits, number}.",
       "cityRequired": "Indiquez la ville.",
-      "postcodeInvalid": "Indiquez un code postal néerlandais valide (quatre chiffres et deux lettres).",
+      "postcodeInvalid": "Indiquez un code postal allemand valide (quatre chiffres et deux lettres).",
       "occupancyRequired": "Sélectionnez le statut locatif actuel.",
       "rentInvalid": "Indiquez un montant en euros valide ou laissez ce champ vide.",
       "messageTooLong": "Limitez votre commentaire à {maxLength, number} caractères.",
@@ -864,8 +869,8 @@
     "heading": "Nous avons bien reçu votre <em>demande</em>",
     "neutralHeading": "Votre demande est <em>enregistrée</em>",
     "referenceLabel": "Référence",
-    "lead": "Merci pour ces informations. Notre équipe d’acquisition à Amsterdam vous recontactera confidentiellement sous {hours, number} heures.",
-    "neutralLead": "Si vous venez de soumettre notre formulaire, notre équipe à Amsterdam étudie votre demande sous {hours, number} heures.",
+    "lead": "Merci pour ces informations. Notre équipe d’acquisition à Berlin vous recontactera confidentiellement sous {hours, number} heures.",
+    "neutralLead": "Si vous venez de soumettre notre formulaire, notre équipe à Berlin étudie votre demande sous {hours, number} heures.",
     "stepsEyebrow": "Prochaines étapes",
     "stepsHeading": "La suite de votre dossier",
     "steps": {
@@ -882,7 +887,7 @@
       "s3": {
         "number": "03",
         "title": "Notaire en {min, number} à {max, number} semaines",
-        "body": "En cas d’accord, les baux en cours sont repris selon art. 7:226 BW devant notaire néerlandais."
+        "body": "En cas d’accord, les baux en cours sont repris par {name} selon § 566 BGB du Code civil allemand devant notaire allemand."
       }
     },
     "backHome": "Retour à l’accueil",
@@ -901,7 +906,7 @@
       "city": "Ville",
       "postcode": "Code postal",
       "occupancy": "Statut locatif",
-      "monthlyRent": "Loyer mensuel net",
+      "monthlyRent": "Loyer net mensuel",
       "timeframe": "Calendrier",
       "message": "Commentaires",
       "name": "Propriétaire",
@@ -926,13 +931,24 @@
       "body": "Nous vous remercions d’avoir contacté {name}. Votre demande est enregistrée confidentiellement et sera traitée sous {hours, number} heures.",
       "referenceLabel": "Votre numéro de référence",
       "nextStepsTitle": "Les prochaines étapes",
-      "step1": "Notre équipe d’acquisition vérifie les données du Kadaster ainsi que les chiffres communiqués.",
+      "step1": "Notre équipe d’acquisition vérifie les données du Grundbuch ainsi que les chiffres communiqués.",
       "step2": "Sous {hours, number} heures, nous vous proposons une estimation chiffrée sans engagement.",
-      "step3": "En cas d’accord, la signature intervient chez un notaire néerlandais sous {min, number} à {max, number} semaines tout en préservant les droits des locataires.",
-      "closing": "En cas d’élément urgent d’ici là, répondez simplement à cet e-mail ou appelez notre bureau d’Amsterdam sous {hours, number} heures.",
+      "step3": "En cas d’accord, la signature intervient chez un notaire allemand sous {min, number} à {max, number} semaines tout en préservant les droits des locataires.",
+      "closing": "En cas d’élément urgent d’ici là, répondez simplement à cet e-mail ou appelez notre bureau d’Berlin sous {hours, number} heures.",
       "signature": "Cordialement,\nL’équipe d’acquisition {name}",
       "phoneLabel": "Ligne directe :",
       "subject": "{name} : confirmation de votre demande {reference}"
     }
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "body": "La page n'a pas pu être chargée. Veuillez réessayer ou nous appeler au {phone}.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil"
   }
 }

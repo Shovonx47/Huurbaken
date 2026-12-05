@@ -18,6 +18,11 @@ import {routing} from '@/i18n/routing';
 import {getServerEnv} from '@/lib/env';
 import {RICH_TEXT} from '@/lib/rich';
 
+// Server actions (lead processing, SMTP, webhook) run on the Node.js runtime,
+// and the optional mail and webhook calls need more than the default budget.
+export const runtime = 'nodejs';
+export const maxDuration = 30;
+
 type PageProps = {
   params: Promise<{locale: string}>;
 };

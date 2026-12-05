@@ -22,7 +22,7 @@ export function ReduceMotionToggle({label, className}: ReduceMotionToggleProps) 
       aria-checked={reducedMotion}
       onClick={() => setUserReducedMotion(!reducedMotion)}
       className={cn(
-        'inline-flex cursor-pointer items-center gap-2.5 text-small text-stone transition-colors duration-150 hover:text-paper',
+        'inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-small text-stone transition-colors duration-150 hover:text-paper',
         className,
       )}
     >

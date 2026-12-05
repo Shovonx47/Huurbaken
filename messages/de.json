@@ -16,7 +16,8 @@
     "meta": {
       "titleTemplate": "%s | {name}",
       "defaultTitle": "{name} kauft vermietete Wohnungen direkt von Eigentümern",
-      "defaultDescription": "{name} kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in {min, number} bis {max, number} Wochen."
+      "defaultDescription": "{name} kauft vermietete Wohnungen und Gebäude direkt von Eigentümern: kein Makler, keine Besichtigungen, ein notarieller Verkauf in {min, number} bis {max, number} Wochen.",
+      "ogImageAlt": "Huurbaken: Ihre Mieter bleiben, Ihr Haus wird verkauft."
     },
     "whatsappAction": "Nachricht per WhatsApp",
     "whatsappPrefill": "Guten Tag {name}, ich möchte gerne vertraulich über ein Kaufangebot für eine vermietete Immobilie sprechen.",
@@ -36,11 +37,11 @@
     "about": "Über uns"
   },
   "footer": {
-    "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Amsterdam.",
+    "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Berlin.",
     "companyTitle": "Unternehmen",
     "legalTitle": "Rechtliches",
     "addressTitle": "Adresse",
-    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "address": "{name}\n{street}\n{postalCode} Berlin",
     "phoneLabel": "Telefon",
     "emailLabel": "E-Mail",
     "privacy": "Datenschutz",
@@ -49,7 +50,7 @@
     "reduceMotion": "Bewegung reduzieren"
   },
   "home": {
-    "eyebrow": "01 · Direktankauf · Amsterdam",
+    "eyebrow": "01 · Direktankauf · Berlin",
     "headline": "Ihre Mieter bleiben. Ihr Haus wird <em>verkauft</em>.",
     "lead": "{name} kauft vermietete Wohnungen und Mehrfamilienhäuser direkt vom Eigentümer. Ein erstes Angebot innerhalb von {hours, number} Stunden, ein Notartermin zu Ihrem Wunschdatum.",
     "secondaryCta": "So funktioniert es",
@@ -82,7 +83,7 @@
         "s1": {
           "number": "Schritt 01",
           "title": "Objektdaten kurz durchgeben",
-          "summary": "Nennen Sie uns Adresse, Anzahl der Einheiten und Kaltmiete (kale huur) in einem {minutes, number}-minütigen Gespräch oder per kurzer Nachricht. Ein Exposé brauchen Sie nicht."
+          "summary": "Nennen Sie uns Adresse, Anzahl der Einheiten und Kaltmiete (Nettokaltmiete) in einem {minutes, number}-minütigen Gespräch oder per kurzer Nachricht. Ein Exposé brauchen Sie nicht."
         },
         "s2": {
           "number": "Schritt 02",
@@ -142,7 +143,7 @@
           "tenants": {
             "aspect": "Mieter",
             "market": "Verunsicherung durch lange Vermarktung und wechselnde Besucher.",
-            "huurbaken": "Mit dem Eigentumsübergang tritt {name} kraft Gesetzes gemäß niederländischem Bürgerlichem Gesetzbuch ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+            "huurbaken": "Mit dem Eigentumsübergang tritt {name} kraft Gesetzes gemäß deutschem Bürgerlichem Gesetzbuch ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
           }
         }
       }
@@ -152,19 +153,19 @@
       "heading": "Was Eigentümer <em>berichten</em>",
       "items": {
         "q1": {
-          "quote": "Wir wollten ein geerbtes Haus mit acht Wohnungen in Amsterdam-Zuid geordnet übergeben, ohne unsere langjährigen Mieter zu beunruhigen. Vom ersten Telefonat bis zum Notar vergingen fünf Wochen.",
+          "quote": "Wir wollten ein geerbtes Haus mit acht Wohnungen in Berlin-Mitte geordnet übergeben, ohne unsere langjährigen Mieter zu beunruhigen. Vom ersten Telefonat bis zum Notar vergingen fünf Wochen.",
           "author": "Sabine K.",
-          "meta": "Amsterdam-Zuid · Achtfamilienhaus"
+          "meta": "Berlin-Mitte · Achtfamilienhaus"
         },
         "q2": {
           "quote": "Ein Makler rechnete mit sechs Monaten Besichtigungen. Zwei Tage nach Zusendung der Mietaufstellung legte Huurbaken ein belastbares Angebot vor und übernahm alle Verträge unverändert.",
           "author": "Thomas R.",
-          "meta": "Utrecht · Wohn- und Geschäftshaus"
+          "meta": "Leipzig · Wohn- und Geschäftshaus"
         },
         "q3": {
           "quote": "Unsere Wohnung war seit vierzehn Jahren an dasselbe Ehepaar vermietet. Dass der Mietvertrag nach {section} unverändert fortbesteht, gab den Ausschlag.",
           "author": "Hanna M.",
-          "meta": "Rotterdam · Vermietete Eigentumswohnung"
+          "meta": "Hamburg · Vermietete Eigentumswohnung"
         }
       }
     },
@@ -181,12 +182,12 @@
         "q2": {
           "id": "home-faq-2",
           "question": "Müssen meine Mieter vor dem Verkauf ausziehen?",
-          "answer": "Nein, Ihre Mieter bleiben in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+          "answer": "Nein, Ihre Mieter bleiben in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß deutschem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
         },
         "q3": {
           "id": "home-faq-3",
           "question": "Fallen für mich als Verkäufer Provision oder Notarkosten an?",
-          "answer": "Nein, für Sie entstehen {commission, number, percent} Provision und keine Transaktionskosten. {name} bezahlt sowohl das Honorar für den Notar als auch die Gebühren beim Kadaster."
+          "answer": "Nein, für Sie entstehen {commission, number, percent} Provision und keine Transaktionskosten. {name} bezahlt sowohl das Honorar für den Notar als auch die Gebühren beim Grundbuch."
         },
         "q4": {
           "id": "home-faq-4",
@@ -245,22 +246,22 @@
       "intro": "Für die erste Bewertung genügen wenige Eckwerte. Alle weiteren Dokumente klären wir geordnet vor der Beurkundung.",
       "items": {
         "i1": "Anschrift, Gebäudetyp und Anzahl der Wohn- oder Gewerbeeinheiten.",
-        "i2": "Aktuelle Kaltmiete (kale huur) sowie eine grobe Übersicht der Nebenkosten.",
+        "i2": "Aktuelle Kaltmiete (Nettokaltmiete) sowie eine grobe Übersicht der Nebenkosten.",
         "i3": "Kopien der bestehenden Mietverträge inklusive eventueller Nachträge.",
-        "i4": "Ungefähre Wohnfläche und, sobald vorliegend, ein aktueller Auszug aus dem Kadaster.",
+        "i4": "Ungefähre Wohnfläche und, sobald vorliegend, ein aktueller Auszug aus dem Grundbuch.",
         "i5": "Hinweise auf erfolgte Arbeiten an Dach, Heizung oder Fassade sowie offenen Instandhaltungsbedarf."
       }
     },
     "tenants": {
       "eyebrow": "03 · Mieterschutz",
       "heading": "Was mit Ihren <em>Mietern</em> geschieht",
-      "p1": "Für Ihre Mieter ändert sich im Alltag nichts. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Bürgerlichem Gesetzbuch ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen.",
+      "p1": "Für Ihre Mieter ändert sich im Alltag nichts. Mit dem Eigentumsübergang tritt {name} gemäß deutschem Bürgerlichem Gesetzbuch ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen.",
       "p2": "Unsere Hausverwaltung wendet sich erst nach dem Eigentumsübergang ruhig und persönlich an die Bewohner."
     },
     "cta": {
       "eyebrow": "04 · Bewertung",
       "heading": "Bereit für eine erste <em>Einschätzung</em>?",
-      "body": "Sprechen Sie direkt mit unserem Amsterdamer Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden ein unverbindliches Angebot.",
+      "body": "Sprechen Sie direkt mit unserem Berliner Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden ein unverbindliches Angebot.",
       "phoneLabel": "Direktwahl"
     }
   },
@@ -281,17 +282,17 @@
       "p2": {
         "number": "02",
         "title": "Diskret vom ersten Tag an",
-        "body": "Ihre Immobilie erscheint auf keinem öffentlichen Portal. Unterlagen bleiben innerhalb unseres Amsterdamer Teams."
+        "body": "Ihre Immobilie erscheint auf keinem öffentlichen Portal. Unterlagen bleiben innerhalb unseres Berliner Teams."
       },
       "p3": {
         "number": "03",
         "title": "Mietverträge bleiben unberührt",
-        "body": "Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben unverändert bestehen."
+        "body": "Mit dem Eigentumsübergang tritt {name} gemäß deutschem Recht ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben unverändert bestehen."
       },
       "p4": {
         "number": "04",
         "title": "Klare Kostenregelung",
-        "body": "Für Sie fallen {commission, number, percent} Provision an. {name} bezahlt die Kosten für Notar und Umschreibung im Kadaster."
+        "body": "Für Sie fallen {commission, number, percent} Provision an. {name} bezahlt die Kosten für Notar und Umschreibung im Grundbuch."
       }
     },
     "comparison": {
@@ -301,11 +302,11 @@
     "whatWeBuy": {
       "eyebrow": "03 · Ankaufsprofil",
       "heading": "Was wir landesweit <em>ankaufen</em>",
-      "intro": "Seit {year} hat {name} über {units, number} vermietete Einheiten in niederländischen Städten und Regionen erworben. Jedes Objekt prüfen wir individuell statt nach starrem Schema.",
+      "intro": "Seit {year} hat {name} über {units, number} vermietete Einheiten in deutschen Städten und Regionen erworben. Jedes Objekt prüfen wir individuell statt nach starrem Schema.",
       "items": {
         "t1": {
           "title": "Eigentumswohnungen",
-          "body": "Einzelne vermietete Wohnungen in niederländischen Städten, auch bei langjährigen Bestandsmietverträgen."
+          "body": "Einzelne vermietete Wohnungen in deutschen Städten, auch bei langjährigen Bestandsmietverträgen."
         },
         "t2": {
           "title": "Mehrfamilienhäuser",
@@ -335,7 +336,7 @@
     },
     "eyebrow": "01 · Häufige Fragen",
     "heading": "Zwölf direkte Antworten für <em>Eigentümer</em>",
-    "intro": "Hier finden Sie konkrete Antworten zum praktischen Ablauf beim Direktverkauf vermieteter Wohnungen und Häuser in den Niederlanden.",
+    "intro": "Hier finden Sie konkrete Antworten zum praktischen Ablauf beim Direktverkauf vermieteter Wohnungen und Häuser in den Deutschland.",
     "legalNote": "Diese Übersicht bietet allgemeine Sachinformationen zu unserem Ankaufsprozess und ersetzt keine individuelle Rechts- oder Steuerberatung.",
     "groups": {
       "process": {
@@ -364,7 +365,7 @@
           "q1": {
             "id": "faq-tenants-1",
             "question": "Müssen meine Mieter wegen des Verkaufs ausziehen?",
-            "answer": "Nein, alle Mieter bleiben ungestört in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+            "answer": "Nein, alle Mieter bleiben ungestört in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß deutschem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
           },
           "q2": {
             "id": "faq-tenants-2",
@@ -388,8 +389,8 @@
           },
           "q2": {
             "id": "faq-price-2",
-            "question": "Wer übernimmt die Kosten für Notar und Kadaster?",
-            "answer": "{name} trägt sowohl die Gebühren für den Notar als auch die Eintragungskosten beim Kadaster. Der vereinbarte Kaufpreis steht Ihnen ohne Abzug dieser Nebenkosten zu."
+            "question": "Wer übernimmt die Kosten für Notar und Grundbuch?",
+            "answer": "{name} trägt sowohl die Gebühren für den Notar als auch die Eintragungskosten beim Grundbuch. Der vereinbarte Kaufpreis steht Ihnen ohne Abzug dieser Nebenkosten zu."
           },
           "q3": {
             "id": "faq-price-3",
@@ -414,7 +415,7 @@
           "q3": {
             "id": "faq-privacy-3",
             "question": "Wer sieht meine eingereichten Mietverträge und Unterlagen?",
-            "answer": "Nur unser Amsterdamer Ankaufsteam prüft Ihre Dokumente vertraulich zur Angebotserstellung. Bei ausbleibendem Verkauf löschen wir die Unterlagen auf Wunsch umgehend."
+            "answer": "Nur unser Berliner Ankaufsteam prüft Ihre Dokumente vertraulich zur Angebotserstellung. Bei ausbleibendem Verkauf löschen wir die Unterlagen auf Wunsch umgehend."
           }
         }
       }
@@ -422,28 +423,28 @@
     "cta": {
       "eyebrow": "02 · Noch eine Frage",
       "heading": "Fragen Sie uns <em>direkt</em>",
-      "body": "Rufen Sie uns an oder schreiben Sie uns mit Ihrer Frage zu einer vermieteten Wohnung oder einem Mehrfamilienhaus in den Niederlanden.",
+      "body": "Rufen Sie uns an oder schreiben Sie uns mit Ihrer Frage zu einer vermieteten Wohnung oder einem Mehrfamilienhaus in den Deutschland.",
       "phoneLabel": "Direktwahl"
     }
   },
   "about": {
     "meta": {
       "title": "Über uns",
-      "description": "{name} wurde {year} in Amsterdam gegründet und hat seither über {units, number} vermietete Wohneinheiten direkt von Eigentümern in den Niederlanden erworben."
+      "description": "{name} wurde {year} in Berlin gegründet und hat seither über {units, number} vermietete Wohneinheiten direkt von Eigentümern in den Deutschland erworben."
     },
     "eyebrow": "01 · Über uns",
-    "heading": "Bestandskäufer mit Sitz in <em>Amsterdam</em>",
-    "intro": "Seit {year} kauft {name} vermietete Wohnungen und Wohnhäuser in den gesamten Niederlanden direkt von privaten Eigentümern für die langfristige Bewirtschaftung.",
+    "heading": "Bestandskäufer mit Sitz in <em>Berlin</em>",
+    "intro": "Seit {year} kauft {name} vermietete Wohnungen und Wohnhäuser in den gesamten Deutschland direkt von privaten Eigentümern für die langfristige Bewirtschaftung.",
     "story": {
       "eyebrow": "02 · Hintergrund",
       "heading": "Über {units, number} vermietete Einheiten seit <em>{year}</em>",
       "p1": "Private Vermieter, die eine vermietete Wohnung oder ein geerbtes Mehrfamilienhaus abgeben möchten, stehen oft zwischen monatelangen Besichtigungen und unsicheren Käuferfinanzierungen.",
-      "p2": "Wir haben {name} als ruhigen dritten Weg aufgebaut. Seit {year} hat unser Amsterdamer Team mehr als {units, number} Einheiten aus eigenen Mitteln angekauft, laufende Mietverträge lückenlos fortgeführt und zum Wunschtermin der Verkäufer beurkundet."
+      "p2": "Wir haben {name} als ruhigen dritten Weg aufgebaut. Seit {year} hat unser Berliner Team mehr als {units, number} Einheiten aus eigenen Mitteln angekauft, laufende Mietverträge lückenlos fortgeführt und zum Wunschtermin der Verkäufer beurkundet."
     },
     "nameStory": {
       "eyebrow": "03 · Der Name",
       "heading": "Warum wir <em>{name}</em> heißen",
-      "body": "Das niederländische Wort huur bedeutet Miete, baken steht für Leuchtfeuer oder Seezeichen. Zusammen beschreibt der Name unseren Anspruch beim Verkauf vermieteter Häuser: klare Orientierung, Verlässlichkeit für bestehende Mietverträge und ein festes Gegenüber bis zum Notartermin."
+      "body": "Das deutsche Wort huur bedeutet Miete, baken steht für Leuchtfeuer oder Seezeichen. Zusammen beschreibt der Name unseren Anspruch beim Verkauf vermieteter Häuser: klare Orientierung, Verlässlichkeit für bestehende Mietverträge und ein festes Gegenüber bis zum Notartermin."
     },
     "principles": {
       "eyebrow": "04 · Arbeitsweise",
@@ -469,25 +470,25 @@
     "team": {
       "eyebrow": "05 · Team",
       "heading": "Ihre Ansprechpartner",
-      "intro": "Vier feste Ansprechpartner begleiten Bewertung, Vertragsprüfung und Gespräche persönlich aus Amsterdam.",
+      "intro": "Vier feste Ansprechpartner begleiten Bewertung, Vertragsprüfung und Gespräche persönlich aus Berlin.",
       "members": {
         "m1": {
           "name": "Hendrik",
           "initials": "HV",
           "role": "Geschäftsführer",
-          "bio": "Verantwortet Ankauf und Endbewertung, zuvor fünfzehn Jahre in der niederländischen Wohnungsbewirtschaftung tätig."
+          "bio": "Verantwortet Ankauf und Endbewertung, zuvor fünfzehn Jahre in der deutschen Wohnungsbewirtschaftung tätig."
         },
         "m2": {
           "name": "Katrin",
           "initials": "KL",
           "role": "Leitung Bewertung",
-          "bio": "Prüft Kaltmiete, Mietvertragsstruktur und lokale Marktbedingungen in niederländischen Städten."
+          "bio": "Prüft Kaltmiete, Mietvertragsstruktur und lokale Marktbedingungen in deutschen Städten."
         },
         "m3": {
           "name": "Lukas",
           "initials": "LB",
           "role": "Transaktion und Notariat",
-          "bio": "Bereitet Katasterunterlagen (Kadaster) vor, stimmt Notartermine ab und begleitet die fristgerechte Auszahlung."
+          "bio": "Bereitet Katasterunterlagen (Grundbuch) vor, stimmt Notartermine ab und begleitet die fristgerechte Auszahlung."
         },
         "m4": {
           "name": "Marleen",
@@ -498,14 +499,14 @@
       }
     },
     "office": {
-      "eyebrow": "06 · Amsterdam-Centrum",
+      "eyebrow": "06 · Berlin-Mitte",
       "heading": "Unser Büro",
-      "address": "{name}\n{street}\n{postalCode} Amsterdam"
+      "address": "{name}\n{street}\n{postalCode} Berlin"
     },
     "cta": {
       "eyebrow": "07 · Direktkontakt",
       "heading": "Sprechen Sie mit <em>uns</em> über Ihr Haus",
-      "body": "Rufen Sie unser Amsterdamer Büro direkt für ein erstes, unverbindliches Gespräch an.",
+      "body": "Rufen Sie unser Berliner Büro direkt für ein erstes, unverbindliches Gespräch an.",
       "phoneLabel": "Direktwahl"
     }
   },
@@ -516,17 +517,17 @@
     },
     "eyebrow": "01 · Direktkontakt",
     "heading": "Unverbindliches Angebot <em>anfordern</em>",
-    "lead1": "Sprechen Sie direkt mit unserem Amsterdamer Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden eine erste Bewertung. Jede Anfrage behandeln wir vertraulich und ohne Verpflichtung.",
+    "lead1": "Sprechen Sie direkt mit unserem Berliner Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden eine erste Bewertung. Jede Anfrage behandeln wir vertraulich und ohne Verpflichtung.",
     "lead2": "Sie benötigen vor dem Anruf weder ein Exposé noch ein Gutachten. Die Angabe von Straße, Einheitenanzahl und aktueller Kaltmiete genügt für die Ersteinschätzung.",
     "detailsTitle": "Direkte Kontaktdaten",
     "addressTitle": "Anschrift",
-    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "address": "{name}\n{street}\n{postalCode} Berlin",
     "prepare": {
       "eyebrow": "02 · Hilfreich fürs Gespräch",
       "heading": "Drei Angaben für eine zügige Bewertung",
       "i1": "Adresse des Objekts und ungefähres Baujahr.",
       "i2": "Anzahl der Wohn- oder Gewerbeeinheiten sowie Gesamtwohnfläche.",
-      "i3": "Aktuelle Kaltmiete (kale huur) und Hinweis, ob alle Einheiten vermietet sind."
+      "i3": "Aktuelle Kaltmiete (Nettokaltmiete) und Hinweis, ob alle Einheiten vermietet sind."
     },
     "sidebarEyebrow": "Angebot innerhalb von {hours, number} Stunden",
     "privacyLink": "Wie wir Ihre Anfrage schützen (DSGVO)"
@@ -534,15 +535,15 @@
   "legalNotice": {
     "meta": {
       "title": "Impressum",
-      "description": "Gesetzliche Unternehmens-, Handelsregister- und Kontaktdaten von {name} in Amsterdam."
+      "description": "Anbieterkennzeichnung, Register- und Kontaktdaten von {name} in Berlin."
     },
-    "eyebrow": "Pflichtangaben",
+    "eyebrow": "Rechtliche Angaben",
     "heading": "<em>Impressum</em>",
-    "intro": "Gesetzliche Pflichtangaben für {name} mit Sitz in Amsterdam.",
+    "intro": "Angaben gemäß § 5 DDG sowie den gesetzlichen Informationspflichten für {name}.",
     "sections": {
       "company": {
-        "title": "Unternehmen und Anschrift",
-        "body": "{legalName}\n{street}\n{postalCode} Amsterdam\nNiederlande"
+        "title": "Anbieter und Anschrift",
+        "body": "{legalName}\n{street}\n{postalCode} {city}\nDeutschland"
       },
       "contact": {
         "title": "Kontakt",
@@ -551,26 +552,30 @@
       },
       "management": {
         "title": "Vertretung",
-        "body": "Vertretungsberechtigter Geschäftsführer: {director}"
+        "body": "Vertreten durch den Geschäftsführer {director}."
       },
       "register": {
         "title": "Handelsregister",
-        "body": "Register: {court}\nRegisternummer: {registerNumber}"
+        "body": "Eingetragen beim {court}\nHandelsregisternummer: {registerNumber}"
       },
       "vat": {
-        "title": "Umsatzsteuer-ID",
-        "body": "Niederländische Umsatzsteuer-Identifikationsnummer (BTW): {vatId}"
+        "title": "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG",
+        "body": "Umsatzsteuer-ID: {vatId}"
       },
       "editorial": {
-        "title": "Inhaltlich verantwortlich",
-        "body": "{director}\n{name}, {street}, {postalCode} Amsterdam"
+        "title": "Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV",
+        "body": "{director}\n{name}, {street}, {postalCode} {city}"
+      },
+      "dispute": {
+        "title": "Verbraucherstreitbeilegung",
+        "body": "Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
       }
     }
   },
   "privacy": {
     "meta": {
       "title": "Datenschutz",
-      "description": "Datenschutzerklärung darüber, wie {name} Kontaktanfragen und technische Serverlogs nach DSGVO verarbeitet."
+      "description": "Datenschutzhinweise zur Verarbeitung von Anfragen und technischen Serverlogs durch {name} nach der DSGVO."
     },
     "eyebrow": "Datenschutz",
     "heading": "<em>Datenschutzerklärung</em>",
@@ -578,39 +583,39 @@
     "sections": {
       "controller": {
         "title": "1. Verantwortlicher",
-        "body": "Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die {legalName}, {street}, {postalCode} Amsterdam, Niederlande. Sie erreichen uns unter {email} oder telefonisch unter {phone}."
+        "body": "Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist {legalName}, {street}, {postalCode} {city}. Sie erreichen uns unter {email} oder telefonisch unter {phone}."
       },
       "data": {
         "title": "2. Welche Daten wir verarbeiten",
-        "body": "Beim Aufruf unserer Seiten erfassen technische Server-Logfiles IP-Adresse, Datum, Uhrzeit, aufgerufene Seite und Browsertyp. Wenn Sie uns per Telefon oder E-Mail zu einer Immobilie kontaktieren, verarbeiten wir Ihre Kontaktdaten sowie die von Ihnen mitgeteilten Objektangaben."
+        "body": "Beim Besuch unserer Seiten erfassen technische Serverlogs Ihre IP-Adresse, Datum, Uhrzeit, die aufgerufene Seite und den Browsertyp. Über das Formular verarbeiten wir Adresse, Anzahl der Einheiten, Miete, Vermietungsstatus, Ihren Namen, E-Mail-Adresse, Telefonnummer und Ihre Nachricht."
       },
       "purposes": {
         "title": "3. Zwecke und Rechtsgrundlagen",
-        "body": "Server-Logfiles dienen dem sicheren und stabilen Betrieb der Website auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO. Objekt- und Kontaktdaten verarbeiten wir ausschließlich zur Prüfung Ihrer Anfrage und zur Erstellung eines unverbindlichen Angebots gemäß Art. 6 Abs. 1 lit. b DSGVO."
+        "body": "Serverlogs halten die Website sicher und technisch stabil (Art. 6 Abs. 1 lit. f DSGVO). Ihre Anfrage verarbeiten wir zur Vorbereitung eines unverbindlichen Angebots (Art. 6 Abs. 1 lit. b DSGVO). Google Tag Manager laden wir nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO)."
       },
       "retention": {
         "title": "6. Speicherdauer",
-        "body": "Eingereichte Immobilienanfragen werden spätestens nach {months, number} Monaten gelöscht oder anonymisiert, sofern nach einem Kaufabschluss keine gesetzlichen Handels- oder steuerrechtlichen Aufbewahrungspflichten greifen. Technische Zugriffsprotokolle laufen nach kurzen Betriebszyklen automatisch ab."
+        "body": "Eingereichte Anfragen löschen oder anonymisieren wir nach {months, number} Monaten, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Technische Serverlogs verfallen in kurzen Zyklen."
       },
       "rights": {
         "title": "8. Ihre Rechte",
-        "body": "Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei der niederländischen Datenschutzaufsichtsbehörde (Autoriteit Persoonsgegevens)."
+        "body": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Sie können sich bei einer Aufsichtsbehörde beschweren, in unserem Fall bei {authority}, {authorityUrl}. Eine automatisierte Entscheidungsfindung mit rechtlicher Wirkung findet nicht statt."
       },
       "contact": {
         "title": "9. Datenschutzkontakt",
-        "body": "Für Auskünfte oder Fragen zum Datenschutz wenden Sie sich an {email} oder schriftlich an unsere oben genannte Amsterdamer Anschrift."
+        "body": "Bei Fragen zum Datenschutz oder zur Ausübung Ihrer Rechte schreiben Sie an {email} oder an unsere Geschäftsadresse in {city}."
       },
       "processors": {
         "title": "4. Auftragsverarbeiter und Empfänger",
-        "body": "Ihre Anfrage wird ausschließlich mit unserem Ankaufsteam sowie geprüften EU-Infrastrukturanbietern auf Basis von Auftragsverarbeitungsverträgen geteilt: PostgreSQL-Datenbankhosting in der Europäischen Union, verschlüsselter E-Mail-Versand und Cloudflare Turnstile zum Schutz vor automatisiertem Missbrauch."
+        "body": "Wir teilen Ihre Anfrage nur mit unserem Ankaufsteam und mit Auftragsverarbeitern auf Grundlage eines Vertrags zur Auftragsverarbeitung: Vercel für das Hosting, Supabase für die Datenbankspeicherung innerhalb der Europäischen Union, Google für den E-Mail-Versand, Cloudflare Turnstile gegen automatisierten Missbrauch und Upstash für die Ratenbegrenzung. Google Tag Manager laden wir nur, wenn es aktiviert ist und Sie eingewilligt haben."
       },
       "transfers": {
-        "title": "5. Datenübermittlungen in Drittländer",
-        "body": "Anfragen werden innerhalb des Europäischen Wirtschaftsraums gespeichert. Sofern Sicherheits- oder Versanddienste Daten außerhalb des EWR verarbeiten, gelten Standardvertragsklauseln der Europäischen Kommission."
+        "title": "5. Übermittlung außerhalb des EWR",
+        "body": "Daten werden innerhalb des Europäischen Wirtschaftsraums gespeichert. Soweit ein Auftragsverarbeiter außerhalb des EWR verarbeitet, erfolgt dies auf Grundlage eines Angemessenheitsbeschlusses der Europäischen Kommission oder der Standardvertragsklauseln."
       },
       "storage": {
-        "title": "7. Sicherheit und Ratenbegrenzung",
-        "body": "Formularübermittlungen erfolgen vollständig verschlüsselt. Zur Abwehr automatisierter Anfragen ohne Speicherung Ihrer IP-Adresse verwendet unsere Ratenbegrenzung einen kryptografischen Einweg-Hash mit serverseitigem Schlüssel."
+        "title": "7. Sicherheit und Speicherung auf Ihrem Gerät",
+        "body": "Wir nutzen ausschließlich technisch notwendige Speicherung: ein Sprach-Cookie, Ihre Bewegungseinstellung und den Formularfortschritt im sessionStorage. Nach § 25 Abs. 2 TDDDG ist dafür keine Einwilligung erforderlich; ein Einwilligungsbanner zeigen wir nur, wenn Google Tag Manager aktiviert ist."
       }
     }
   },
@@ -712,8 +717,8 @@
       "thankYou": "Anfrage erhalten"
     },
     "posters": {
-      "heroAlt": "Niederländische Wohnstraße in der Dämmerung mit einem bernsteinfarben beleuchteten Fenster.",
-      "processAlt": "Abendaufnahme eines niederländischen Mietshauses mit warm beleuchteten Fenstern.",
+      "heroAlt": "Deutsche Wohnstraße in der Dämmerung mit einem bernsteinfarben beleuchteten Fenster.",
+      "processAlt": "Abendaufnahme eines deutschen Mietshauses mit warm beleuchteten Fenstern.",
       "beaconAlt": "Nächtliche Stadtsilhouette mit warmem Licht am Horizont."
     }
   },
@@ -724,7 +729,7 @@
     "stepAnnouncement": "Schritt {current, number} von {total, number}: {title}",
     "unavailable": {
       "title": "Das Online-Formular ist vorübergehend nicht erreichbar",
-      "body": "Bitte rufen Sie unser Ankaufsteam in Amsterdam direkt unter {phone} an oder senden Sie uns eine E-Mail, damit wir Ihre Eckdaten sofort aufnehmen."
+      "body": "Bitte rufen Sie unser Ankaufsteam in Berlin direkt unter {phone} an oder senden Sie uns eine E-Mail, damit wir Ihre Eckdaten sofort aufnehmen."
     },
     "serverErrors": {
       "tooFast": "Diese Eingabe ging ungewöhnlich schnell ein. Bitte prüfen Sie Ihre Angaben und senden Sie erneut.",
@@ -770,12 +775,12 @@
       },
       "city": {
         "label": "Ort",
-        "placeholder": "Amsterdam"
+        "placeholder": "Berlin"
       },
       "postcode": {
-        "label": "Niederländische Postleitzahl",
-        "placeholder": "1017 EG",
-        "hint": "Vier Ziffern und zwei Buchstaben, zum Beispiel 1017 EG."
+        "label": "Postleitzahl",
+        "placeholder": "10115",
+        "hint": "Fünf Ziffern, zum Beispiel 10115."
       },
       "occupancy": {
         "label": "Aktueller Vermietungsstatus",
@@ -786,7 +791,7 @@
         }
       },
       "monthlyRentEur": {
-        "label": "Monatliche Grundmiete (kale huur, EUR, optional)",
+        "label": "Monatliche Nettokaltmiete (ohne Nebenkosten)",
         "placeholder": "4.250",
         "hint": "Frei lassen, falls der genaue Betrag gerade nicht vorliegt."
       },
@@ -815,8 +820,8 @@
       },
       "phone": {
         "label": "Telefonnummer",
-        "placeholder": "+31 6 12345678",
-        "hint": "Niederländisches oder internationales Format für unseren Rückruf."
+        "placeholder": "+49 30 12345678",
+        "hint": "Eine deutsche oder internationale Nummer mit Ländervorwahl."
       },
       "contactTime": {
         "label": "Bevorzugte Anrufzeit (optional)",
@@ -845,7 +850,7 @@
       "unitsRequired": "Bitte geben Sie die Anzahl der Einheiten an.",
       "unitsRange": "Bitte geben Sie eine ganze Zahl bis maximal {maxUnits, number} ein.",
       "cityRequired": "Bitte geben Sie den Ort an.",
-      "postcodeInvalid": "Bitte geben Sie eine gültige niederländische Postleitzahl an (vier Ziffern, zwei Buchstaben).",
+      "postcodeInvalid": "Bitte geben Sie eine gültige deutsche Postleitzahl an (vier Ziffern, zwei Buchstaben).",
       "occupancyRequired": "Bitte wählen Sie den Vermietungsstatus.",
       "rentInvalid": "Bitte geben Sie einen gültigen Eurobetrag ein oder lassen Sie das Feld frei.",
       "messageTooLong": "Bitte begrenzen Sie Ihre Notiz auf höchstens {maxLength, number} Zeichen.",
@@ -864,8 +869,8 @@
     "heading": "Wir haben Ihre Anfrage <em>erhalten</em>",
     "neutralHeading": "Ihre Anfrage ist <em>vorgemerkt</em>",
     "referenceLabel": "Referenz",
-    "lead": "Vielen Dank für Ihre Objektangaben. Unser Ankaufsteam in Amsterdam meldet sich innerhalb von {hours, number} Stunden vertraulich bei Ihnen.",
-    "neutralLead": "Falls Sie soeben das Formular abgesendet haben, prüft unser Team in Amsterdam Ihre Anfrage innerhalb von {hours, number} Stunden.",
+    "lead": "Vielen Dank für Ihre Objektangaben. Unser Ankaufsteam in Berlin meldet sich innerhalb von {hours, number} Stunden vertraulich bei Ihnen.",
+    "neutralLead": "Falls Sie soeben das Formular abgesendet haben, prüft unser Team in Berlin Ihre Anfrage innerhalb von {hours, number} Stunden.",
     "stepsEyebrow": "Nächste Schritte",
     "stepsHeading": "Wie es weitergeht",
     "steps": {
@@ -882,7 +887,7 @@
       "s3": {
         "number": "03",
         "title": "Notar in {min, number} bis {max, number} Wochen",
-        "body": "Bei Einigung gehen Mietverträge nach art. 7:226 BW nahtlos bei einem niederländischen Notar über."
+        "body": "Bei Einigung gehen bestehende Mietverträge nach § 566 BGB des Bürgerlichen Gesetzbuchs auf {name} über und werden bei einem deutschen Notar beurkundet."
       }
     },
     "backHome": "Zur Startseite",
@@ -901,7 +906,7 @@
       "city": "Ort",
       "postcode": "Postleitzahl",
       "occupancy": "Vermietungsstatus",
-      "monthlyRent": "Monatliche Grundmiete",
+      "monthlyRent": "Monatliche Nettokaltmiete",
       "timeframe": "Zeitplan",
       "message": "Hinweise",
       "name": "Name Eigentümer",
@@ -926,13 +931,24 @@
       "body": "vielen Dank für Ihre Kontaktaufnahme mit {name}. Wir haben Ihre Angaben vertraulich erfasst und melden uns innerhalb von {hours, number} Stunden bei Ihnen.",
       "referenceLabel": "Ihre Referenznummer",
       "nextStepsTitle": "Die nächsten Schritte",
-      "step1": "Unser Ankaufsteam prüft die Kadasterdaten sowie die von Ihnen genannten Kennzahlen.",
+      "step1": "Unser Ankaufsteam prüft die Grundbuchdaten sowie die von Ihnen genannten Kennzahlen.",
       "step2": "Innerhalb von {hours, number} Stunden unterbreiten wir telefonisch oder schriftlich ein erstes unverbindliches Kaufangebot.",
-      "step3": "Bei Einigung erfolgt die Beurkundung durch einen niederländischen Notar in {min, number} bis {max, number} Wochen bei vollständigem Erhalt aller Mietverträge.",
-      "closing": "Falls sich vorab etwas ändert, antworten Sie einfach auf diese E-Mail oder rufen Sie uns innerhalb von {hours, number} Stunden in Amsterdam an.",
+      "step3": "Bei Einigung erfolgt die Beurkundung durch einen deutschen Notar in {min, number} bis {max, number} Wochen bei vollständigem Erhalt aller Mietverträge.",
+      "closing": "Falls sich vorab etwas ändert, antworten Sie einfach auf diese E-Mail oder rufen Sie uns innerhalb von {hours, number} Stunden in Berlin an.",
       "signature": "Mit freundlichen Grüßen,\nAnkaufsteam {name}",
       "phoneLabel": "Direktdurchwahl:",
       "subject": "{name}: Eingangsbestätigung {reference}"
     }
+  },
+  "errors": {
+    "title": "Etwas ist schiefgelaufen",
+    "body": "Die Seite konnte nicht geladen werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter {phone} an.",
+    "retry": "Erneut versuchen",
+    "home": "Zur Startseite"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "home": "Zur Startseite"
   }
 }

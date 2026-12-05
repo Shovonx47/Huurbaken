@@ -5,7 +5,7 @@ import {defineConfig, devices} from '@playwright/test';
  * or the values in `.env.local`. Next.js reads `.env.local` but never overwrites an
  * environment variable that is already set, so these win at runtime.
  */
-const TEST_ENV: Record<string, string> = {
+export const TEST_ENV: Record<string, string> = {
   LEAD_STORAGE: 'file',
   LEAD_DATA_DIR: '.data/e2e',
   EMAIL_TRANSPORT: 'capture',

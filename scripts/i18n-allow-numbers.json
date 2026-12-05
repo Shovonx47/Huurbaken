@@ -81,5 +81,12 @@
   "thankYou.steps.s1.number",
   "thankYou.steps.s2.number",
   "thankYou.steps.s3.number",
-  "thankYou.steps.s3.body"
+  "thankYou.steps.s3.body",
+  "legalNotice.meta.description",
+  "legalNotice.sections.company.body",
+  "legalNotice.sections.vat.title",
+  "legalNotice.sections.vat.body",
+  "legalNotice.sections.editorial.title",
+  "privacy.sections.storage.body",
+  "privacy.sections.rights.body"
 ]

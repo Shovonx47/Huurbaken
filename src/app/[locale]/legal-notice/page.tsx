@@ -70,6 +70,7 @@ export default async function LegalNoticePage({params}: PageProps) {
                   legalName: COMPANY.legalName,
                   street: COMPANY.address.street,
                   postalCode: COMPANY.address.postalCode,
+                  city: COMPANY.address.city,
                 })}
               </p>
             </section>
@@ -144,8 +145,16 @@ export default async function LegalNoticePage({params}: PageProps) {
                   name: COMPANY.brandName,
                   street: COMPANY.address.street,
                   postalCode: COMPANY.address.postalCode,
+                  city: COMPANY.address.city,
                 })}
               </p>
+            </section>
+
+            <section className="space-y-2 border-t border-stone pt-8">
+              <h2 className="font-display text-heading font-normal text-ink">
+                {t('sections.dispute.title')}
+              </h2>
+              <p className="text-body text-ink-2">{t('sections.dispute.body')}</p>
             </section>
           </div>
         </div>
