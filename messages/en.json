@@ -7,10 +7,25 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "ctaOffer": "Request an offer",
+    "breadcrumbsLabel": "Breadcrumb",
+    "homeCrumb": "Home",
+    "phoneLabel": "Direct line",
+    "emailLabel": "Email",
+    "hoursLabel": "Office hours",
+    "hoursValue": "Monday to Friday, {open} to {close}",
     "meta": {
       "titleTemplate": "%s | {name}",
       "defaultTitle": "{name} buys rented homes directly from their owners",
-      "defaultDescription": "{name} buys rented apartments and buildings directly from their owners: no broker, no viewing tours, a notarised sale in {min} to {max} weeks."
+      "defaultDescription": "{name} buys rented apartments and buildings directly from their owners: no broker, no viewing tours, a notarised sale in {min, number} to {max, number} weeks."
+    },
+    "whatsappAction": "Message via WhatsApp",
+    "whatsappPrefill": "Hello {name}, I would like to discuss a confidential offer for a rented property.",
+    "privacySettings": "Privacy settings",
+    "consentBanner": {
+      "title": "Cookie and analytics preferences",
+      "body": "We load optional analytics only with your consent so we can measure whether visitors reach our offer form. You can change your choice at any time.",
+      "accept": "Allow analytics",
+      "reject": "Essential only"
     }
   },
   "nav": {
@@ -21,43 +36,590 @@
     "about": "About us"
   },
   "footer": {
-    "tagline": "We buy rented homes and buildings directly from their owners. Based in Berlin.",
+    "tagline": "We buy rented homes and buildings directly from their owners. Based in Amsterdam.",
     "companyTitle": "Company",
     "legalTitle": "Legal",
     "addressTitle": "Address",
-    "address": "{legalName}\n{street}\n{postalCode} Berlin",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "privacy": "Privacy",
-    "impressum": "Legal notice",
-    "copyright": "© {year} {company}"
+    "legalNotice": "Legal notice",
+    "copyright": "© {year} {company}",
+    "reduceMotion": "Reduce motion"
   },
   "home": {
-    "eyebrow": "Direct from the owner · Berlin",
-    "headline": "We buy your rented home directly from you.",
-    "lead": "No broker, no viewing tours, no chain of buyers. {name} takes over the property as it stands, with the tenancy in place, and handles the notarisation from the first offer to the handover of the keys.",
+    "eyebrow": "01 · Direct acquisition · Amsterdam",
+    "headline": "Your tenants stay. Your building <em>sells</em>.",
+    "lead": "{name} buys rented homes and buildings straight from the owner. A first offer within {hours, number} hours, a notary on a date you choose.",
     "secondaryCta": "See how it works",
     "facts": {
       "valuation": {
         "label": "Valuation",
-        "value": "First offer within {hours} hours"
+        "value": "First offer within {hours, number} hours"
       },
       "closing": {
         "label": "Sale",
-        "value": "Closing in {min} to {max} weeks"
+        "value": "Closing in {min, number} to {max, number} weeks"
       },
       "cost": {
         "label": "Costs",
-        "value": "{commission, plural, =0 {No commission for the seller} other {{commission}% commission for the seller}}"
+        "value": "{commission, plural, =0 {No commission for the seller} other {{commission, number, percent} commission for the seller}}"
+      }
+    },
+    "stats": {
+      "offerLabel": "hours to an indicative offer",
+      "commissionLabel": "broker commission for sellers",
+      "closingLabel": "weeks to notarised closing",
+      "unitsLabel": "rental units acquired since {year}"
+    },
+    "process": {
+      "eyebrow": "02 · Process",
+      "heading": "From first call to <em>notary</em>",
+      "intro": "Five clear steps keep your sale quiet and predictable without public listings or weekend viewings.",
+      "cta": "See all five steps",
+      "steps": {
+        "s1": {
+          "number": "Step 01",
+          "title": "Tell us about the property",
+          "summary": "Share the address, unit count and net cold rent in a {minutes, number}-minute conversation or short note. No polished dossier is needed."
+        },
+        "s2": {
+          "number": "Step 02",
+          "title": "Offer within {hours, number} hours",
+          "summary": "We call you within {hours, number} hours with an indicative figure based on net rent (kale huur), building condition and lease terms."
+        },
+        "s3": {
+          "number": "Step 03",
+          "title": "Notarised closing on your date",
+          "summary": "After a brief visit and lease review, we sign at a notary of your choice within {min, number} to {max, number} weeks. {name} pays notary and Kadaster fees."
+        }
+      }
+    },
+    "comparison": {
+      "eyebrow": "03 · Comparison",
+      "heading": "Direct sale against the <em>open</em> market",
+      "intro": "Selling a tenanted building through an agent takes months of viewings and financing checks. A direct sale removes both.",
+      "bars": {
+        "marketLabel": "Typical brokered sale of a rented building",
+        "marketValue": "{min, number} to {max, number} weeks",
+        "huurbakenLabel": "{name} direct sale",
+        "huurbakenValue": "{min, number} to {max, number} weeks"
+      },
+      "table": {
+        "caption": "Comparison between a brokered open-market sale and a direct sale to Huurbaken",
+        "headers": {
+          "aspect": "Criterion",
+          "market": "Open-market broker sale",
+          "huurbaken": "Direct sale to {name}"
+        },
+        "rows": {
+          "cost": {
+            "aspect": "Cost",
+            "market": "Seller often shares brokerage fees and pays valuation prep.",
+            "huurbaken": "{commission, number, percent} commission; {name} covers notary and Kadaster fees."
+          },
+          "time": {
+            "aspect": "Time",
+            "market": "Often {min, number} to {max, number} weeks from listing to payout.",
+            "huurbaken": "Offer within {hours, number} hours; closing typically in {min, number} to {max, number} weeks."
+          },
+          "viewings": {
+            "aspect": "Viewings",
+            "market": "Repeated appointments with prospective buyers inside rented flats.",
+            "huurbaken": "One brief, pre-arranged visit by our acquisition team."
+          },
+          "certainty": {
+            "aspect": "Certainty",
+            "market": "Sales can fall through if a buyer's bank financing stalls.",
+            "huurbaken": "Purchased from our own funds with no bank financing condition."
+          },
+          "privacy": {
+            "aspect": "Privacy",
+            "market": "Address and photos sit publicly on property portals.",
+            "huurbaken": "Off-market throughout; documents stay strictly confidential."
+          },
+          "tenants": {
+            "aspect": "Tenants",
+            "market": "Uncertainty during long marketing and frequent visits.",
+            "huurbaken": "When ownership transfers, {name} enters the existing lease under the Dutch Civil Code ({section}). Rent, term and deposit stay as they are."
+          }
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "04 · Owners",
+      "heading": "What sellers <em>remember</em>",
+      "items": {
+        "q1": {
+          "quote": "We wanted to settle an inherited eight-flat house in Amsterdam-Zuid without unsettling long-standing tenants. From the first call to the notary appointment took five weeks.",
+          "author": "Sabine K.",
+          "meta": "Amsterdam-Zuid · Eight-unit apartment building"
+        },
+        "q2": {
+          "quote": "An estate agent quoted six months of viewings. Huurbaken gave us a realistic figure two days after we shared the rent schedule, and kept every detail of the lease intact.",
+          "author": "Thomas R.",
+          "meta": "Utrecht · Mixed-use building"
+        },
+        "q3": {
+          "quote": "Our flat had been rented to the same couple for fourteen years. Knowing the tenancy stayed untouched under {section} made the decision straightforward.",
+          "author": "Hanna M.",
+          "meta": "Rotterdam · Rented apartment"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "05 · Questions",
+      "heading": "Clear answers before you <em>decide</em>",
+      "cta": "Read all twelve questions",
+      "items": {
+        "q1": {
+          "id": "home-faq-1",
+          "question": "How quickly will I receive an indicative offer?",
+          "answer": "You receive an indicative figure by phone within {hours, number} hours of sharing your property details. It reflects the current net rent (kale huur), location, building condition and lease situation."
+        },
+        "q2": {
+          "id": "home-faq-2",
+          "question": "Do my tenants have to move out before the sale?",
+          "answer": "No, your tenants stay in their homes. When ownership transfers, {name} enters the lease under the Dutch Civil Code ({section}). Rent, term and deposit stay as they are."
+        },
+        "q3": {
+          "id": "home-faq-3",
+          "question": "Are there broker fees or notary costs for me as the seller?",
+          "answer": "No, you pay {commission, number, percent} commission and no transaction fees. {name} pays both the notary fees and the Kadaster registration charges."
+        },
+        "q4": {
+          "id": "home-faq-4",
+          "question": "Is the offer binding before we go to the notary?",
+          "answer": "No, every offer stays non-binding until the deed is signed before a notary. You decide freely whether and when to proceed."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "06 · Next step",
+      "heading": "Speak directly with our <em>acquisition</em> team",
+      "body": "Tell us briefly about your rented home or building and receive a confidential, non-binding valuation within {hours, number} hours.",
+      "phoneLabel": "Direct phone"
+    }
+  },
+  "howItWorks": {
+    "meta": {
+      "title": "How it works",
+      "description": "Five steps from your initial property overview to notarised closing in {min, number} to {max, number} weeks, with tenants staying in place."
+    },
+    "eyebrow": "01 · Process",
+    "heading": "Five steps from first call to <em>handover</em>",
+    "intro": "Selling a rented property does not require an online listing or months of viewings. Here is how a direct acquisition with {name} runs from day one.",
+    "steps": {
+      "eyebrow": "Step by step",
+      "heading": "The five stages of a direct <em>sale</em>",
+      "s1": {
+        "number": "01",
+        "title": "Tell us about the property",
+        "body": "Give us the address, number of units and basic rent details in a {minutes, number}-minute call or short message. No formal exposé or staging is required."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Indicative offer within {hours, number} hours",
+        "body": "Within {hours, number} hours our acquisition team calls you back with a first indicative offer based on net rent (kale huur), micro-location, technical state and lease structure."
+      },
+      "s3": {
+        "number": "03",
+        "title": "A brief visit and lease review",
+        "body": "If the direction suits you, one specialist visits briefly by appointment and reviews the tenancy agreements. Neighbours and tenants face no groups of strangers."
+      },
+      "s4": {
+        "number": "04",
+        "title": "Written final offer, no obligation",
+        "body": "Following the inspection we issue a clear written purchase offer stating the exact price and timeline. The proposal carries no obligation until notarisation."
+      },
+      "s5": {
+        "number": "05",
+        "title": "Notary appointment and payment on your date",
+        "body": "We complete in {min, number} to {max, number} weeks at a notary of your choosing, on a date that fits your schedule. {name} funds the purchase directly and covers notary and Kadaster fees."
+      }
+    },
+    "checklist": {
+      "eyebrow": "02 · Documents",
+      "heading": "What we <em>need</em> from you",
+      "intro": "For the first valuation we only need basic figures. Remaining records follow smoothly before notarisation.",
+      "items": {
+        "i1": "Street address, building type and number of residential or commercial units.",
+        "i2": "Current net rent (kale huur) and an overview of service charges.",
+        "i3": "Copies of existing tenancy agreements (huurovereenkomst) and any addenda.",
+        "i4": "Approximate floor area and, once available, a recent Kadaster extract.",
+        "i5": "Notes on recent roof, heating or facade work and any pending repairs."
+      }
+    },
+    "tenants": {
+      "eyebrow": "03 · Tenants",
+      "heading": "What happens to your <em>tenants</em>",
+      "p1": "Nothing changes in your tenants’ daily lives. When ownership transfers, {name} enters the existing tenancy under the Dutch Civil Code ({section}). Rent, term and deposit stay as they are.",
+      "p2": "Agreed rent levels, security deposits and notice protections stay in force. Our team takes over management calmly and communicates directly with tenants only once ownership has transferred."
+    },
+    "cta": {
+      "eyebrow": "04 · Valuation",
+      "heading": "Ready for an initial <em>figure</em>?",
+      "body": "Speak directly with our Amsterdam team to receive a non-binding indicative proposal within {hours, number} hours.",
+      "phoneLabel": "Direct phone"
+    }
+  },
+  "whyHuurbaken": {
+    "meta": {
+      "title": "Why Huurbaken",
+      "description": "Why owners sell tenanted apartments and buildings directly to {name}: own funds, {commission, number, percent} commission and full protection for existing leases."
+    },
+    "eyebrow": "01 · Principles",
+    "heading": "Built for rented buildings. And for the people <em>inside</em>.",
+    "intro": "On the open market, tenanted buildings often sit unsold while buyers wait on mortgage approvals or ask for vacant possession. {name} works the opposite way.",
+    "principles": {
+      "p1": {
+        "number": "01",
+        "title": "Own funds, no bank delay",
+        "body": "We acquire directly from our own capital. Offers never hinge on bank credit committees or prolonged financing contingencies."
+      },
+      "p2": {
+        "number": "02",
+        "title": "Confidential throughout",
+        "body": "Your property never appears on public listing portals. Valuation records stay inside our Amsterdam acquisition team."
+      },
+      "p3": {
+        "number": "03",
+        "title": "Tenancies left intact",
+        "body": "When ownership transfers, {name} enters every existing tenancy under the Dutch Civil Code ({section}). Rent, term and deposit stay as they are."
+      },
+      "p4": {
+        "number": "04",
+        "title": "Transparent transaction costs",
+        "body": "There is {commission, number, percent} seller commission. {name} pays both notary fees and Kadaster registration costs."
+      }
+    },
+    "comparison": {
+      "eyebrow": "02 · Side by side",
+      "heading": "Comparing your selling <em>options</em>"
+    },
+    "whatWeBuy": {
+      "eyebrow": "03 · Criteria",
+      "heading": "What we <em>buy</em> across the Netherlands",
+      "intro": "Since {year}, {name} has acquired over {units, number} rented units across Dutch cities and regional centres. We review properties individually rather than applying rigid automated templates.",
+      "items": {
+        "t1": {
+          "title": "Rented flats",
+          "body": "Rented apartments and split units with sitting tenants in Dutch cities, including long-standing leases."
+        },
+        "t2": {
+          "title": "Apartment buildings",
+          "body": "Pre-war brick townhouses and post-war apartment blocks of four to forty units, whether maintained or in need of modernisation."
+        },
+        "t3": {
+          "title": "Mixed-use buildings",
+          "body": "Residential buildings with ground-floor retail, practice rooms or workshops alongside upper-floor flats."
+        },
+        "t4": {
+          "title": "Portfolios",
+          "body": "Groups of two to several rented buildings transferred together in a single coordinated notarisation."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "04 · Next step",
+      "heading": "Discuss your property in <em>confidence</em>",
+      "body": "Speak with us directly for an indicative offer within {hours, number} hours and zero broker fees.",
+      "phoneLabel": "Direct phone"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "FAQ",
+      "description": "Direct answers on timing, valuation, {commission, number, percent} commission, tenant rights under {section} and data privacy when selling to {name}."
+    },
+    "eyebrow": "01 · Frequently asked questions",
+    "heading": "Twelve direct answers for <em>owners</em>",
+    "intro": "Every question below covers how a direct sale works in practice for rented apartments and buildings in the Netherlands.",
+    "legalNote": "This page gives general factual information on our acquisition process and does not replace individual legal or tax advice.",
+    "groups": {
+      "process": {
+        "title": "Process",
+        "items": {
+          "q1": {
+            "id": "faq-process-1",
+            "question": "How quickly do I get a first offer?",
+            "answer": "We call you within {hours, number} hours with an indicative offer. Our valuation team reviews the net rent (kale huur), building condition and local comparable transactions right after your call."
+          },
+          "q2": {
+            "id": "faq-process-2",
+            "question": "How long does it take to complete the sale?",
+            "answer": "Most purchases close within {min, number} to {max, number} weeks at a notary you select. Because we buy from our own funds, we match your preferred handover and payment date."
+          },
+          "q3": {
+            "id": "faq-process-3",
+            "question": "Will groups of strangers walk through the apartments?",
+            "answer": "No, there are no open house tours or multiple buyer visits. One acquisition specialist arranges a single brief inspection after you confirm the indicative price direction."
+          }
+        }
+      },
+      "tenants": {
+        "title": "Tenants",
+        "items": {
+          "q1": {
+            "id": "faq-tenants-1",
+            "question": "Do my tenants have to move out?",
+            "answer": "No, your tenants remain in their homes without interruption. When ownership transfers, {name} enters the existing lease under the Dutch Civil Code ({section}). Rent, term and deposit stay as they are."
+          },
+          "q2": {
+            "id": "faq-tenants-2",
+            "question": "Can the buyer alter existing rents or lease terms on transfer?",
+            "answer": "No, every clause of the existing tenancy stays binding after closing. Security deposits and statutory tenant protections remain fully preserved."
+          },
+          "q3": {
+            "id": "faq-tenants-3",
+            "question": "When are tenants informed about the change of ownership?",
+            "answer": "Tenants are informed clearly only after notarisation or when an arranged brief visit requires access. Earlier discussions with you remain completely confidential."
+          }
+        }
+      },
+      "price": {
+        "title": "Price and costs",
+        "items": {
+          "q1": {
+            "id": "faq-price-1",
+            "question": "Do I pay any commission or marketing fee?",
+            "answer": "No, selling directly to {name} carries {commission, number, percent} commission for the seller. You pay neither brokerage fees nor photography or portal charges."
+          },
+          "q2": {
+            "id": "faq-price-2",
+            "question": "Who pays the notary and land registry fees?",
+            "answer": "{name} pays both the notary fees and the Kadaster transfer costs. Your agreed purchase price is the gross figure you receive."
+          },
+          "q3": {
+            "id": "faq-price-3",
+            "question": "How does Huurbaken calculate its purchase price?",
+            "answer": "Valuation rests on net rent (kale huur), physical condition, location and the specific lease terms. We factor in long-term holding rather than short-term resale speculation."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "items": {
+          "q1": {
+            "id": "faq-privacy-1",
+            "question": "Will my property ever appear on public property portals?",
+            "answer": "No, {name} buys for its own portfolio and never lists properties publicly. Addresses and photographs are not shared on portals or with external brokers."
+          },
+          "q2": {
+            "id": "faq-privacy-2",
+            "question": "Am I committed once I request an offer?",
+            "answer": "No, both our indicative valuation and written final offer remain strictly non-binding. A sale becomes binding only when signed before a notary."
+          },
+          "q3": {
+            "id": "faq-privacy-3",
+            "question": "Who sees the lease and building documents I share?",
+            "answer": "Only our Amsterdam acquisition team accesses your records to evaluate the purchase. Documents are handled confidentially and deleted upon request if you decide against selling."
+          }
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "02 · Still have a question",
+      "heading": "Ask our team <em>directly</em>",
+      "body": "Call us or write with your question about a rented home or residential building anywhere in the Netherlands.",
+      "phoneLabel": "Direct phone"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About us",
+      "description": "Founded in Amsterdam in {year}, {name} has acquired over {units, number} rented units directly from private and family owners across the Netherlands."
+    },
+    "eyebrow": "01 · About us",
+    "heading": "Direct property buyers rooted in <em>Amsterdam</em>",
+    "intro": "Founded in {year}, {name} acquires rented homes and residential buildings directly from private owners across the Netherlands and holds them for the long term.",
+    "story": {
+      "eyebrow": "02 · Background",
+      "heading": "Over {units, number} rented homes acquired since <em>{year}</em>",
+      "p1": "Private landlords who wish to sell a tenanted flat or an inherited apartment house often face an uncomfortable choice: months of public viewings that unsettle tenants, or steep discounts demanded by speculative resellers.",
+      "p2": "We built {name} to offer a calmer third path. Since {year}, our Amsterdam team has acquired more than {units, number} residential units using our own capital, stepping cleanly into existing tenancies and completing every transfer on the seller’s timeline."
+    },
+    "nameStory": {
+      "eyebrow": "03 · The name",
+      "heading": "Why we are called <em>{name}</em>",
+      "body": "The word huur is Dutch for rent, and baken means beacon. Together they stand for clear orientation when selling a tenanted home: straight answers, steady stewardship of leases and an open window lit at the end of the process."
+    },
+    "principles": {
+      "eyebrow": "04 · How we work",
+      "heading": "Three commitments we hold to",
+      "items": {
+        "p1": {
+          "number": "01",
+          "title": "Long-term ownership",
+          "body": "We hold the apartments and buildings we buy rather than flipping them, so existing tenants stay secure."
+        },
+        "p2": {
+          "number": "02",
+          "title": "Direct capital",
+          "body": "Buying with own funds lets us commit to a firm timeline and cover notary and Kadaster costs ourselves."
+        },
+        "p3": {
+          "number": "03",
+          "title": "Plain figures",
+          "body": "Valuations rest transparently on net rent (kale huur), physical state and location rather than vague price ranges."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "05 · Team",
+      "heading": "The people you speak with",
+      "intro": "Four specialists handle valuations, legal preparation and landlord conversations personally from Amsterdam.",
+      "members": {
+        "m1": {
+          "name": "Hendrik",
+          "initials": "HV",
+          "role": "Managing Director",
+          "bio": "Leads acquisitions and final valuations; previously worked fifteen years in Dutch residential asset management."
+        },
+        "m2": {
+          "name": "Katrin",
+          "initials": "KL",
+          "role": "Head of Valuations",
+          "bio": "Assesses net rent, lease structures and municipal regulations across Dutch residential markets."
+        },
+        "m3": {
+          "name": "Lukas",
+          "initials": "LB",
+          "role": "Transaction & Notary Coordination",
+          "bio": "Prepares Kadaster records, coordinates notary appointments and oversees punctual payouts."
+        },
+        "m4": {
+          "name": "Marleen",
+          "initials": "MS",
+          "role": "Tenant & Property Transitions",
+          "bio": "Manages calm post-closing onboarding so existing tenants experience continuity from day one."
+        }
+      }
+    },
+    "office": {
+      "eyebrow": "06 · Amsterdam-Centrum",
+      "heading": "Where to reach us",
+      "address": "{name}\n{street}\n{postalCode} Amsterdam"
+    },
+    "cta": {
+      "eyebrow": "07 · Direct inquiry",
+      "heading": "Talk through your property with <em>us</em>",
+      "body": "Call our Amsterdam desk directly for an initial, non-binding conversation.",
+      "phoneLabel": "Direct phone"
+    }
+  },
+  "getAnOffer": {
+    "meta": {
+      "title": "Request an offer",
+      "description": "Contact {name} directly by phone or email for a confidential, non-binding offer on your rented property within {hours, number} hours."
+    },
+    "eyebrow": "01 · Direct contact",
+    "heading": "Request a non-binding <em>offer</em>",
+    "lead1": "Speak straight with our acquisition team in Amsterdam to receive an indicative valuation within {hours, number} hours. Every inquiry is handled confidentially and carries no obligation.",
+    "lead2": "You do not need an appraisal report before calling. Sharing the street, unit count and current net rent is enough for a first assessment.",
+    "detailsTitle": "Direct contact details",
+    "addressTitle": "Office address",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "prepare": {
+      "eyebrow": "02 · Helpful on the call",
+      "heading": "Three details that speed up your valuation",
+      "i1": "Property address and approximate year of construction.",
+      "i2": "Number of residential or commercial units and total floor area.",
+      "i3": "Current net rent (kale huur) and whether all units are let."
+    },
+    "sidebarEyebrow": "Offer within {hours, number} hours",
+    "privacyLink": "How we protect your inquiry (GDPR)"
+  },
+  "legalNotice": {
+    "meta": {
+      "title": "Legal notice",
+      "description": "Corporate, Chamber of Commerce (KvK) and contact information for {name} in Amsterdam."
+    },
+    "eyebrow": "Legal information",
+    "heading": "Legal <em>notice</em>",
+    "intro": "Information pursuant to statutory disclosure obligations for {name}.",
+    "sections": {
+      "company": {
+        "title": "Company and address",
+        "body": "{legalName}\n{street}\n{postalCode} Amsterdam\nNetherlands"
+      },
+      "contact": {
+        "title": "Contact",
+        "phoneLabel": "Phone",
+        "emailLabel": "Email"
+      },
+      "management": {
+        "title": "Representation",
+        "body": "Represented by Managing Director {director}."
+      },
+      "register": {
+        "title": "Commercial register",
+        "body": "Registered at {court}\nRegistration number: {registerNumber}"
+      },
+      "vat": {
+        "title": "VAT identification number",
+        "body": "VAT identification number (BTW): {vatId}"
+      },
+      "editorial": {
+        "title": "Editorial responsibility",
+        "body": "{director}\n{name}, {street}, {postalCode} Amsterdam"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy",
+      "description": "Privacy notice explaining how {name} processes contact inquiries and technical server logs under the GDPR."
+    },
+    "eyebrow": "Data protection",
+    "heading": "Privacy <em>notice</em>",
+    "intro": "This privacy notice explains how {name} handles personal data when you visit this website or contact our acquisition team.",
+    "sections": {
+      "controller": {
+        "title": "1. Controller",
+        "body": "The controller responsible for data processing under the General Data Protection Regulation (GDPR) is {legalName}, {street}, {postalCode} Amsterdam, Netherlands. You can reach us at {email} or by phone on {phone}."
+      },
+      "data": {
+        "title": "2. Data we process",
+        "body": "When you visit our pages, technical access logs record your IP address, date, time, requested path and browser type. When you email or call us about a property, we process your contact details and the property information you choose to share."
+      },
+      "purposes": {
+        "title": "3. Purposes and legal bases",
+        "body": "Server logs keep the website technically reliable and secure on the basis of our legitimate interest under Art. 6(1)(f) GDPR. Contact and property details are processed strictly to review your inquiry and prepare a non-binding offer under Art. 6(1)(b) GDPR."
+      },
+      "retention": {
+        "title": "6. Retention",
+        "body": "Submitted property inquiries are deleted or anonymised after {months, number} months unless statutory commercial or tax retention duties apply following a concluded purchase. Technical logs cycle automatically after brief operational intervals."
+      },
+      "rights": {
+        "title": "8. Your rights",
+        "body": "Under the GDPR you have the right to request access, rectification, erasure, restriction of processing, data portability and objection to processing, as well as the right to lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
+      },
+      "contact": {
+        "title": "9. Privacy contact",
+        "body": "To exercise any of these rights or ask a question about data protection, write to {email} or send a letter to our Amsterdam office address above."
+      },
+      "processors": {
+        "title": "4. Processors and recipients",
+        "body": "Your inquiry is shared only with our acquisition team and vetted EU infrastructure providers working under data processing agreements: PostgreSQL database hosting inside the European Union, encrypted transactional email delivery, and Cloudflare Turnstile for automated spam prevention."
+      },
+      "transfers": {
+        "title": "5. International data transfers",
+        "body": "Lead records are stored in the European Economic Area. Where security or email infrastructure routes traffic outside the EEA, transfers rely on European Commission Standard Contractual Clauses and equivalent safeguards."
+      },
+      "storage": {
+        "title": "7. Security and rate-limit hashing",
+        "body": "Form submissions travel over encrypted connections. To prevent abusive automated traffic without retaining visitor IP addresses, rate limiting uses a one-way cryptographic hash keyed with a server-side secret."
       }
     }
   },
   "images": {
-    "berlinAltbauFacade": "Sunlit nineteenth-century Berlin apartment facade with cream plaster, red brick piers, tall cross-pane windows and wrought-iron French balconies.",
+    "nineteenthCenturyBrickFacade": "Sunlit nineteenth-century residential facade with cream plaster, red brick piers, tall cross-pane windows and wrought-iron French balconies.",
     "gruenderzeitCornerFacade": "Cream-coloured historic corner apartment building with a rounded bay tower, plaster reliefs, wood-framed windows and bare winter branches.",
     "sandstoneAltbauWindows": "Warm limestone apartment facade with classical window pediments, fluted pilasters and sculpted frieze panels in late afternoon light.",
     "ochreResidentialWindows": "Ochre and muted rose plaster facades of neighbouring apartment houses with tall wood-framed windows reflecting afternoon sunlight.",
-    "apartmentBalconiesShutters": "Travertine residential facade with sage-green window shutters, dark metal balconies, climbing greenery and terracotta planters.",
+    "ochreBalconyApartmentFacade": "Warm ochre residential apartment building surrounded by greenery with balconies, white windows and afternoon sunlight.",
     "brickFacadeAmberBlinds": "Red brick apartment building facade with dark window frames and warm ochre roller shades lit by low afternoon sun.",
     "duskLitBrickWindow": "Pale brick apartment facade at dusk with one tall wooden-framed window glowing warm amber behind light curtains and potted plants.",
     "duskApartmentWindows": "Multi-storey residential apartment block at dusk with scattered warmly lit windows and a corner residential building beside a street lamp."
@@ -107,6 +669,270 @@
       "onPaper": "On paper",
       "onInk": "On ink",
       "symbolOnly": "Symbol only"
+    },
+    "components": {
+      "title": "Pattern components",
+      "description": "Shared editorial patterns used across the site: stats, duration bars, semantic comparison table, owner quotes, Base UI accordion and closing CTA band.",
+      "statLabel": "Stats",
+      "barsLabel": "Duration bars",
+      "tableLabel": "Comparison table",
+      "quoteLabel": "Editorial quote",
+      "accordionLabel": "Accordion",
+      "ctaLabel": "CTA band"
+    },
+    "motion": {
+      "title": "Motion lab",
+      "description": "Interactive controls to test opening choreography, route transitions, reduced motion and WebGL quality tiers.",
+      "replayIntro": "Replay intro",
+      "routeTransition": "Route transition",
+      "languageTransition": "Language fade",
+      "reduceMotionToggle": "Toggle reduced motion",
+      "qualityLabel": "Quality tier",
+      "qualityAuto": "Auto",
+      "qualityLow": "Low",
+      "qualityMed": "Medium",
+      "qualityHigh": "High",
+      "statsLabel": "Performance overlay"
+    }
+  },
+  "motion": {
+    "introLabel": "Opening architectural scene",
+    "skipIntro": "Skip",
+    "announceRoute": "Navigated to {title}",
+    "routeTitles": {
+      "home": "Direct purchase",
+      "howItWorks": "How it works",
+      "whyHuurbaken": "Why Huurbaken",
+      "faq": "FAQ",
+      "about": "About us",
+      "getAnOffer": "Request an offer",
+      "privacy": "Privacy",
+      "legalNotice": "Legal notice",
+      "styleguide": "Styleguide",
+      "thankYou": "Request received"
+    },
+    "posters": {
+      "heroAlt": "Dutch residential street at dusk with one amber-lit townhouse window.",
+      "processAlt": "Evening photograph of a Dutch rented apartment building with warmly lit windows.",
+      "beaconAlt": "Quiet night skyline above the city with warm horizon light."
+    }
+  },
+  "leadForm": {
+    "progressAriaLabel": "Offer request progress",
+    "honeypotLabel": "Company website",
+    "errorSummaryTitle": "Please check the highlighted fields before continuing.",
+    "stepAnnouncement": "Step {current, number} of {total, number}: {title}",
+    "unavailable": {
+      "title": "The online form is temporarily unavailable",
+      "body": "Please call our Amsterdam acquisition desk directly on {phone} or email us and we will take down your property details right away."
+    },
+    "serverErrors": {
+      "tooFast": "That was submitted unusually quickly. Please review your details and submit once more.",
+      "turnstileFailed": "Security verification could not be completed. Please wait a moment and try submitting again.",
+      "rateLimited": "Several inquiries were recently sent from your connection. Please wait before trying again or call us directly.",
+      "validationFailed": "Some entries need adjustment before we can record your inquiry.",
+      "unavailable": "Your inquiry could not be saved online right now. Please call us directly so no time is lost."
+    },
+    "steps": {
+      "property": {
+        "number": "01",
+        "title": "Property",
+        "heading": "About the rented property",
+        "lead": "Basic location and tenancy facts are enough to begin our assessment."
+      },
+      "details": {
+        "number": "02",
+        "title": "Details",
+        "heading": "Rent and timeline",
+        "lead": "Optional figures and notes help us prepare an accurate indicative valuation."
+      },
+      "contact": {
+        "number": "03",
+        "title": "Contact",
+        "heading": "Where to send your offer",
+        "lead": "We treat every inquiry confidentially and never contact tenants or neighbours."
+      }
+    },
+    "fields": {
+      "propertyType": {
+        "label": "Property type",
+        "options": {
+          "single_apartment": "Single rented apartment",
+          "apartment_building": "Apartment building",
+          "mixed_use": "Mixed residential & commercial",
+          "portfolio": "Multi-building portfolio",
+          "other": "Other residential property"
+        }
+      },
+      "units": {
+        "label": "Number of units",
+        "placeholder": "e.g. 4"
+      },
+      "city": {
+        "label": "City or town",
+        "placeholder": "Amsterdam"
+      },
+      "postcode": {
+        "label": "Dutch postcode",
+        "placeholder": "1017 EG",
+        "hint": "Four digits and two letters, for example 1017 EG."
+      },
+      "occupancy": {
+        "label": "Current tenancy status",
+        "options": {
+          "fully_rented": "Fully rented",
+          "partly_rented": "Partly rented",
+          "vacant": "Currently vacant"
+        }
+      },
+      "monthlyRentEur": {
+        "label": "Total monthly net rent (kale huur, EUR, optional)",
+        "placeholder": "4,250",
+        "hint": "Leave blank if you do not have the exact figure at hand."
+      },
+      "timeframe": {
+        "label": "Preferred closing timeline (optional)",
+        "placeholder": "Select a timeline if known",
+        "options": {
+          "asap": "As soon as possible",
+          "within_3_months": "Within three months",
+          "6_months_plus": "Six months or later",
+          "exploring": "Exploring options first"
+        }
+      },
+      "message": {
+        "label": "Notes on leases, condition or timing (optional)",
+        "placeholder": "Mention ground lease (erfpacht), energy label, or preferred contact times.",
+        "counter": "{count} / {max}"
+      },
+      "name": {
+        "label": "Your full name",
+        "placeholder": "Full name"
+      },
+      "email": {
+        "label": "Email address",
+        "placeholder": "name@example.nl"
+      },
+      "phone": {
+        "label": "Telephone number",
+        "placeholder": "+31 6 12345678",
+        "hint": "Dutch or international format so our acquisition team can reach you."
+      },
+      "contactTime": {
+        "label": "Best time to call (optional)",
+        "placeholder": "No preference",
+        "options": {
+          "morning": "Morning (until midday)",
+          "afternoon": "Afternoon",
+          "evening": "Early evening",
+          "any": "Any office hours"
+        }
+      },
+      "consent": {
+        "label": "I ask Huurbaken to assess this property and contact me confidentially in accordance with the <privacy>privacy notice</privacy>.",
+        "note": "Stored in the EU for up to {months, number} months. Questions or deletion requests: {privacyEmail}."
+      }
+    },
+    "actions": {
+      "back": "Back",
+      "next": "Continue",
+      "submit": "Submit offer request",
+      "submitting": "Sending request..."
+    },
+    "errors": {
+      "genericRequired": "Please check this field.",
+      "propertyTypeRequired": "Select the type of property.",
+      "unitsRequired": "Enter the number of units.",
+      "unitsRange": "Enter a whole number of units up to {maxUnits, number}.",
+      "cityRequired": "Enter the city or town.",
+      "postcodeInvalid": "Enter a valid Dutch postcode (four digits and two letters).",
+      "occupancyRequired": "Select the current tenancy status.",
+      "rentInvalid": "Enter a valid euro amount or leave the rent field blank.",
+      "messageTooLong": "Keep your notes within {maxLength, number} characters.",
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Enter a valid email address.",
+      "phoneInvalid": "Enter a valid telephone number.",
+      "consentRequired": "Confirm the privacy notice checkbox before submitting."
+    }
+  },
+  "thankYou": {
+    "meta": {
+      "title": "Inquiry received",
+      "description": "{name} has recorded your offer request and responds confidentially within {hours, number} hours."
+    },
+    "eyebrow": "Inquiry recorded",
+    "heading": "We have received your <em>request</em>",
+    "neutralHeading": "Your request is <em>logged</em>",
+    "referenceLabel": "Reference",
+    "lead": "Thank you for sharing your property details. Our acquisition desk in Amsterdam will contact you confidentially within {hours, number} hours.",
+    "neutralLead": "If you have just submitted our offer form, your inquiry is being reviewed by our Amsterdam team within {hours, number} hours.",
+    "stepsEyebrow": "Next stages",
+    "stepsHeading": "What happens now",
+    "steps": {
+      "s1": {
+        "number": "01",
+        "title": "Brief introductory call",
+        "body": "An acquisition specialist reviews your postcode and rental summary and calls at your preferred time."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Offer within {hours, number} hours",
+        "body": "You receive a clear, non-binding purchase figure with zero broker commission or obligation."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Notary in {min, number} to {max, number} weeks",
+        "body": "If we agree, existing leases transfer smoothly under art. 7:226 BW at a Dutch civil-law notary."
+      }
+    },
+    "backHome": "Back to home",
+    "readFaq": "Read our FAQ",
+    "callLabel": "Call {phone}",
+    "officeHoursNote": "Monday to Friday, {open} to {close}"
+  },
+  "emails": {
+    "none": "Not provided",
+    "footerLegal": "{legalName} · {street} · {postalCode} {city}",
+    "fields": {
+      "reference": "Reference",
+      "locale": "Language",
+      "propertyType": "Property type",
+      "units": "Units",
+      "city": "City",
+      "postcode": "Postcode",
+      "occupancy": "Tenancy status",
+      "monthlyRent": "Monthly net rent",
+      "timeframe": "Preferred timeline",
+      "message": "Notes",
+      "name": "Owner name",
+      "email": "Email",
+      "phone": "Telephone",
+      "contactTime": "Preferred call time",
+      "consentVersion": "Consent version",
+      "estimate": "Indicative calculator range"
+    },
+    "notification": {
+      "preview": "New offer request {reference} ({city})",
+      "eyebrow": "New property inquiry",
+      "heading": "Offer request {reference}",
+      "intro": "Submitted via {name}. Respond within {hours, number} hours using Reply to reply directly to the owner.",
+      "subject": "{name} inquiry {reference} · {city}"
+    },
+    "confirmation": {
+      "preview": "Your offer request {reference} was received ({hours, number}h response)",
+      "eyebrow": "Confirmation of receipt",
+      "heading": "We have received your property details for {name}",
+      "greeting": "Dear {name},",
+      "body": "Thank you for contacting {name}. We have confidentially recorded your property details and will review your inquiry within {hours, number} hours.",
+      "referenceLabel": "Your reference number",
+      "nextStepsTitle": "How we proceed from here",
+      "step1": "Our acquisition team checks local Kadaster records and the figures you shared.",
+      "step2": "Within {hours, number} hours we call or write with an indicative, non-binding purchase offer.",
+      "step3": "If the figure suits you, completion takes place at a Dutch civil-law notary in {min, number} to {max, number} weeks while tenants keep their existing rights.",
+      "closing": "Should anything urgent change beforehand, simply reply to this email or call our Amsterdam office within {hours, number} hours.",
+      "signature": "Kind regards,\n{name} Acquisition Team",
+      "phoneLabel": "Direct phone:",
+      "subject": "{name}: confirmation of inquiry {reference}"
     }
   }
 }

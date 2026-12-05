@@ -1,10 +1,11 @@
 'use client';
 
 import {Menu} from '@base-ui/react/menu';
-import {Check, Globe} from 'lucide-react';
+import {Check} from 'lucide-react';
 import {useLocale, useTranslations} from 'next-intl';
 
 import {buttonVariants} from '@/components/Button';
+import {LocaleFlag} from '@/components/LocaleFlag';
 import {LOCALES, LOCALE_META, type Locale} from '@/i18n/config';
 import {usePathname, useRouter} from '@/i18n/navigation';
 import {cn} from '@/lib/utils';
@@ -56,7 +57,10 @@ export function LanguageSwitcher({variant = 'menu', className, onSelect}: Langua
                     : 'border-stone text-ink hover:border-ink',
                 )}
               >
-                <span>{LOCALE_META[item].nativeName}</span>
+                <span className="flex items-center gap-2.5">
+                  <LocaleFlag locale={item} />
+                  <span>{LOCALE_META[item].nativeName}</span>
+                </span>
                 {item === locale ? <Check aria-hidden className="size-4 shrink-0" /> : null}
               </button>
             </li>
@@ -70,14 +74,14 @@ export function LanguageSwitcher({variant = 'menu', className, onSelect}: Langua
     <Menu.Root>
       <Menu.Trigger
         className={cn(buttonVariants({variant: 'ghost', size: 'sm'}), 'gap-2', className)}
-        aria-label={t('languageLabel')}
       >
-        <Globe aria-hidden className="size-4" />
+        <span className="sr-only">{t('languageLabel')}</span>
+        <LocaleFlag locale={locale} />
         <span className="text-eyebrow uppercase">{locale.toUpperCase()}</span>
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner sideOffset={8} align="end" className="z-60">
-          <Menu.Popup className="min-w-56 rounded-sm border border-stone bg-paper p-1 text-ink transition-opacity duration-150 ease-brand data-ending-style:opacity-0 data-starting-style:opacity-0">
+          <Menu.Popup className="min-w-56 origin-top-right rounded-sm border border-stone bg-paper p-1 text-ink transition-[transform,opacity] duration-200 ease-brand data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
             {LOCALES.map((item) => (
               <Menu.Item
                 key={item}
@@ -85,10 +89,13 @@ export function LanguageSwitcher({variant = 'menu', className, onSelect}: Langua
                 aria-current={item === locale ? 'true' : undefined}
                 className="flex cursor-default items-center justify-between gap-3 rounded-xs px-3 py-2 outline-none select-none data-highlighted:bg-paper-2"
               >
-                <span className="flex flex-col">
-                  <span className="text-small font-medium">{LOCALE_META[item].nativeName}</span>
-                  <span className="text-[0.6875rem] tracking-wide text-muted uppercase">
-                    {LOCALE_META[item].englishName}
+                <span className="flex items-center gap-3">
+                  <LocaleFlag locale={item} />
+                  <span className="flex flex-col">
+                    <span className="text-small font-medium">{LOCALE_META[item].nativeName}</span>
+                    <span className="text-[0.6875rem] tracking-wide text-ink-2 uppercase">
+                      {LOCALE_META[item].englishName}
+                    </span>
                   </span>
                 </span>
                 {item === locale ? <Check aria-hidden className="size-4 shrink-0" /> : null}

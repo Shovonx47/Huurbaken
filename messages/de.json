@@ -7,10 +7,25 @@
     "menuOpen": "Menü öffnen",
     "menuClose": "Menü schließen",
     "ctaOffer": "Angebot anfordern",
+    "breadcrumbsLabel": "Brotkrumennavigation",
+    "homeCrumb": "Startseite",
+    "phoneLabel": "Direktdurchwahl",
+    "emailLabel": "E-Mail",
+    "hoursLabel": "Erreichbarkeit",
+    "hoursValue": "Montag bis Freitag, {open} bis {close} Uhr",
     "meta": {
       "titleTemplate": "%s | {name}",
       "defaultTitle": "{name} kauft vermietete Wohnungen direkt von Eigentümern",
-      "defaultDescription": "{name} kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in {min} bis {max} Wochen."
+      "defaultDescription": "{name} kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in {min, number} bis {max, number} Wochen."
+    },
+    "whatsappAction": "Nachricht per WhatsApp",
+    "whatsappPrefill": "Guten Tag {name}, ich möchte gerne vertraulich über ein Kaufangebot für eine vermietete Immobilie sprechen.",
+    "privacySettings": "Datenschutzeinstellungen",
+    "consentBanner": {
+      "title": "Cookie- und Analyse-Einstellungen",
+      "body": "Wir laden optionale Nutzungsstatistiken ausschließlich mit Ihrer Einwilligung, um die Erreichbarkeit unseres Angebotsformulars zu messen. Sie können Ihre Wahl jederzeit ändern.",
+      "accept": "Statistik erlauben",
+      "reject": "Nur notwendige"
     }
   },
   "nav": {
@@ -21,43 +36,590 @@
     "about": "Über uns"
   },
   "footer": {
-    "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Berlin.",
+    "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Amsterdam.",
     "companyTitle": "Unternehmen",
     "legalTitle": "Rechtliches",
     "addressTitle": "Adresse",
-    "address": "{legalName}\n{street}\n{postalCode} Berlin",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
     "phoneLabel": "Telefon",
     "emailLabel": "E-Mail",
     "privacy": "Datenschutz",
-    "impressum": "Impressum",
-    "copyright": "© {year} {company}"
+    "legalNotice": "Impressum",
+    "copyright": "© {year} {company}",
+    "reduceMotion": "Bewegung reduzieren"
   },
   "home": {
-    "eyebrow": "Direkt vom Eigentümer · Berlin",
-    "headline": "Wir kaufen Ihre vermietete Immobilie direkt von Ihnen.",
-    "lead": "Kein Makler, keine Besichtigungen, keine Käuferkette. {name} übernimmt die Immobilie im bestehenden Zustand, samt Mietverhältnis, und begleitet die notarielle Abwicklung vom ersten Angebot bis zur Schlüsselübergabe.",
+    "eyebrow": "01 · Direktankauf · Amsterdam",
+    "headline": "Ihre Mieter bleiben. Ihr Haus wird <em>verkauft</em>.",
+    "lead": "{name} kauft vermietete Wohnungen und Mehrfamilienhäuser direkt vom Eigentümer. Ein erstes Angebot innerhalb von {hours, number} Stunden, ein Notartermin zu Ihrem Wunschdatum.",
     "secondaryCta": "So funktioniert es",
     "facts": {
       "valuation": {
         "label": "Bewertung",
-        "value": "Erstes Angebot innerhalb von {hours} Stunden"
+        "value": "Erstes Angebot innerhalb von {hours, number} Stunden"
       },
       "closing": {
         "label": "Verkauf",
-        "value": "Abschluss in {min} bis {max} Wochen"
+        "value": "Abschluss in {min, number} bis {max, number} Wochen"
       },
       "cost": {
         "label": "Kosten",
-        "value": "{commission, plural, =0 {Keine Provision für Verkäufer} other {{commission}% Provision für Verkäufer}}"
+        "value": "{commission, plural, =0 {Keine Provision für Verkäufer} other {{commission, number, percent} Provision für Verkäufer}}"
+      }
+    },
+    "stats": {
+      "offerLabel": "Stunden bis zum ersten Angebot",
+      "commissionLabel": "Provision für den Verkäufer",
+      "closingLabel": "Wochen bis zum Notartermin",
+      "unitsLabel": "vermietete Einheiten angekauft seit {year}"
+    },
+    "process": {
+      "eyebrow": "02 · Ablauf",
+      "heading": "Vom ersten Gespräch zum <em>Notar</em>",
+      "intro": "Fünf klare Schritte halten den Verkauf ruhig und planbar, ohne öffentliche Inserate oder Besichtigungstourismus.",
+      "cta": "Alle fünf Schritte ansehen",
+      "steps": {
+        "s1": {
+          "number": "Schritt 01",
+          "title": "Objektdaten kurz durchgeben",
+          "summary": "Nennen Sie uns Adresse, Anzahl der Einheiten und Kaltmiete (kale huur) in einem {minutes, number}-minütigen Gespräch oder per kurzer Nachricht. Ein Exposé brauchen Sie nicht."
+        },
+        "s2": {
+          "number": "Schritt 02",
+          "title": "Angebot binnen {hours, number} Stunden",
+          "summary": "Innerhalb von {hours, number} Stunden rufen wir Sie mit einer ersten Einschätzung auf Grundlage von Kaltmiete, Bauzustand und Mietverträgen zurück."
+        },
+        "s3": {
+          "number": "Schritt 03",
+          "title": "Beurkundung zu Ihrem Wunschtermin",
+          "summary": "Nach einer kurzen Begehung und Einsicht in die Unterlagen beurkunden wir in {min, number} bis {max, number} Wochen bei Ihrem Notar. {name} trägt Notar- und Katasterkosten."
+        }
+      }
+    },
+    "comparison": {
+      "eyebrow": "03 · Vergleich",
+      "heading": "Direktverkauf statt <em>Maklermarkt</em>",
+      "intro": "Der Verkauf eines vermieteten Hauses über Makler zieht sich oft über Monate voller Termine und Finanzierungsprüfungen. Unser Direktankauf schließt beides aus.",
+      "bars": {
+        "marketLabel": "Üblicher Maklerverkauf eines vermieteten Objekts",
+        "marketValue": "{min, number} bis {max, number} Wochen",
+        "huurbakenLabel": "Direktverkauf an {name}",
+        "huurbakenValue": "{min, number} bis {max, number} Wochen"
+      },
+      "table": {
+        "caption": "Vergleich zwischen einem Maklerverkauf am offenen Markt und dem Direktverkauf an Huurbaken",
+        "headers": {
+          "aspect": "Kriterium",
+          "market": "Maklerverkauf am offenen Markt",
+          "huurbaken": "Direktverkauf an {name}"
+        },
+        "rows": {
+          "cost": {
+            "aspect": "Kosten",
+            "market": "Häufig Maklerprovision sowie Aufwand für Exposé und Unterlagen.",
+            "huurbaken": "{commission, number, percent} Provision; {name} übernimmt Notar- und Katasterkosten."
+          },
+          "time": {
+            "aspect": "Zeitrahmen",
+            "market": "Oft {min, number} bis {max, number} Wochen vom Inserat bis zur Kaufpreiszahlung.",
+            "huurbaken": "Erstes Angebot in {hours, number} Stunden; Abschluss meist in {min, number} bis {max, number} Wochen."
+          },
+          "viewings": {
+            "aspect": "Besichtigungen",
+            "market": "Zahlreiche Einzeltermine mit Fremden in bewohnten Wohnungen.",
+            "huurbaken": "Ein einziger, vorab abgestimmter Termin durch unser Ankaufsteam."
+          },
+          "certainty": {
+            "aspect": "Sicherheit",
+            "market": "Kaufverträge scheitern, wenn die Bankfinanzierung des Käufers stockt.",
+            "huurbaken": "Ankauf aus eigenen Mitteln ohne Finanzierungsvorbehalt."
+          },
+          "privacy": {
+            "aspect": "Diskretion",
+            "market": "Adresse und Fotos erscheinen öffentlich auf Immobilienportalen.",
+            "huurbaken": "Vollständig abseits des Marktes; jede Angabe bleibt vertraulich."
+          },
+          "tenants": {
+            "aspect": "Mieter",
+            "market": "Verunsicherung durch lange Vermarktung und wechselnde Besucher.",
+            "huurbaken": "Mit dem Eigentumsübergang tritt {name} kraft Gesetzes gemäß niederländischem Bürgerlichem Gesetzbuch ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+          }
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "04 · Eigentümer",
+      "heading": "Was Eigentümer <em>berichten</em>",
+      "items": {
+        "q1": {
+          "quote": "Wir wollten ein geerbtes Haus mit acht Wohnungen in Amsterdam-Zuid geordnet übergeben, ohne unsere langjährigen Mieter zu beunruhigen. Vom ersten Telefonat bis zum Notar vergingen fünf Wochen.",
+          "author": "Sabine K.",
+          "meta": "Amsterdam-Zuid · Achtfamilienhaus"
+        },
+        "q2": {
+          "quote": "Ein Makler rechnete mit sechs Monaten Besichtigungen. Zwei Tage nach Zusendung der Mietaufstellung legte Huurbaken ein belastbares Angebot vor und übernahm alle Verträge unverändert.",
+          "author": "Thomas R.",
+          "meta": "Utrecht · Wohn- und Geschäftshaus"
+        },
+        "q3": {
+          "quote": "Unsere Wohnung war seit vierzehn Jahren an dasselbe Ehepaar vermietet. Dass der Mietvertrag nach {section} unverändert fortbesteht, gab den Ausschlag.",
+          "author": "Hanna M.",
+          "meta": "Rotterdam · Vermietete Eigentumswohnung"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "05 · Fragen",
+      "heading": "Klare Antworten vor Ihrer <em>Entscheidung</em>",
+      "cta": "Alle zwölf Fragen lesen",
+      "items": {
+        "q1": {
+          "id": "home-faq-1",
+          "question": "Wie schnell erhalte ich ein erstes Angebot?",
+          "answer": "Innerhalb von {hours, number} Stunden nach Ihrem Anruf erhalten Sie eine telefonische Ersteinschätzung. Grundlage sind Kaltmiete, Standort, Gebäudesubstanz und der aktuelle Mietvertrag."
+        },
+        "q2": {
+          "id": "home-faq-2",
+          "question": "Müssen meine Mieter vor dem Verkauf ausziehen?",
+          "answer": "Nein, Ihre Mieter bleiben in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+        },
+        "q3": {
+          "id": "home-faq-3",
+          "question": "Fallen für mich als Verkäufer Provision oder Notarkosten an?",
+          "answer": "Nein, für Sie entstehen {commission, number, percent} Provision und keine Transaktionskosten. {name} bezahlt sowohl das Honorar für den Notar als auch die Gebühren beim Kadaster."
+        },
+        "q4": {
+          "id": "home-faq-4",
+          "question": "Bin ich durch ein Angebot bereits vertraglich gebunden?",
+          "answer": "Nein, jedes Angebot bleibt bis zur notariellen Beurkundung unverbindlich. Sie entscheiden frei, ob und wann Sie verkaufen möchten."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "06 · Nächster Schritt",
+      "heading": "Sprechen Sie direkt mit unserem <em>Ankaufsteam</em>",
+      "body": "Schildern Sie uns kurz Ihre vermietete Wohnung oder Ihr Wohnhaus und erhalten Sie binnen {hours, number} Stunden eine diskrete, unverbindliche Einschätzung.",
+      "phoneLabel": "Direktwahl"
+    }
+  },
+  "howItWorks": {
+    "meta": {
+      "title": "So funktioniert es",
+      "description": "Fünf Schritte von den ersten Objektdaten bis zur Beurkundung in {min, number} bis {max, number} Wochen, während Ihre Mieter wohnen bleiben."
+    },
+    "eyebrow": "01 · Ablauf",
+    "heading": "In fünf Schritten vom ersten Gespräch zum <em>Notartermin</em>",
+    "intro": "Der Verkauf einer vermieteten Immobilie braucht weder öffentliche Portale noch monatelange Besichtigungen. So verläuft ein Direktankauf durch {name}.",
+    "steps": {
+      "eyebrow": "Schritt für Schritt",
+      "heading": "So verläuft ein direkter <em>Verkauf</em>",
+      "s1": {
+        "number": "01",
+        "title": "Objektdaten kurz schildern",
+        "body": "Nennen Sie uns Adresse, Wohnungsanzahl und Eckdaten zur Miete in rund {minutes, number} Minuten am Telefon oder per E-Mail. Ein Exposé müssen Sie nicht vorbereiten."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Erstes Angebot innerhalb von {hours, number} Stunden",
+        "body": "Innerhalb von {hours, number} Stunden melden wir uns telefonisch mit einem ersten Richtwert auf Basis von Kaltmiete, Lage, Zustand und Mietvertragsbestand."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Kurzer Termin vor Ort und Vertragsprüfung",
+        "body": "Passt die Richtung für Sie, schaut sich ein Ansprechpartner das Objekt kurz nach Absprache an und prüft die Mietverträge (huurovereenkomst). Besuchergruppen gibt es nicht."
+      },
+      "s4": {
+        "number": "04",
+        "title": "Schriftliches Kaufangebot ohne Bindung",
+        "body": "Im Anschluss erhalten Sie ein schriftliches Kaufangebot mit festem Preis und Zeitplan. Bis zur Unterschrift vor dem Notar bleibt alles unverbindlich."
+      },
+      "s5": {
+        "number": "05",
+        "title": "Notartermin und Auszahlung zum Wunschtermin",
+        "body": "Die Beurkundung findet in {min, number} bis {max, number} Wochen bei einem Notar Ihrer Wahl zu Ihrem Wunschtermin statt. {name} zahlt aus eigenen Mitteln und übernimmt Notar- und Katasterkosten."
+      }
+    },
+    "checklist": {
+      "eyebrow": "02 · Unterlagen",
+      "heading": "Was wir von Ihnen <em>benötigen</em>",
+      "intro": "Für die erste Bewertung genügen wenige Eckwerte. Alle weiteren Dokumente klären wir geordnet vor der Beurkundung.",
+      "items": {
+        "i1": "Anschrift, Gebäudetyp und Anzahl der Wohn- oder Gewerbeeinheiten.",
+        "i2": "Aktuelle Kaltmiete (kale huur) sowie eine grobe Übersicht der Nebenkosten.",
+        "i3": "Kopien der bestehenden Mietverträge inklusive eventueller Nachträge.",
+        "i4": "Ungefähre Wohnfläche und, sobald vorliegend, ein aktueller Auszug aus dem Kadaster.",
+        "i5": "Hinweise auf erfolgte Arbeiten an Dach, Heizung oder Fassade sowie offenen Instandhaltungsbedarf."
+      }
+    },
+    "tenants": {
+      "eyebrow": "03 · Mieterschutz",
+      "heading": "Was mit Ihren <em>Mietern</em> geschieht",
+      "p1": "Für Ihre Mieter ändert sich im Alltag nichts. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Bürgerlichem Gesetzbuch ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen.",
+      "p2": "Unsere Hausverwaltung wendet sich erst nach dem Eigentumsübergang ruhig und persönlich an die Bewohner."
+    },
+    "cta": {
+      "eyebrow": "04 · Bewertung",
+      "heading": "Bereit für eine erste <em>Einschätzung</em>?",
+      "body": "Sprechen Sie direkt mit unserem Amsterdamer Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden ein unverbindliches Angebot.",
+      "phoneLabel": "Direktwahl"
+    }
+  },
+  "whyHuurbaken": {
+    "meta": {
+      "title": "Warum Huurbaken",
+      "description": "Warum Eigentümer vermietete Wohnungen direkt an {name} verkaufen: eigene Mittel, {commission, number, percent} Provision und voller Erhalt bestehender Mietverträge."
+    },
+    "eyebrow": "01 · Grundsätze",
+    "heading": "Für vermietete Häuser gebaut. Und für die Menschen <em>darin</em>.",
+    "intro": "Auf dem freien Markt stehen vermietete Häuser oft lange, weil Käufer auf Kredite warten oder leere Übergaben verlangen. Bei {name} läuft es anders.",
+    "principles": {
+      "p1": {
+        "number": "01",
+        "title": "Eigene Mittel ohne Bankverzug",
+        "body": "Wir erwerben aus eigenem Kapital. Ein zugesagtes Angebot scheitert nicht an langwierigen Kreditprüfungen."
+      },
+      "p2": {
+        "number": "02",
+        "title": "Diskret vom ersten Tag an",
+        "body": "Ihre Immobilie erscheint auf keinem öffentlichen Portal. Unterlagen bleiben innerhalb unseres Amsterdamer Teams."
+      },
+      "p3": {
+        "number": "03",
+        "title": "Mietverträge bleiben unberührt",
+        "body": "Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den bestehenden Mietvertrag ein. Miete, Laufzeit und Kaution bleiben unverändert bestehen."
+      },
+      "p4": {
+        "number": "04",
+        "title": "Klare Kostenregelung",
+        "body": "Für Sie fallen {commission, number, percent} Provision an. {name} bezahlt die Kosten für Notar und Umschreibung im Kadaster."
+      }
+    },
+    "comparison": {
+      "eyebrow": "02 · Im Detail",
+      "heading": "Ihre Verkaufswege im <em>Vergleich</em>"
+    },
+    "whatWeBuy": {
+      "eyebrow": "03 · Ankaufsprofil",
+      "heading": "Was wir landesweit <em>ankaufen</em>",
+      "intro": "Seit {year} hat {name} über {units, number} vermietete Einheiten in niederländischen Städten und Regionen erworben. Jedes Objekt prüfen wir individuell statt nach starrem Schema.",
+      "items": {
+        "t1": {
+          "title": "Eigentumswohnungen",
+          "body": "Einzelne vermietete Wohnungen in niederländischen Städten, auch bei langjährigen Bestandsmietverträgen."
+        },
+        "t2": {
+          "title": "Mehrfamilienhäuser",
+          "body": "Historische Stadthäuser und Nachkriegsbauten von vier bis vierzig Wohneinheiten, gepflegt oder mit Sanierungsbedarf."
+        },
+        "t3": {
+          "title": "Wohn- und Geschäftshäuser",
+          "body": "Gemischt genutzte Häuser mit Ladenlokalen, Praxen oder Werkstätten im Erdgeschoss und Wohnungen darüber."
+        },
+        "t4": {
+          "title": "Bestandsportfolios",
+          "body": "Mehrere vermietete Objekte eines Eigentümers in einer gebündelten notariellen Abwicklung."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "04 · Nächster Schritt",
+      "heading": "Sprechen Sie vertraulich über Ihr <em>Objekt</em>",
+      "body": "Fordern Sie direkt telefonisch ein erstes Angebot innerhalb von {hours, number} Stunden ohne Provision an.",
+      "phoneLabel": "Direktwahl"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "Häufige Fragen",
+      "description": "Direkte Antworten zu Ablauf, Bewertung, {commission, number, percent} Provision, Mieterschutz nach {section} und Datenschutz bei {name}."
+    },
+    "eyebrow": "01 · Häufige Fragen",
+    "heading": "Zwölf direkte Antworten für <em>Eigentümer</em>",
+    "intro": "Hier finden Sie konkrete Antworten zum praktischen Ablauf beim Direktverkauf vermieteter Wohnungen und Häuser in den Niederlanden.",
+    "legalNote": "Diese Übersicht bietet allgemeine Sachinformationen zu unserem Ankaufsprozess und ersetzt keine individuelle Rechts- oder Steuerberatung.",
+    "groups": {
+      "process": {
+        "title": "Ablauf",
+        "items": {
+          "q1": {
+            "id": "faq-process-1",
+            "question": "Wie schnell erhalte ich ein erstes Angebot?",
+            "answer": "Wir melden uns innerhalb von {hours, number} Stunden telefonisch mit einem ersten indikativen Angebot. Dafür prüfen wir umgehend Kaltmiete, Gebäudezustand und Vergleichswerte vor Ort."
+          },
+          "q2": {
+            "id": "faq-process-2",
+            "question": "Wie lange dauert es bis zum vollständigen Abschluss?",
+            "answer": "Der Kaufabschluss gelingt in der Regel innerhalb von {min, number} bis {max, number} Wochen bei einem Notar Ihrer Wahl. Weil wir eigenfinanziert kaufen, richten wir uns nach Ihrem Wunschtermin."
+          },
+          "q3": {
+            "id": "faq-process-3",
+            "question": "Kommen Gruppen fremder Interessenten in die Wohnungen?",
+            "answer": "Nein, öffentliche Besichtigungen oder offene Termine finden nicht statt. Nach Ihrer Zustimmung zur ersten Preisrichtung genügt ein einzelner kurzer Vor-Ort-Termin mit unserem Team."
+          }
+        }
+      },
+      "tenants": {
+        "title": "Mieter",
+        "items": {
+          "q1": {
+            "id": "faq-tenants-1",
+            "question": "Müssen meine Mieter wegen des Verkaufs ausziehen?",
+            "answer": "Nein, alle Mieter bleiben ungestört in ihren Wohnungen. Mit dem Eigentumsübergang tritt {name} gemäß niederländischem Recht ({section}) in den Mietvertrag ein. Miete, Laufzeit und Kaution bleiben exakt bestehen."
+          },
+          "q2": {
+            "id": "faq-tenants-2",
+            "question": "Darf der Käufer nach Übergabe die Miete oder Verträge ändern?",
+            "answer": "Nein, jede Regelung aus dem bestehenden Mietvertrag gilt nach dem Verkauf unverändert weiter. Kautionen und gesetzlicher Kündigungsschutz bleiben vollständig erhalten."
+          },
+          "q3": {
+            "id": "faq-tenants-3",
+            "question": "Wann erfahren die Mieter vom Eigentümerwechsel?",
+            "answer": "Ihre Mieter werden erst nach dem Notartermin informiert, oder vorab nur dann, wenn für einen einzelnen Besichtigungstermin Zutritt nötig ist. Vorgespräche mit Ihnen bleiben streng vertraulich."
+          }
+        }
+      },
+      "price": {
+        "title": "Preis und Kosten",
+        "items": {
+          "q1": {
+            "id": "faq-price-1",
+            "question": "Zahle ich als Verkäufer Maklerprovision oder Vermarktungskosten?",
+            "answer": "Nein, bei einem Direktverkauf an {name} zahlen Sie {commission, number, percent} Provision. Kosten für Inserate, Fotografen oder Unterlagenaufbereitung fallen nicht an."
+          },
+          "q2": {
+            "id": "faq-price-2",
+            "question": "Wer übernimmt die Kosten für Notar und Kadaster?",
+            "answer": "{name} trägt sowohl die Gebühren für den Notar als auch die Eintragungskosten beim Kadaster. Der vereinbarte Kaufpreis steht Ihnen ohne Abzug dieser Nebenkosten zu."
+          },
+          "q3": {
+            "id": "faq-price-3",
+            "question": "Wie berechnet Huurbaken den Kaufpreis?",
+            "answer": "Die Bewertung stützt sich auf Kaltmiete, baulichen Zustand, Mikrolage und die Vertragssituation. Wir kalkulieren für langfristige Bestandshaltung statt für kurzfristigen Weiterverkauf."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "items": {
+          "q1": {
+            "id": "faq-privacy-1",
+            "question": "Wird mein Objekt auf öffentlichen Portalen eingestellt?",
+            "answer": "Nein, {name} erwirbt ausschließlich für den eigenen Bestand und inseriert keine Objekte. Adressen und Bilder werden weder auf Portalen noch an Makler weitergegeben."
+          },
+          "q2": {
+            "id": "faq-privacy-2",
+            "question": "Gehe ich mit einer Anfrage oder dem Angebot eine Bindung ein?",
+            "answer": "Nein, sowohl die erste Einschätzung als auch das schriftliche Schlussangebot bleiben unverbindlich. Erst die Unterschrift vor dem Notar begründet eine Verpflichtung."
+          },
+          "q3": {
+            "id": "faq-privacy-3",
+            "question": "Wer sieht meine eingereichten Mietverträge und Unterlagen?",
+            "answer": "Nur unser Amsterdamer Ankaufsteam prüft Ihre Dokumente vertraulich zur Angebotserstellung. Bei ausbleibendem Verkauf löschen wir die Unterlagen auf Wunsch umgehend."
+          }
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "02 · Noch eine Frage",
+      "heading": "Fragen Sie uns <em>direkt</em>",
+      "body": "Rufen Sie uns an oder schreiben Sie uns mit Ihrer Frage zu einer vermieteten Wohnung oder einem Mehrfamilienhaus in den Niederlanden.",
+      "phoneLabel": "Direktwahl"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Über uns",
+      "description": "{name} wurde {year} in Amsterdam gegründet und hat seither über {units, number} vermietete Wohneinheiten direkt von Eigentümern in den Niederlanden erworben."
+    },
+    "eyebrow": "01 · Über uns",
+    "heading": "Bestandskäufer mit Sitz in <em>Amsterdam</em>",
+    "intro": "Seit {year} kauft {name} vermietete Wohnungen und Wohnhäuser in den gesamten Niederlanden direkt von privaten Eigentümern für die langfristige Bewirtschaftung.",
+    "story": {
+      "eyebrow": "02 · Hintergrund",
+      "heading": "Über {units, number} vermietete Einheiten seit <em>{year}</em>",
+      "p1": "Private Vermieter, die eine vermietete Wohnung oder ein geerbtes Mehrfamilienhaus abgeben möchten, stehen oft zwischen monatelangen Besichtigungen und unsicheren Käuferfinanzierungen.",
+      "p2": "Wir haben {name} als ruhigen dritten Weg aufgebaut. Seit {year} hat unser Amsterdamer Team mehr als {units, number} Einheiten aus eigenen Mitteln angekauft, laufende Mietverträge lückenlos fortgeführt und zum Wunschtermin der Verkäufer beurkundet."
+    },
+    "nameStory": {
+      "eyebrow": "03 · Der Name",
+      "heading": "Warum wir <em>{name}</em> heißen",
+      "body": "Das niederländische Wort huur bedeutet Miete, baken steht für Leuchtfeuer oder Seezeichen. Zusammen beschreibt der Name unseren Anspruch beim Verkauf vermieteter Häuser: klare Orientierung, Verlässlichkeit für bestehende Mietverträge und ein festes Gegenüber bis zum Notartermin."
+    },
+    "principles": {
+      "eyebrow": "04 · Arbeitsweise",
+      "heading": "Drei Grundsätze, an denen wir festhalten",
+      "items": {
+        "p1": {
+          "number": "01",
+          "title": "Langfristiger Bestand",
+          "body": "Wir halten die erworbenen Gebäude langfristig im eigenen Bestand statt sie weiterzuverkaufen. So behalten Ihre Mieter ihr Zuhause."
+        },
+        "p2": {
+          "number": "02",
+          "title": "Eigenes Kapital",
+          "body": "Unabhängig von Bankfreigaben halten wir zugesagte Termine ein und übernehmen Notar- und Katasterkosten selbst."
+        },
+        "p3": {
+          "number": "03",
+          "title": "Klare Bewertung",
+          "body": "Jedes Angebot leitet sich nachvollziehbar aus Kaltmiete, Zustand und Lage ab statt aus pauschalen Schätzungen."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "05 · Team",
+      "heading": "Ihre Ansprechpartner",
+      "intro": "Vier feste Ansprechpartner begleiten Bewertung, Vertragsprüfung und Gespräche persönlich aus Amsterdam.",
+      "members": {
+        "m1": {
+          "name": "Hendrik",
+          "initials": "HV",
+          "role": "Geschäftsführer",
+          "bio": "Verantwortet Ankauf und Endbewertung, zuvor fünfzehn Jahre in der niederländischen Wohnungsbewirtschaftung tätig."
+        },
+        "m2": {
+          "name": "Katrin",
+          "initials": "KL",
+          "role": "Leitung Bewertung",
+          "bio": "Prüft Kaltmiete, Mietvertragsstruktur und lokale Marktbedingungen in niederländischen Städten."
+        },
+        "m3": {
+          "name": "Lukas",
+          "initials": "LB",
+          "role": "Transaktion und Notariat",
+          "bio": "Bereitet Katasterunterlagen (Kadaster) vor, stimmt Notartermine ab und begleitet die fristgerechte Auszahlung."
+        },
+        "m4": {
+          "name": "Marleen",
+          "initials": "MS",
+          "role": "Mieter- und Objektübergang",
+          "bio": "Organisiert eine ruhige Übernahme nach der Beurkundung, damit laufende Mietverhältnisse ungestört weitergeführt werden."
+        }
+      }
+    },
+    "office": {
+      "eyebrow": "06 · Amsterdam-Centrum",
+      "heading": "Unser Büro",
+      "address": "{name}\n{street}\n{postalCode} Amsterdam"
+    },
+    "cta": {
+      "eyebrow": "07 · Direktkontakt",
+      "heading": "Sprechen Sie mit <em>uns</em> über Ihr Haus",
+      "body": "Rufen Sie unser Amsterdamer Büro direkt für ein erstes, unverbindliches Gespräch an.",
+      "phoneLabel": "Direktwahl"
+    }
+  },
+  "getAnOffer": {
+    "meta": {
+      "title": "Angebot anfordern",
+      "description": "Wenden Sie sich telefonisch oder per E-Mail direkt an {name} für ein vertrauliches und unverbindliches Angebot innerhalb von {hours, number} Stunden."
+    },
+    "eyebrow": "01 · Direktkontakt",
+    "heading": "Unverbindliches Angebot <em>anfordern</em>",
+    "lead1": "Sprechen Sie direkt mit unserem Amsterdamer Ankaufsteam und erhalten Sie innerhalb von {hours, number} Stunden eine erste Bewertung. Jede Anfrage behandeln wir vertraulich und ohne Verpflichtung.",
+    "lead2": "Sie benötigen vor dem Anruf weder ein Exposé noch ein Gutachten. Die Angabe von Straße, Einheitenanzahl und aktueller Kaltmiete genügt für die Ersteinschätzung.",
+    "detailsTitle": "Direkte Kontaktdaten",
+    "addressTitle": "Anschrift",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "prepare": {
+      "eyebrow": "02 · Hilfreich fürs Gespräch",
+      "heading": "Drei Angaben für eine zügige Bewertung",
+      "i1": "Adresse des Objekts und ungefähres Baujahr.",
+      "i2": "Anzahl der Wohn- oder Gewerbeeinheiten sowie Gesamtwohnfläche.",
+      "i3": "Aktuelle Kaltmiete (kale huur) und Hinweis, ob alle Einheiten vermietet sind."
+    },
+    "sidebarEyebrow": "Angebot innerhalb von {hours, number} Stunden",
+    "privacyLink": "Wie wir Ihre Anfrage schützen (DSGVO)"
+  },
+  "legalNotice": {
+    "meta": {
+      "title": "Impressum",
+      "description": "Gesetzliche Unternehmens-, Handelsregister- und Kontaktdaten von {name} in Amsterdam."
+    },
+    "eyebrow": "Pflichtangaben",
+    "heading": "<em>Impressum</em>",
+    "intro": "Gesetzliche Pflichtangaben für {name} mit Sitz in Amsterdam.",
+    "sections": {
+      "company": {
+        "title": "Unternehmen und Anschrift",
+        "body": "{legalName}\n{street}\n{postalCode} Amsterdam\nNiederlande"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "phoneLabel": "Telefon",
+        "emailLabel": "E-Mail"
+      },
+      "management": {
+        "title": "Vertretung",
+        "body": "Vertretungsberechtigter Geschäftsführer: {director}"
+      },
+      "register": {
+        "title": "Handelsregister",
+        "body": "Register: {court}\nRegisternummer: {registerNumber}"
+      },
+      "vat": {
+        "title": "Umsatzsteuer-ID",
+        "body": "Niederländische Umsatzsteuer-Identifikationsnummer (BTW): {vatId}"
+      },
+      "editorial": {
+        "title": "Inhaltlich verantwortlich",
+        "body": "{director}\n{name}, {street}, {postalCode} Amsterdam"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Datenschutz",
+      "description": "Datenschutzerklärung darüber, wie {name} Kontaktanfragen und technische Serverlogs nach DSGVO verarbeitet."
+    },
+    "eyebrow": "Datenschutz",
+    "heading": "<em>Datenschutzerklärung</em>",
+    "intro": "Diese Hinweise erläutern, wie {name} personenbezogene Daten beim Besuch dieser Website oder bei der Kontaktaufnahme verarbeitet.",
+    "sections": {
+      "controller": {
+        "title": "1. Verantwortlicher",
+        "body": "Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die {legalName}, {street}, {postalCode} Amsterdam, Niederlande. Sie erreichen uns unter {email} oder telefonisch unter {phone}."
+      },
+      "data": {
+        "title": "2. Welche Daten wir verarbeiten",
+        "body": "Beim Aufruf unserer Seiten erfassen technische Server-Logfiles IP-Adresse, Datum, Uhrzeit, aufgerufene Seite und Browsertyp. Wenn Sie uns per Telefon oder E-Mail zu einer Immobilie kontaktieren, verarbeiten wir Ihre Kontaktdaten sowie die von Ihnen mitgeteilten Objektangaben."
+      },
+      "purposes": {
+        "title": "3. Zwecke und Rechtsgrundlagen",
+        "body": "Server-Logfiles dienen dem sicheren und stabilen Betrieb der Website auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO. Objekt- und Kontaktdaten verarbeiten wir ausschließlich zur Prüfung Ihrer Anfrage und zur Erstellung eines unverbindlichen Angebots gemäß Art. 6 Abs. 1 lit. b DSGVO."
+      },
+      "retention": {
+        "title": "6. Speicherdauer",
+        "body": "Eingereichte Immobilienanfragen werden spätestens nach {months, number} Monaten gelöscht oder anonymisiert, sofern nach einem Kaufabschluss keine gesetzlichen Handels- oder steuerrechtlichen Aufbewahrungspflichten greifen. Technische Zugriffsprotokolle laufen nach kurzen Betriebszyklen automatisch ab."
+      },
+      "rights": {
+        "title": "8. Ihre Rechte",
+        "body": "Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei der niederländischen Datenschutzaufsichtsbehörde (Autoriteit Persoonsgegevens)."
+      },
+      "contact": {
+        "title": "9. Datenschutzkontakt",
+        "body": "Für Auskünfte oder Fragen zum Datenschutz wenden Sie sich an {email} oder schriftlich an unsere oben genannte Amsterdamer Anschrift."
+      },
+      "processors": {
+        "title": "4. Auftragsverarbeiter und Empfänger",
+        "body": "Ihre Anfrage wird ausschließlich mit unserem Ankaufsteam sowie geprüften EU-Infrastrukturanbietern auf Basis von Auftragsverarbeitungsverträgen geteilt: PostgreSQL-Datenbankhosting in der Europäischen Union, verschlüsselter E-Mail-Versand und Cloudflare Turnstile zum Schutz vor automatisiertem Missbrauch."
+      },
+      "transfers": {
+        "title": "5. Datenübermittlungen in Drittländer",
+        "body": "Anfragen werden innerhalb des Europäischen Wirtschaftsraums gespeichert. Sofern Sicherheits- oder Versanddienste Daten außerhalb des EWR verarbeiten, gelten Standardvertragsklauseln der Europäischen Kommission."
+      },
+      "storage": {
+        "title": "7. Sicherheit und Ratenbegrenzung",
+        "body": "Formularübermittlungen erfolgen vollständig verschlüsselt. Zur Abwehr automatisierter Anfragen ohne Speicherung Ihrer IP-Adresse verwendet unsere Ratenbegrenzung einen kryptografischen Einweg-Hash mit serverseitigem Schlüssel."
       }
     }
   },
   "images": {
-    "berlinAltbauFacade": "Sonnenbeschienene Berliner Altbaufassade aus dem 19. Jahrhundert mit cremefarbenem Putz, roten Klinkerpfeilern, hohen Sprossenfenstern und schmiedeeisernen französischen Balkonen.",
+    "nineteenthCenturyBrickFacade": "Sonnenbeschienene historische Wohnfassade aus dem neunzehnten Jahrhundert mit cremefarbenem Putz, roten Klinkerpfeilern, hohen Sprossenfenstern und schmiedeeisernen Balkonen.",
     "gruenderzeitCornerFacade": "Cremefarbener Gründerzeit-Eckbau mit rundem Erkerturm, Stuckreliefs, Holzfenstern und kahlen Winterästen.",
     "sandstoneAltbauWindows": "Warme Sandsteinfassade eines Wohnhauses mit klassischen Fenstergiebeln, Pilastern und plastischen Friesen im späten Nachmittagslicht.",
     "ochreResidentialWindows": "Ockerfarbene und gedämpft rosafarbene Putzfassaden benachbarter Wohnhäuser mit hohen Holzfenstern, die das Nachmittagslicht widerspiegeln.",
-    "apartmentBalconiesShutters": "Travertin-Wohnfassade mit salbeigrünen Fensterläden, dunklen Metallbalkonen, Kletterpflanzen und Balkonkästen.",
+    "ochreBalconyApartmentFacade": "Ockerfarbenes Mehrfamilienhaus im Grünen mit Balkonen, weißen Sprossenfenstern, Vorgarten und warmem Nachmittagslicht.",
     "brickFacadeAmberBlinds": "Rote Backsteinfassade eines Wohnhauses mit dunklen Fensterrahmen und warm ockerfarbenen Markisen in der tiefstehenden Nachmittagssonne.",
     "duskLitBrickWindow": "Helle Backsteinfassade in der Dämmerung mit einem hohen Holzfenster, das hinter Vorhängen und Zimmerpflanzen warm bernsteinfarben leuchtet.",
     "duskApartmentWindows": "Mehrgeschossiges Wohnhaus in der Dämmerung mit vereinzelt warm beleuchteten Fenstern und einem benachbarten Eckgebäude neben einer Straßenlaterne."
@@ -107,6 +669,270 @@
       "onPaper": "Auf Papier",
       "onInk": "Auf Ink",
       "symbolOnly": "Nur Bildzeichen"
+    },
+    "components": {
+      "title": "Komponentenmuster",
+      "description": "Gemeinsame Bausteine über alle Seiten: Kennzahlen, Laufzeitbalken, semantische Vergleichstabelle, Eigentümerzitate, Base-UI-Akkordeon und Abschluss-CTA-Band.",
+      "statLabel": "Kennzahlen",
+      "barsLabel": "Laufzeitbalken",
+      "tableLabel": "Vergleichstabelle",
+      "quoteLabel": "Zitat",
+      "accordionLabel": "Akkordeon",
+      "ctaLabel": "CTA-Band"
+    },
+    "motion": {
+      "title": "Bewegungslabor",
+      "description": "Steuerelemente zum Prüfen der Eröffnungssequenz, Seitenübergänge, reduzierter Bewegung und der WebGL-Qualitätsstufen.",
+      "replayIntro": "Intro abspielen",
+      "routeTransition": "Seitenübergang",
+      "languageTransition": "Sprachwechsel",
+      "reduceMotionToggle": "Bewegungsreduktion umschalten",
+      "qualityLabel": "Qualitätsstufe",
+      "qualityAuto": "Automatisch",
+      "qualityLow": "Niedrig",
+      "qualityMed": "Mittel",
+      "qualityHigh": "Hoch",
+      "statsLabel": "Leistungsanzeige"
+    }
+  },
+  "motion": {
+    "introLabel": "Eröffnungssequenz",
+    "skipIntro": "Überspringen",
+    "announceRoute": "Gewechselt zu {title}",
+    "routeTitles": {
+      "home": "Direktankauf",
+      "howItWorks": "So funktioniert es",
+      "whyHuurbaken": "Warum Huurbaken",
+      "faq": "Häufige Fragen",
+      "about": "Über uns",
+      "getAnOffer": "Angebot anfordern",
+      "privacy": "Datenschutz",
+      "legalNotice": "Impressum",
+      "styleguide": "Gestaltungsrichtlinie",
+      "thankYou": "Anfrage erhalten"
+    },
+    "posters": {
+      "heroAlt": "Niederländische Wohnstraße in der Dämmerung mit einem bernsteinfarben beleuchteten Fenster.",
+      "processAlt": "Abendaufnahme eines niederländischen Mietshauses mit warm beleuchteten Fenstern.",
+      "beaconAlt": "Nächtliche Stadtsilhouette mit warmem Licht am Horizont."
+    }
+  },
+  "leadForm": {
+    "progressAriaLabel": "Fortschritt Ihrer Anfrage",
+    "honeypotLabel": "Unternehmenswebsite",
+    "errorSummaryTitle": "Bitte prüfen Sie die markierten Felder, bevor Sie fortfahren.",
+    "stepAnnouncement": "Schritt {current, number} von {total, number}: {title}",
+    "unavailable": {
+      "title": "Das Online-Formular ist vorübergehend nicht erreichbar",
+      "body": "Bitte rufen Sie unser Ankaufsteam in Amsterdam direkt unter {phone} an oder senden Sie uns eine E-Mail, damit wir Ihre Eckdaten sofort aufnehmen."
+    },
+    "serverErrors": {
+      "tooFast": "Diese Eingabe ging ungewöhnlich schnell ein. Bitte prüfen Sie Ihre Angaben und senden Sie erneut.",
+      "turnstileFailed": "Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte warten Sie kurz und versuchen Sie es erneut.",
+      "rateLimited": "Von Ihrem Anschluss wurden kürzlich mehrere Anfragen gesendet. Bitte warten Sie einen Moment oder rufen Sie uns direkt an.",
+      "validationFailed": "Einzelne Angaben benötigen eine Korrektur, bevor Ihre Anfrage gespeichert werden kann.",
+      "unavailable": "Ihre Anfrage konnte derzeit online nicht gespeichert werden. Bitte rufen Sie uns direkt an."
+    },
+    "steps": {
+      "property": {
+        "number": "01",
+        "title": "Objekt",
+        "heading": "Zur vermieteten Immobilie",
+        "lead": "Grundlegende Angaben zu Standort und Vermietungsstand genügen für eine erste Einschätzung."
+      },
+      "details": {
+        "number": "02",
+        "title": "Eckdaten",
+        "heading": "Miete und Zeitplan",
+        "lead": "Optionale Mieteinnahmen und Hinweise ermöglichen uns eine präzisere erste Wertermittlung."
+      },
+      "contact": {
+        "number": "03",
+        "title": "Kontakt",
+        "heading": "Wohin wir Ihr Angebot senden",
+        "lead": "Wir behandeln jede Anfrage streng vertraulich und kontaktieren niemals Ihre Mieter."
+      }
+    },
+    "fields": {
+      "propertyType": {
+        "label": "Objektart",
+        "options": {
+          "single_apartment": "Vermietete Eigentumswohnung",
+          "apartment_building": "Mehrfamilienhaus",
+          "mixed_use": "Wohn- und Geschäftshaus",
+          "portfolio": "Wohnungsportfolio",
+          "other": "Sonstige Wohnimmobilie"
+        }
+      },
+      "units": {
+        "label": "Anzahl der Einheiten",
+        "placeholder": "z. B. 4"
+      },
+      "city": {
+        "label": "Ort",
+        "placeholder": "Amsterdam"
+      },
+      "postcode": {
+        "label": "Niederländische Postleitzahl",
+        "placeholder": "1017 EG",
+        "hint": "Vier Ziffern und zwei Buchstaben, zum Beispiel 1017 EG."
+      },
+      "occupancy": {
+        "label": "Aktueller Vermietungsstatus",
+        "options": {
+          "fully_rented": "Vollständig vermietet",
+          "partly_rented": "Teilweise vermietet",
+          "vacant": "Derzeit unvermietet"
+        }
+      },
+      "monthlyRentEur": {
+        "label": "Monatliche Grundmiete (kale huur, EUR, optional)",
+        "placeholder": "4.250",
+        "hint": "Frei lassen, falls der genaue Betrag gerade nicht vorliegt."
+      },
+      "timeframe": {
+        "label": "Gewünschter Übergabetermin (optional)",
+        "placeholder": "Zeitraum wählen, falls bekannt",
+        "options": {
+          "asap": "So bald wie möglich",
+          "within_3_months": "Innerhalb von drei Monaten",
+          "6_months_plus": "In sechs Monaten oder später",
+          "exploring": "Zunächst unverbindlich sondieren"
+        }
+      },
+      "message": {
+        "label": "Hinweise zu Mietverträgen, Zustand oder Timing (optional)",
+        "placeholder": "Zum Beispiel Erbpacht (erfpacht), Energielabel oder bevorzugte Rückrufzeiten.",
+        "counter": "{count} / {max}"
+      },
+      "name": {
+        "label": "Ihr vollständiger Name",
+        "placeholder": "Vor- und Nachname"
+      },
+      "email": {
+        "label": "E-Mail-Adresse",
+        "placeholder": "name@beispiel.nl"
+      },
+      "phone": {
+        "label": "Telefonnummer",
+        "placeholder": "+31 6 12345678",
+        "hint": "Niederländisches oder internationales Format für unseren Rückruf."
+      },
+      "contactTime": {
+        "label": "Bevorzugte Anrufzeit (optional)",
+        "placeholder": "Keine Präferenz",
+        "options": {
+          "morning": "Vormittags",
+          "afternoon": "Nachmittags",
+          "evening": "Früher Abend",
+          "any": "Während der Bürozeiten"
+        }
+      },
+      "consent": {
+        "label": "Ich bitte Huurbaken, diese Immobilie zu prüfen und mich gemäß den <privacy>Datenschutzhinweisen</privacy> vertraulich zu kontaktieren.",
+        "note": "Speicherung in der EU für bis zu {months, number} Monate. Fragen oder Löschung: {privacyEmail}."
+      }
+    },
+    "actions": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "submit": "Angebot anfordern",
+      "submitting": "Anfrage wird gesendet..."
+    },
+    "errors": {
+      "genericRequired": "Bitte überprüfen Sie dieses Feld.",
+      "propertyTypeRequired": "Bitte wählen Sie die Objektart.",
+      "unitsRequired": "Bitte geben Sie die Anzahl der Einheiten an.",
+      "unitsRange": "Bitte geben Sie eine ganze Zahl bis maximal {maxUnits, number} ein.",
+      "cityRequired": "Bitte geben Sie den Ort an.",
+      "postcodeInvalid": "Bitte geben Sie eine gültige niederländische Postleitzahl an (vier Ziffern, zwei Buchstaben).",
+      "occupancyRequired": "Bitte wählen Sie den Vermietungsstatus.",
+      "rentInvalid": "Bitte geben Sie einen gültigen Eurobetrag ein oder lassen Sie das Feld frei.",
+      "messageTooLong": "Bitte begrenzen Sie Ihre Notiz auf höchstens {maxLength, number} Zeichen.",
+      "nameRequired": "Bitte geben Sie Ihren Namen an.",
+      "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      "phoneInvalid": "Bitte geben Sie eine gültige Telefonnummer an.",
+      "consentRequired": "Bitte bestätigen Sie vor dem Absenden den Datenschutzhinweis."
+    }
+  },
+  "thankYou": {
+    "meta": {
+      "title": "Anfrage eingegangen",
+      "description": "{name} hat Ihre Angebotsanfrage vertraulich erfasst und meldet sich innerhalb von {hours, number} Stunden."
+    },
+    "eyebrow": "Anfrage erfasst",
+    "heading": "Wir haben Ihre Anfrage <em>erhalten</em>",
+    "neutralHeading": "Ihre Anfrage ist <em>vorgemerkt</em>",
+    "referenceLabel": "Referenz",
+    "lead": "Vielen Dank für Ihre Objektangaben. Unser Ankaufsteam in Amsterdam meldet sich innerhalb von {hours, number} Stunden vertraulich bei Ihnen.",
+    "neutralLead": "Falls Sie soeben das Formular abgesendet haben, prüft unser Team in Amsterdam Ihre Anfrage innerhalb von {hours, number} Stunden.",
+    "stepsEyebrow": "Nächste Schritte",
+    "stepsHeading": "Wie es weitergeht",
+    "steps": {
+      "s1": {
+        "number": "01",
+        "title": "Kurzes Erstgespräch",
+        "body": "Ein Ankäufer prüft Postleitzahl und Mieteinnahmen und ruft Sie zur gewünschten Zeit an."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Angebot in {hours, number} Stunden",
+        "body": "Sie erhalten ein klares, unverbindliches Kaufangebot ohne Maklerprovision."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Notar in {min, number} bis {max, number} Wochen",
+        "body": "Bei Einigung gehen Mietverträge nach art. 7:226 BW nahtlos bei einem niederländischen Notar über."
+      }
+    },
+    "backHome": "Zur Startseite",
+    "readFaq": "Häufige Fragen lesen",
+    "callLabel": "{phone} anrufen",
+    "officeHoursNote": "Montag bis Freitag, {open} bis {close}"
+  },
+  "emails": {
+    "none": "Nicht angegeben",
+    "footerLegal": "{legalName} · {street} · {postalCode} {city}",
+    "fields": {
+      "reference": "Referenz",
+      "locale": "Sprache",
+      "propertyType": "Objektart",
+      "units": "Einheiten",
+      "city": "Ort",
+      "postcode": "Postleitzahl",
+      "occupancy": "Vermietungsstatus",
+      "monthlyRent": "Monatliche Grundmiete",
+      "timeframe": "Zeitplan",
+      "message": "Hinweise",
+      "name": "Name Eigentümer",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "contactTime": "Anrufzeit",
+      "consentVersion": "Einwilligungsversion",
+      "estimate": "Indikativer Rechnerwert"
+    },
+    "notification": {
+      "preview": "Neue Anfrage {reference} ({city})",
+      "eyebrow": "Neue Immobilienanfrage",
+      "heading": "Anfrage {reference}",
+      "intro": "Gesendet über {name}. Bitte antworten Sie innerhalb von {hours, number} Stunden über Antworten direkt an den Eigentümer.",
+      "subject": "{name} Anfrage {reference} · {city}"
+    },
+    "confirmation": {
+      "preview": "Ihre Anfrage {reference} ist eingegangen (Rückmeldung in {hours, number} Stunden)",
+      "eyebrow": "Eingangsbestätigung",
+      "heading": "Ihre Objektdaten sind bei {name} eingegangen",
+      "greeting": "Guten Tag {name},",
+      "body": "vielen Dank für Ihre Kontaktaufnahme mit {name}. Wir haben Ihre Angaben vertraulich erfasst und melden uns innerhalb von {hours, number} Stunden bei Ihnen.",
+      "referenceLabel": "Ihre Referenznummer",
+      "nextStepsTitle": "Die nächsten Schritte",
+      "step1": "Unser Ankaufsteam prüft die Kadasterdaten sowie die von Ihnen genannten Kennzahlen.",
+      "step2": "Innerhalb von {hours, number} Stunden unterbreiten wir telefonisch oder schriftlich ein erstes unverbindliches Kaufangebot.",
+      "step3": "Bei Einigung erfolgt die Beurkundung durch einen niederländischen Notar in {min, number} bis {max, number} Wochen bei vollständigem Erhalt aller Mietverträge.",
+      "closing": "Falls sich vorab etwas ändert, antworten Sie einfach auf diese E-Mail oder rufen Sie uns innerhalb von {hours, number} Stunden in Amsterdam an.",
+      "signature": "Mit freundlichen Grüßen,\nAnkaufsteam {name}",
+      "phoneLabel": "Direktdurchwahl:",
+      "subject": "{name}: Eingangsbestätigung {reference}"
     }
   }
 }

@@ -103,8 +103,9 @@ export const ROUTES = {
   faq: '/faq',
   about: '/about',
   getAnOffer: '/get-an-offer',
+  thankYou: '/thank-you',
   privacy: '/privacy',
-  impressum: '/impressum',
+  legalNotice: '/legal-notice',
   styleguide: '/styleguide',
 } as const;
 
@@ -119,10 +120,10 @@ export const PATHNAMES = Object.fromEntries(
     path,
     Object.fromEntries(LOCALES.map((locale) => [locale, path])),
   ]),
-) as {[P in RoutePath]: Record<Locale, string>};
+) as { [P in RoutePath]: Record<Locale, string> };
 
-/** All dates, times and relative labels are rendered in German time. */
-export const TIME_ZONE = 'Europe/Berlin';
+/** All dates, times and relative labels are rendered in Dutch time. */
+export const TIME_ZONE = 'Europe/Amsterdam';
 
 type NumberFormats = Record<string, Intl.NumberFormatOptions>;
 type DateTimeFormats = Record<string, Intl.DateTimeFormatOptions>;
@@ -134,7 +135,7 @@ type DateTimeFormats = Record<string, Intl.DateTimeFormatOptions>;
 export const FORMATS = {
   number: {
     /** Whole euros: 412.000 €. */
-    eur: {style: 'currency', currency: 'EUR', maximumFractionDigits: 0},
+    eur: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 },
     /** Cents, for exact amounts. */
     eurPrecise: {
       style: 'currency',
@@ -142,16 +143,16 @@ export const FORMATS = {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     },
-    percent: {style: 'percent', maximumFractionDigits: 0},
+    percent: { style: 'percent', maximumFractionDigits: 0 },
     /** Plain grouped integer, e.g. for counts. */
-    integer: {maximumFractionDigits: 0},
+    integer: { maximumFractionDigits: 0 },
     /** Two decimals, for contrast ratios (12,37 in German, 12.37 in English). */
-    ratio: {minimumFractionDigits: 2, maximumFractionDigits: 2},
+    ratio: { minimumFractionDigits: 2, maximumFractionDigits: 2 },
   } satisfies NumberFormats,
   dateTime: {
-    short: {day: '2-digit', month: '2-digit', year: 'numeric'},
-    medium: {day: 'numeric', month: 'long', year: 'numeric'},
-    long: {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'},
-    year: {year: 'numeric'},
+    short: { day: '2-digit', month: '2-digit', year: 'numeric' },
+    medium: { day: 'numeric', month: 'long', year: 'numeric' },
+    long: { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' },
+    year: { year: 'numeric' },
   } satisfies DateTimeFormats,
 };

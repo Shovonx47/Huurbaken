@@ -7,10 +7,25 @@
     "menuOpen": "Abrir el menú",
     "menuClose": "Cerrar el menú",
     "ctaOffer": "Solicite una oferta",
+    "breadcrumbsLabel": "Ruta de navegación",
+    "homeCrumb": "Inicio",
+    "phoneLabel": "Teléfono directo",
+    "emailLabel": "Correo electrónico",
+    "hoursLabel": "Horario de atención",
+    "hoursValue": "De lunes a viernes, de {open} a {close}",
     "meta": {
       "titleTemplate": "%s | {name}",
       "defaultTitle": "{name} compra viviendas alquiladas directamente a sus propietarios",
-      "defaultDescription": "{name} compra viviendas y edificios alquilados directamente a sus propietarios: sin agencia, sin visitas y una venta notarial entre {min} y {max} semanas."
+      "defaultDescription": "{name} compra viviendas y edificios alquilados directamente a sus propietarios: sin agencia, sin visitas y una venta notarial entre {min, number} y {max, number} semanas."
+    },
+    "whatsappAction": "Mensaje por WhatsApp",
+    "whatsappPrefill": "Buenos días {name}, me gustaría comentar de forma confidencial una oferta por una vivienda alquilada.",
+    "privacySettings": "Preferencias de privacidad",
+    "consentBanner": {
+      "title": "Preferencias de cookies y analítica",
+      "body": "Cargamos analítica opcional únicamente con su consentimiento para medir si las visitas acceden al formulario. Puede modificar su elección en cualquier momento.",
+      "accept": "Permitir analítica",
+      "reject": "Solo esenciales"
     }
   },
   "nav": {
@@ -21,43 +36,590 @@
     "about": "Sobre nosotros"
   },
   "footer": {
-    "tagline": "Compramos viviendas y edificios alquilados directamente a sus propietarios. Con sede en Berlín.",
+    "tagline": "Compramos viviendas y edificios alquilados directamente a sus propietarios. Con sede en Ámsterdam.",
     "companyTitle": "Empresa",
     "legalTitle": "Información legal",
     "addressTitle": "Dirección",
-    "address": "{legalName}\n{street}\n{postalCode} Berlín",
+    "address": "{name}\n{street}\n{postalCode} Ámsterdam",
     "phoneLabel": "Teléfono",
     "emailLabel": "Correo electrónico",
     "privacy": "Privacidad",
-    "impressum": "Aviso legal",
-    "copyright": "© {year} {company}"
+    "legalNotice": "Aviso legal",
+    "copyright": "© {year} {company}",
+    "reduceMotion": "Reducir animaciones"
   },
   "home": {
-    "eyebrow": "Directamente del propietario · Berlín",
-    "headline": "Compramos su vivienda alquilada directamente a usted.",
-    "lead": "Sin agencia, sin visitas y sin cadena de compradores. {name} asume el inmueble tal y como está, con el contrato de alquiler vigente, y se encarga de la formalización notarial desde la primera oferta hasta la entrega de llaves.",
+    "eyebrow": "01 · Compra directa · Ámsterdam",
+    "headline": "Sus inquilinos permanecen. Su inmueble se <em>vende</em>.",
+    "lead": "{name} compra viviendas y edificios alquilados directamente al propietario. Una primera oferta en {hours, number} horas, ante notario en la fecha que usted elija.",
     "secondaryCta": "Vea cómo funciona",
     "facts": {
       "valuation": {
         "label": "Valoración",
-        "value": "Primera oferta en {hours} horas"
+        "value": "Primera oferta en {hours, number} horas"
       },
       "closing": {
         "label": "Venta",
-        "value": "Cierre entre {min} y {max} semanas"
+        "value": "Cierre entre {min, number} y {max, number} semanas"
       },
       "cost": {
         "label": "Costes",
-        "value": "{commission, plural, =0 {Sin comisión para el vendedor} other {{commission}% de comisión para el vendedor}}"
+        "value": "{commission, plural, =0 {Sin comisión para el vendedor} other {{commission, number, percent} de comisión para el vendedor}}"
+      }
+    },
+    "stats": {
+      "offerLabel": "horas para recibir una primera oferta",
+      "commissionLabel": "de comisión para quien vende",
+      "closingLabel": "semanas hasta la firma notarial",
+      "unitsLabel": "unidades alquiladas adquiridas desde {year}"
+    },
+    "process": {
+      "eyebrow": "02 · Proceso",
+      "heading": "De la primera llamada al <em>notario</em>",
+      "intro": "Cinco pasos claros mantienen la operación tranquila y previsible, sin anuncios públicos ni rondas de visitas.",
+      "cta": "Ver los cinco pasos",
+      "steps": {
+        "s1": {
+          "number": "Paso 01",
+          "title": "Cuéntenos lo esencial del inmueble",
+          "summary": "Facilite la dirección, el número de unidades y la renta neta en una conversación de {minutes, number} minutos. No hace falta preparar ningún dossier previo."
+        },
+        "s2": {
+          "number": "Paso 02",
+          "title": "Oferta orientativa en {hours, number} horas",
+          "summary": "En {hours, number} horas le llamamos con una primera cifra basada en la renta neta (kale huur), el estado constructivo y los contratos vigentes."
+        },
+        "s3": {
+          "number": "Paso 03",
+          "title": "Escritura en la fecha que prefiera",
+          "summary": "Tras una breve visita y la revisión documental, firmamos entre {min, number} y {max, number} semanas ante el notario que usted elija. {name} asume los gastos de notaría y Kadaster."
+        }
+      }
+    },
+    "comparison": {
+      "eyebrow": "03 · Comparativa",
+      "heading": "Venta directa frente al <em>mercado</em> abierto",
+      "intro": "Vender un edificio alquilado mediante agencia suele prolongarse durante meses entre visitas y trámites bancarios. La compra directa evita ambos retrasos.",
+      "bars": {
+        "marketLabel": "Venta habitual por agencia de un edificio alquilado",
+        "marketValue": "de {min, number} a {max, number} semanas",
+        "huurbakenLabel": "Compra directa con {name}",
+        "huurbakenValue": "de {min, number} a {max, number} semanas"
+      },
+      "table": {
+        "caption": "Comparativa entre una venta por agencia en el mercado abierto y una venta directa a Huurbaken",
+        "headers": {
+          "aspect": "Criterio",
+          "market": "Venta con agencia",
+          "huurbaken": "Venta directa a {name}"
+        },
+        "rows": {
+          "cost": {
+            "aspect": "Costes",
+            "market": "Honorarios de agencia frecuentes y preparación de dosieres.",
+            "huurbaken": "{commission, number, percent} de comisión; {name} asume notaría y Kadaster."
+          },
+          "time": {
+            "aspect": "Plazo",
+            "market": "A menudo de {min, number} a {max, number} semanas desde la publicación hasta el cobro.",
+            "huurbaken": "Oferta en {hours, number} horas; cierre habitual entre {min, number} y {max, number} semanas."
+          },
+          "viewings": {
+            "aspect": "Visitas",
+            "market": "Citas continuas de distintos interesados en viviendas habitadas.",
+            "huurbaken": "Una sola visita discreta acordada con nuestro equipo."
+          },
+          "certainty": {
+            "aspect": "Seguridad",
+            "market": "La operación puede caer si falla la hipoteca del comprador.",
+            "huurbaken": "Compra con fondos propios sin condición de financiación bancaria."
+          },
+          "privacy": {
+            "aspect": "Privacidad",
+            "market": "Dirección y fotografías expuestas en portales públicos.",
+            "huurbaken": "Operación privada fuera de mercado; sus datos quedan reservados."
+          },
+          "tenants": {
+            "aspect": "Inquilinos",
+            "market": "Incertidumbre durante meses de comercialización y visitas.",
+            "huurbaken": "Con el cambio de titularidad, {name} se subroga en el contrato según el Código Civil neerlandés ({section}). Renta, duración y fianza permanecen igual."
+          }
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "04 · Propietarios",
+      "heading": "Qué destacan los <em>vendedores</em>",
+      "items": {
+        "q1": {
+          "quote": "Queríamos transmitir un edificio heredado de ocho viviendas en Amsterdam-Zuid sin inquietar a nuestros inquilinos de años. Entre la primera llamada y el notario pasaron cinco semanas.",
+          "author": "Sabine K.",
+          "meta": "Amsterdam-Zuid · Edificio de ocho viviendas"
+        },
+        "q2": {
+          "quote": "Una agencia calculaba seis meses de visitas. Dos días después de enviar el cuadro de rentas, Huurbaken dio una cifra seria y respetó todos los contratos.",
+          "author": "Thomas R.",
+          "meta": "Utrecht · Edificio mixto"
+        },
+        "q3": {
+          "quote": "Nuestro piso llevaba catorce años alquilado al mismo matrimonio. Saber que el alquiler seguía íntegro conforme al {section} facilitó la decisión.",
+          "author": "Hanna M.",
+          "meta": "Róterdam · Vivienda alquilada"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "05 · Preguntas",
+      "heading": "Respuestas directas antes de <em>decidir</em>",
+      "cta": "Leer las doce preguntas",
+      "items": {
+        "q1": {
+          "id": "home-faq-1",
+          "question": "¿En cuánto tiempo recibiré una primera oferta?",
+          "answer": "Recibe una valoración orientativa por teléfono en {hours, number} horas tras facilitar los datos del inmueble. Se apoya en la renta neta (kale huur), la ubicación, el estado y los contratos."
+        },
+        "q2": {
+          "id": "home-faq-2",
+          "question": "¿Deben marcharse los inquilinos antes de vender?",
+          "answer": "No, sus inquilinos siguen en sus viviendas. Con el cambio de titularidad, {name} entra en el contrato según el Código Civil neerlandés ({section}). Renta, duración y fianza se mantienen exactamente igual."
+        },
+        "q3": {
+          "id": "home-faq-3",
+          "question": "¿Tengo que pagar comisiones o gastos notariales?",
+          "answer": "No, el vendedor abona {commission, number, percent} de comisión y cero gastos de escritura. {name} cubre tanto los aranceles del notario como el registro en el Kadaster."
+        },
+        "q4": {
+          "id": "home-faq-4",
+          "question": "¿La oferta me compromete antes de acudir al notario?",
+          "answer": "No, ninguna propuesta es vinculante hasta la firma ante el notario. Usted decide libremente si desea seguir adelante y en qué fecha."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "06 · Siguiente paso",
+      "heading": "Hable directamente con nuestro <em>equipo</em>",
+      "body": "Cuéntenos brevemente cómo es su vivienda o edificio alquilado y reciba en {hours, number} horas una valoración reservada y sin compromiso.",
+      "phoneLabel": "Teléfono directo"
+    }
+  },
+  "howItWorks": {
+    "meta": {
+      "title": "Cómo funciona",
+      "description": "Cinco pasos desde los primeros datos hasta la escritura notarial entre {min, number} y {max, number} semanas, manteniendo a los inquilinos."
+    },
+    "eyebrow": "01 · Proceso",
+    "heading": "Cinco pasos de la primera llamada a la <em>entrega</em>",
+    "intro": "Vender una propiedad alquilada no exige anunciarla en portales ni organizar meses de visitas. Así transcurre una compra directa con {name}.",
+    "steps": {
+      "eyebrow": "Paso a paso",
+      "heading": "Las cinco fases de una venta <em>directa</em>",
+      "s1": {
+        "number": "01",
+        "title": "Cuéntenos los datos básicos",
+        "body": "Indíquenos dirección, número de unidades y renta aproximada en una llamada de {minutes, number} minutos o por mensaje. No hace falta preparar ningún dosier."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Oferta orientativa en {hours, number} horas",
+        "body": "Antes de {hours, number} horas le llamamos con una primera valoración calculada según la renta neta (kale huur), la zona, el estado técnico y los contratos."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Una visita breve y revisión del alquiler",
+        "body": "Si el rango encaja con sus planes, un especialista visita brevemente el inmueble con cita previa y revisa los contratos de alquiler (huurovereenkomst). Sin grupos de curiosos."
+      },
+      "s4": {
+        "number": "04",
+        "title": "Oferta final por escrito, sin compromiso",
+        "body": "Tras el examen recibirá una propuesta escrita con precio cerrado y calendario. No existe obligación alguna hasta firmar ante notario."
+      },
+      "s5": {
+        "number": "05",
+        "title": "Firma notarial y pago en su fecha",
+        "body": "Cerramos entre {min, number} y {max, number} semanas ante el notario que usted elija y en el día acordado. {name} paga con capital propio y asume notaría y Kadaster."
+      }
+    },
+    "checklist": {
+      "eyebrow": "02 · Documentación",
+      "heading": "Qué <em>necesitamos</em> de usted",
+      "intro": "Para la primera estimación bastan los datos básicos. Los documentos restantes se reúnen con calma antes del notario.",
+      "items": {
+        "i1": "Dirección completa, tipo de inmueble y número de viviendas o locales.",
+        "i2": "Renta neta actual (kale huur) y resumen de gastos de comunidad o servicios.",
+        "i3": "Copias de los contratos de alquiler (huurovereenkomst) vigentes y sus anexos.",
+        "i4": "Superficie aproximada y, en cuanto esté disponible, nota reciente del Kadaster.",
+        "i5": "Detalles sobre reformas recientes en cubierta, calefacción o fachada."
+      }
+    },
+    "tenants": {
+      "eyebrow": "03 · Protección al inquilino",
+      "heading": "Qué sucede con sus <em>inquilinos</em>",
+      "p1": "Nada cambia en el día a día de sus inquilinos. Al transmitirse la propiedad, {name} entra en el contrato vigente conforme al Código Civil neerlandés ({section}). Renta, duración y fianza se mantienen exactamente igual.",
+      "p2": "Las rentas pactadas, fianzas y plazos de protección permanecen intactos. Nuestro equipo se presenta ante los inquilinos de manera ordenada solo tras el cambio de titularidad."
+    },
+    "cta": {
+      "eyebrow": "04 · Valoración",
+      "heading": "¿Quiere conocer una primera <em>cifra</em>?",
+      "body": "Llame directamente a nuestro equipo en Ámsterdam para obtener una estimación sin compromiso en {hours, number} horas.",
+      "phoneLabel": "Teléfono directo"
+    }
+  },
+  "whyHuurbaken": {
+    "meta": {
+      "title": "Por qué Huurbaken",
+      "description": "Por qué los propietarios venden directamente a {name}: capital propio, {commission, number, percent} de comisión y plena continuidad de los contratos."
+    },
+    "eyebrow": "01 · Principios",
+    "heading": "Pensado para casas alquiladas. Y para quienes viven <em>dentro</em>.",
+    "intro": "En el mercado abierto muchos edificios ocupados quedan parados a la espera de hipotecas o de que queden vacíos. {name} trabaja justo al revés.",
+    "principles": {
+      "p1": {
+        "number": "01",
+        "title": "Fondos propios, sin esperas bancarias",
+        "body": "Adquirimos directamente con recursos propios. Ninguna oferta queda sujeta a comités de riesgo bancarios."
+      },
+      "p2": {
+        "number": "02",
+        "title": "Confidencialidad de principio a fin",
+        "body": "Su edificio nunca aparece en portales públicos. Toda documentación queda dentro de nuestro equipo de Ámsterdam."
+      },
+      "p3": {
+        "number": "03",
+        "title": "Alquileres intactos",
+        "body": "Con el cambio de titularidad, {name} entra en el contrato vigente conforme al Código Civil neerlandés ({section}). Renta, duración y fianza permanecen exactamente igual."
+      },
+      "p4": {
+        "number": "04",
+        "title": "Costes claros desde el inicio",
+        "body": "El vendedor abona {commission, number, percent} de comisión. {name} paga los gastos de notaría y del Kadaster."
+      }
+    },
+    "comparison": {
+      "eyebrow": "02 · Detalle",
+      "heading": "Sus opciones de venta cara a <em>cara</em>"
+    },
+    "whatWeBuy": {
+      "eyebrow": "03 · Criterios",
+      "heading": "Qué compramos en los <em>Países Bajos</em>",
+      "intro": "Desde {year}, {name} ha adquirido más de {units, number} unidades alquiladas en ciudades y centros regionales neerlandeses. Estudiamos cada propiedad de forma individual.",
+      "items": {
+        "t1": {
+          "title": "Pisos alquilados",
+          "body": "Viviendas en régimen de propiedad horizontal alquiladas de larga duración en ciudades neerlandesas, incluidos contratos antiguos."
+        },
+        "t2": {
+          "title": "Edificios residenciales",
+          "body": "Fincas clásicas de ladrillo y bloques residenciales de cuatro a cuarenta viviendas, conservados o pendientes de reforma."
+        },
+        "t3": {
+          "title": "Edificios mixtos",
+          "body": "Inmuebles con locales, consultas o talleres en planta baja y viviendas alquiladas en las plantas superiores."
+        },
+        "t4": {
+          "title": "Carteras",
+          "body": "Conjuntos de varios edificios alquilados transmitidos en una sola escritura notarial coordinada."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "04 · Siguiente paso",
+      "heading": "Comente su inmueble con total <em>reserva</em>",
+      "body": "Contacte directamente con nosotros para recibir una oferta orientativa en {hours, number} horas sin comisión.",
+      "phoneLabel": "Teléfono directo"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "Preguntas frecuentes",
+      "description": "Respuestas directas sobre plazos, valoración, {commission, number, percent} de comisión, derechos de inquilinos según {section} y privacidad en {name}."
+    },
+    "eyebrow": "01 · Preguntas frecuentes",
+    "heading": "Doce respuestas claras para <em>propietarios</em>",
+    "intro": "A continuación detallamos cómo funciona en la práctica la venta directa de viviendas y edificios alquilados en los Países Bajos.",
+    "legalNote": "Esta página ofrece información práctica general sobre nuestro proceso de compra y no sustituye el asesoramiento jurídico o fiscal individual.",
+    "groups": {
+      "process": {
+        "title": "Proceso",
+        "items": {
+          "q1": {
+            "id": "faq-process-1",
+            "question": "¿En cuánto tiempo recibo una primera oferta?",
+            "answer": "Le llamamos antes de {hours, number} horas con una propuesta orientativa. Nuestro equipo revisa de inmediato la renta neta (kale huur), el estado constructivo y las referencias locales."
+          },
+          "q2": {
+            "id": "faq-process-2",
+            "question": "¿Cuánto tarda todo el proceso hasta el cierre?",
+            "answer": "La mayoría de compras se cierran entre {min, number} y {max, number} semanas ante un notario elegido por usted. Al comprar con fondos propios nos ajustamos a su fecha preferida."
+          },
+          "q3": {
+            "id": "faq-process-3",
+            "question": "¿Entrarán grupos de desconocidos a ver los pisos?",
+            "answer": "No, no organizamos jornadas abiertas ni visitas sucesivas. Un solo especialista acude a una cita breve tras acordar con usted la orientación de precio."
+          }
+        }
+      },
+      "tenants": {
+        "title": "Inquilinos",
+        "items": {
+          "q1": {
+            "id": "faq-tenants-1",
+            "question": "¿Tienen que irse los inquilinos por la venta?",
+            "answer": "No, los inquilinos permanecen en su vivienda sin alteraciones. Con la transmisión de la propiedad, {name} entra en el contrato vigente según el Código Civil neerlandés ({section}). Renta, duración y fianza se mantienen exactamente igual."
+          },
+          "q2": {
+            "id": "faq-tenants-2",
+            "question": "¿Puede el comprador modificar la renta o las cláusulas tras comprar?",
+            "answer": "No, las condiciones del contrato de alquiler firmado siguen vigentes después de la transmisión. Tanto las fianzas como las garantías legales quedan íntegramente preservadas."
+          },
+          "q3": {
+            "id": "faq-tenants-3",
+            "question": "¿Cuándo se informa a los inquilinos del cambio de dueño?",
+            "answer": "Los inquilinos reciben aviso ordenado tras la firma notarial, o antes solo si una breve visita exige acceso. Las conversaciones previas con usted son estrictamente reservadas."
+          }
+        }
+      },
+      "price": {
+        "title": "Precio y costes",
+        "items": {
+          "q1": {
+            "id": "faq-price-1",
+            "question": "¿Debo pagar comisión de agencia o gastos de gestión?",
+            "answer": "No, al vender directamente a {name} soporta {commission, number, percent} de comisión. Tampoco se cobran anuncios, reportajes ni tasaciones previas."
+          },
+          "q2": {
+            "id": "faq-price-2",
+            "question": "¿Quién abona los gastos de notaría y registro?",
+            "answer": "{name} asume los honorarios del notario y las tasas de inscripción en el Kadaster. Usted percibe el precio acordado sin descuentos por estos conceptos."
+          },
+          "q3": {
+            "id": "faq-price-3",
+            "question": "¿Cómo calcula Huurbaken el precio de compra?",
+            "answer": "La valoración parte de la renta neta (kale huur), el estado del inmueble, el entorno y los contratos existentes. Calculamos pensando en la tenencia estable a largo plazo."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "items": {
+          "q1": {
+            "id": "faq-privacy-1",
+            "question": "¿Se publicará mi vivienda en portales inmobiliarios?",
+            "answer": "No, {name} compra solo para su propia cartera y jamás publica anuncios. Ni la dirección ni las imágenes salen hacia portales o intermediarios externos."
+          },
+          "q2": {
+            "id": "faq-privacy-2",
+            "question": "¿Quedo obligado tras pedir o recibir una oferta?",
+            "answer": "No, tanto la valoración inicial como la oferta escrita final carecen de compromiso. La venta solo obliga al firmarse la escritura ante el notario."
+          },
+          "q3": {
+            "id": "faq-privacy-3",
+            "question": "¿Quién accede a los contratos y documentos que envío?",
+            "answer": "Únicamente nuestro equipo de adquisiciones en Ámsterdam revisa sus archivos para estudiar la compra. Si decide no vender, borramos los documentos a petición suya."
+          }
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "02 · Otras dudas",
+      "heading": "Consulte a nuestro equipo en <em>directo</em>",
+      "body": "Llámenos o escríbanos para resolver cualquier pregunta sobre una vivienda o edificio alquilado en los Países Bajos.",
+      "phoneLabel": "Teléfono directo"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Sobre nosotros",
+      "description": "Fundada en Ámsterdam en {year}, {name} ha adquirido más de {units, number} unidades alquiladas directamente a propietarios particulares en los Países Bajos."
+    },
+    "eyebrow": "01 · Sobre nosotros",
+    "heading": "Compradores directos con sede en <em>Ámsterdam</em>",
+    "intro": "Fundada en {year}, {name} adquiere viviendas y edificios residenciales alquilados directamente a propietarios particulares en los Países Bajos para conservarlos a largo plazo.",
+    "story": {
+      "eyebrow": "02 · Trayectoria",
+      "heading": "Más de {units, number} viviendas adquiridas desde <em>{year}</em>",
+      "p1": "Quienes desean vender un piso alquilado o un edificio familiar suelen verse atrapados entre meses de visitas que inquietan a los vecinos y compradores pendientes de bancos.",
+      "p2": "Creamos {name} como una alternativa serena. Desde {year}, nuestro equipo de Ámsterdam ha adquirido más de {units, number} viviendas con fondos propios, manteniendo intactos los contratos vigentes y escriturando en la fecha decidida por cada vendedor."
+    },
+    "nameStory": {
+      "eyebrow": "03 · El nombre",
+      "heading": "Por qué nos llamamos <em>{name}</em>",
+      "body": "En neerlandés, huur significa alquiler y baken equivale a faro o baliza. Juntos reflejan nuestro propósito al transmitir propiedades alquiladas: cifras claras, respeto por los inquilinos y una referencia estable hasta la entrega."
+    },
+    "principles": {
+      "eyebrow": "04 · Principios",
+      "heading": "Tres compromisos que mantenemos",
+      "items": {
+        "p1": {
+          "number": "01",
+          "title": "Permanencia en cartera",
+          "body": "Conservamos los edificios adquiridos dentro de nuestra gestión propia en lugar de revenderlos de inmediato."
+        },
+        "p2": {
+          "number": "02",
+          "title": "Capital propio",
+          "body": "Operar sin dependencia bancaria permite cumplir plazos breves y cubrir los gastos de notaría y Kadaster."
+        },
+        "p3": {
+          "number": "03",
+          "title": "Cifras claras",
+          "body": "Cada tasación parte de forma transparente de la renta neta (kale huur), la conservación real y la ubicación."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "05 · Equipo",
+      "heading": "Las personas con las que habla",
+      "intro": "Cuatro especialistas atienden personalmente las valoraciones, la preparación notarial y el diálogo desde Ámsterdam.",
+      "members": {
+        "m1": {
+          "name": "Hendrik",
+          "initials": "HV",
+          "role": "Director general",
+          "bio": "Dirige las adquisiciones y valoraciones finales tras quince años en gestión residencial neerlandesa."
+        },
+        "m2": {
+          "name": "Katrin",
+          "initials": "KL",
+          "role": "Responsable de Valoración",
+          "bio": "Evalúa la renta neta, la estructura contractual y los mercados locales de viviendas en los Países Bajos."
+        },
+        "m3": {
+          "name": "Lukas",
+          "initials": "LB",
+          "role": "Transacción y Notaría",
+          "bio": "Prepara las notas del Kadaster, coordina las citas con el notario y supervisa el pago puntual."
+        },
+        "m4": {
+          "name": "Marleen",
+          "initials": "MS",
+          "role": "Transición con inquilinos",
+          "bio": "Organiza una transición tranquila tras la escritura para que los inquilinos mantengan continuidad."
+        }
+      }
+    },
+    "office": {
+      "eyebrow": "06 · Amsterdam-Centrum",
+      "heading": "Nuestra oficina",
+      "address": "{name}\n{street}\n{postalCode} Ámsterdam"
+    },
+    "cta": {
+      "eyebrow": "07 · Contacto directo",
+      "heading": "Comente su propiedad con <em>nosotros</em>",
+      "body": "Llame directamente a nuestra oficina de Ámsterdam para una primera conversación sin compromiso.",
+      "phoneLabel": "Teléfono directo"
+    }
+  },
+  "getAnOffer": {
+    "meta": {
+      "title": "Solicite una oferta",
+      "description": "Contacte directamente con {name} por teléfono o correo electrónico para recibir una oferta confidencial y sin compromiso en {hours, number} horas."
+    },
+    "eyebrow": "01 · Contacto directo",
+    "heading": "Solicite una oferta <em>sin compromiso</em>",
+    "lead1": "Hable directamente con nuestro equipo de compras en Ámsterdam para recibir una primera valoración orientativa en {hours, number} horas. Cada consulta se atiende con reserva y sin obligación alguna.",
+    "lead2": "No necesita ningún dosier ni tasación oficial antes de llamar. Facilitar la calle, el número de unidades y la renta neta actual basta para empezar.",
+    "detailsTitle": "Datos de contacto directo",
+    "addressTitle": "Dirección de la oficina",
+    "address": "{name}\n{street}\n{postalCode} Ámsterdam",
+    "prepare": {
+      "eyebrow": "02 · Útil durante la llamada",
+      "heading": "Tres datos para agilizar la valoración",
+      "i1": "Dirección del inmueble y año aproximado de construcción.",
+      "i2": "Número de viviendas o locales y superficie total construida.",
+      "i3": "Renta neta actual (kale huur) y situación de ocupación de las unidades."
+    },
+    "sidebarEyebrow": "Oferta en {hours, number} horas",
+    "privacyLink": "Cómo protegemos su solicitud (RGPD)"
+  },
+  "legalNotice": {
+    "meta": {
+      "title": "Aviso legal",
+      "description": "Datos societarios, inscripción en KvK y contacto oficial de {name} en Ámsterdam."
+    },
+    "eyebrow": "Información legal",
+    "heading": "Aviso <em>legal</em>",
+    "intro": "Datos societarios obligatorios correspondientes a {name}.",
+    "sections": {
+      "company": {
+        "title": "Sociedad y domicilio",
+        "body": "{legalName}\n{street}\n{postalCode} Ámsterdam\nPaíses Bajos"
+      },
+      "contact": {
+        "title": "Contacto",
+        "phoneLabel": "Teléfono",
+        "emailLabel": "Correo electrónico"
+      },
+      "management": {
+        "title": "Representación legal",
+        "body": "Representada por su director general {director}."
+      },
+      "register": {
+        "title": "Registro mercantil",
+        "body": "Inscrita en {court}\nNúmero de registro: {registerNumber}"
+      },
+      "vat": {
+        "title": "Identificación fiscal",
+        "body": "Número de identificación de IVA (BTW): {vatId}"
+      },
+      "editorial": {
+        "title": "Responsable del contenido",
+        "body": "{director}\n{name}, {street}, {postalCode} Ámsterdam"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacidad",
+      "description": "Política de privacidad sobre el tratamiento de consultas directas y registros técnicos por parte de {name} conforme al RGPD."
+    },
+    "eyebrow": "Protección de datos",
+    "heading": "Política de <em>privacidad</em>",
+    "intro": "Esta política informa sobre cómo {name} trata los datos personales al visitar este sitio web o al ponerse en contacto con nuestro equipo.",
+    "sections": {
+      "controller": {
+        "title": "1. Responsable del tratamiento",
+        "body": "El responsable del tratamiento conforme al Reglamento General de Protección de Datos (RGPD) es {legalName}, {street}, {postalCode} Ámsterdam, Países Bajos. Puede escribirnos a {email} o llamarnos al {phone}."
+      },
+      "data": {
+        "title": "2. Datos que tratamos",
+        "body": "Al consultar estas páginas, los registros técnicos del servidor recogen dirección IP, fecha, hora, ruta solicitada y navegador. Cuando llama o escribe por un inmueble, tratamos sus datos de contacto y la información del edificio que comparta."
+      },
+      "purposes": {
+        "title": "3. Finalidades y bases jurídicas",
+        "body": "Los registros técnicos garantizan la estabilidad y seguridad del sitio según nuestro interés legítimo (art. 6.1.f RGPD). Los datos de contacto y del inmueble se tratan exclusivamente para analizar su consulta y preparar una oferta sin compromiso (art. 6.1.b RGPD)."
+      },
+      "retention": {
+        "title": "6. Plazo de conservación",
+        "body": "Las solicitudes recibidas se eliminan o anonimizan tras {months, number} meses, salvo obligaciones legales mercantiles o fiscales derivadas de una compraventa formalizada. Los registros técnicos expiran automáticamente en ciclos breves."
+      },
+      "rights": {
+        "title": "8. Sus derechos",
+        "body": "Conforme al RGPD puede ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, así como presentar una reclamación ante la autoridad neerlandesa Autoriteit Persoonsgegevens."
+      },
+      "contact": {
+        "title": "9. Contacto de privacidad",
+        "body": "Para ejercer sus derechos o consultar sobre protección de datos, escriba a {email} o envíe una carta a nuestra dirección en Ámsterdam."
+      },
+      "processors": {
+        "title": "4. Encargados del tratamiento y destinatarios",
+        "body": "Su solicitud se comparte exclusivamente con nuestro equipo de adquisiciones y proveedores europeos sujetos a contrato de encargo: alojamiento PostgreSQL en la Unión Europea, envío de correo cifrado y Cloudflare Turnstile frente a envíos automatizados."
+      },
+      "transfers": {
+        "title": "5. Transferencias internacionales",
+        "body": "Los registros se custodian dentro del Espacio Económico Europeo. Si los servicios de seguridad o correo enrutan tráfico fuera del EEE, se aplican las cláusulas contractuales tipo de la Comisión Europea."
+      },
+      "storage": {
+        "title": "7. Seguridad y control de frecuencia",
+        "body": "Los envíos del formulario viajan cifrados. Para evitar tráfico automatizado sin guardar su dirección IP, el límite de frecuencia utiliza un resumen criptográfico unidireccional con clave en servidor."
       }
     }
   },
   "images": {
-    "berlinAltbauFacade": "Fachada berlinesa del siglo XIX iluminada por el sol con estuco crema, pilares de ladrillo rojo, ventanales de cuarterones y balcones de hierro forjado.",
+    "nineteenthCenturyBrickFacade": "Fachada residencial del siglo XIX iluminada por el sol con estuco crema, pilares de ladrillo rojo, ventanales de cuarterones y balcones de hierro forjado.",
     "gruenderzeitCornerFacade": "Edificio residencial histórico en esquina de color crema con mirador curvo, relieves de estuco, ventanas de madera y ramas invernales.",
     "sandstoneAltbauWindows": "Fachada residencial de piedra caliza cálida con frontones clásicos sobre las ventanas, pilastras y frisos esculpidos a la luz de la tarde.",
     "ochreResidentialWindows": "Fachadas en revoco ocre y rosa apagado de edificios residenciales vecinos con altos ventanales de madera que reflejan el sol de la tarde.",
-    "apartmentBalconiesShutters": "Fachada residencial de travertino con persianas verde salvia, balcones metálicos oscuros, enredaderas y jardineras.",
+    "ochreBalconyApartmentFacade": "Edificio residencial de tono ocre rodeado de vegetación con balcones, ventanas blancas y sol de tarde.",
     "brickFacadeAmberBlinds": "Fachada de edificio de ladrillo rojo con carpintería oscura y estores en ocre cálido iluminados por el sol bajo de la tarde.",
     "duskLitBrickWindow": "Fachada de ladrillo claro al anochecer con una ventana alta de madera que brilla con luz ámbar cálida tras las cortinas y plantas de interior.",
     "duskApartmentWindows": "Edificio residencial de varias plantas al anochecer con ventanas iluminadas en tono cálido y un edificio contiguo junto a una farola."
@@ -107,6 +669,270 @@
       "onPaper": "Sobre papel",
       "onInk": "Sobre ink",
       "symbolOnly": "Solo símbolo"
+    },
+    "components": {
+      "title": "Componentes editoriales",
+      "description": "Patrones compartidos en el sitio: cifras clave, barras de duración, tabla comparativa semántica, citas, acordeón Base UI y banda CTA de cierre.",
+      "statLabel": "Cifras",
+      "barsLabel": "Barras de duración",
+      "tableLabel": "Tabla comparativa",
+      "quoteLabel": "Cita",
+      "accordionLabel": "Acordeón",
+      "ctaLabel": "Banda CTA"
+    },
+    "motion": {
+      "title": "Laboratorio visual",
+      "description": "Controles para probar la secuencia inicial, las transiciones entre páginas, el modo reducido y la calidad WebGL.",
+      "replayIntro": "Repetir apertura",
+      "routeTransition": "Transición de página",
+      "languageTransition": "Cambio de idioma",
+      "reduceMotionToggle": "Alternar reducción visual",
+      "qualityLabel": "Nivel de calidad",
+      "qualityAuto": "Automático",
+      "qualityLow": "Bajo",
+      "qualityMed": "Medio",
+      "qualityHigh": "Alto",
+      "statsLabel": "Panel de rendimiento"
+    }
+  },
+  "motion": {
+    "introLabel": "Secuencia inicial",
+    "skipIntro": "Saltar",
+    "announceRoute": "Navegación a {title}",
+    "routeTitles": {
+      "home": "Compra directa",
+      "howItWorks": "Cómo funciona",
+      "whyHuurbaken": "Por qué Huurbaken",
+      "faq": "Preguntas frecuentes",
+      "about": "Sobre nosotros",
+      "getAnOffer": "Solicitar oferta",
+      "privacy": "Privacidad",
+      "legalNotice": "Aviso legal",
+      "styleguide": "Guía de estilo",
+      "thankYou": "Solicitud recibida"
+    },
+    "posters": {
+      "heroAlt": "Calle residencial neerlandesa al anochecer con una ventana iluminada en ámbar.",
+      "processAlt": "Fotografía vespertina de un edificio residencial neerlandés con ventanas cálidamente iluminadas.",
+      "beaconAlt": "Silueta nocturna de la ciudad con luz cálida en el horizonte."
+    }
+  },
+  "leadForm": {
+    "progressAriaLabel": "Progreso de su solicitud",
+    "honeypotLabel": "Sitio web de empresa",
+    "errorSummaryTitle": "Revise los campos señalados antes de continuar.",
+    "stepAnnouncement": "Paso {current, number} de {total, number}: {title}",
+    "unavailable": {
+      "title": "El formulario en línea no está disponible temporalmente",
+      "body": "Llame directamente a nuestro equipo en Ámsterdam al {phone} o envíenos un correo y tomaremos nota de su inmueble de inmediato."
+    },
+    "serverErrors": {
+      "tooFast": "El envío se completó demasiado rápido. Revise sus datos e inténtelo de nuevo.",
+      "turnstileFailed": "No se pudo completar la verificación de seguridad. Espere un momento y vuelva a intentarlo.",
+      "rateLimited": "Se han enviado varias solicitudes recientes desde su conexión. Espere un momento o llámenos directamente.",
+      "validationFailed": "Algunos campos requieren corrección antes de registrar su solicitud.",
+      "unavailable": "No pudimos guardar su solicitud en línea en este momento. Llámenos directamente para atenderle sin demora."
+    },
+    "steps": {
+      "property": {
+        "number": "01",
+        "title": "Inmueble",
+        "heading": "Sobre la vivienda alquilada",
+        "lead": "La ubicación y la situación de alquiler bastan para iniciar nuestra valoración."
+      },
+      "details": {
+        "number": "02",
+        "title": "Detalles",
+        "heading": "Renta y plazo",
+        "lead": "Las cifras opcionales y aclaraciones nos ayudan a preparar una primera estimación precisa."
+      },
+      "contact": {
+        "number": "03",
+        "title": "Contacto",
+        "heading": "Dónde enviar la oferta",
+        "lead": "Tratamos cada consulta con confidencialidad y nunca contactamos con sus inquilinos."
+      }
+    },
+    "fields": {
+      "propertyType": {
+        "label": "Tipo de propiedad",
+        "options": {
+          "single_apartment": "Piso alquilado",
+          "apartment_building": "Edificio residencial",
+          "mixed_use": "Edificio mixto comercial y residencial",
+          "portfolio": "Cartera de inmuebles",
+          "other": "Otro inmueble residencial"
+        }
+      },
+      "units": {
+        "label": "Número de viviendas o unidades",
+        "placeholder": "ej. 4"
+      },
+      "city": {
+        "label": "Ciudad o municipio",
+        "placeholder": "Amsterdam"
+      },
+      "postcode": {
+        "label": "Código postal neerlandés",
+        "placeholder": "1017 EG",
+        "hint": "Cuatro cifras y dos letras, por ejemplo 1017 EG."
+      },
+      "occupancy": {
+        "label": "Situación de alquiler actual",
+        "options": {
+          "fully_rented": "Totalmente alquilado",
+          "partly_rented": "Parcialmente alquilado",
+          "vacant": "Actualmente vacío"
+        }
+      },
+      "monthlyRentEur": {
+        "label": "Renta mensual neta (kale huur, EUR, opcional)",
+        "placeholder": "4.250",
+        "hint": "Déjelo en blanco si no tiene el importe exacto a mano."
+      },
+      "timeframe": {
+        "label": "Plazo deseado para la firma (opcional)",
+        "placeholder": "Elija un plazo si lo conoce",
+        "options": {
+          "asap": "Lo antes posible",
+          "within_3_months": "En un plazo de tres meses",
+          "6_months_plus": "En seis meses o más",
+          "exploring": "Valorar opciones primero"
+        }
+      },
+      "message": {
+        "label": "Notas sobre contratos, estado o disponibilidad (opcional)",
+        "placeholder": "Indique por ejemplo censo enfitéutico (erfpacht), etiqueta energética o mejor hora de llamada.",
+        "counter": "{count} / {max}"
+      },
+      "name": {
+        "label": "Su nombre completo",
+        "placeholder": "Nombre y apellidos"
+      },
+      "email": {
+        "label": "Correo electrónico",
+        "placeholder": "nombre@ejemplo.nl"
+      },
+      "phone": {
+        "label": "Teléfono de contacto",
+        "placeholder": "+31 6 12345678",
+        "hint": "Formato neerlandés o internacional para poder llamarle."
+      },
+      "contactTime": {
+        "label": "Horario preferido para la llamada (opcional)",
+        "placeholder": "Sin preferencia",
+        "options": {
+          "morning": "Mañana",
+          "afternoon": "Tarde",
+          "evening": "Última hora de la tarde",
+          "any": "Horario de oficina"
+        }
+      },
+      "consent": {
+        "label": "Solicito a Huurbaken que valore este inmueble y me contacte confidencialmente conforme al <privacy>aviso de privacidad</privacy>.",
+        "note": "Conservación en la UE hasta {months, number} meses. Consultas o supresión: {privacyEmail}."
+      }
+    },
+    "actions": {
+      "back": "Anterior",
+      "next": "Continuar",
+      "submit": "Solicitar oferta",
+      "submitting": "Enviando solicitud..."
+    },
+    "errors": {
+      "genericRequired": "Revise este campo.",
+      "propertyTypeRequired": "Seleccione el tipo de propiedad.",
+      "unitsRequired": "Indique el número de unidades.",
+      "unitsRange": "Introduzca un número entero de hasta {maxUnits, number} unidades.",
+      "cityRequired": "Indique la ciudad o municipio.",
+      "postcodeInvalid": "Introduzca un código postal neerlandés válido (cuatro cifras y dos letras).",
+      "occupancyRequired": "Seleccione la situación de alquiler actual.",
+      "rentInvalid": "Introduzca un importe válido en euros o deje el campo vacío.",
+      "messageTooLong": "Limite las notas a {maxLength, number} caracteres.",
+      "nameRequired": "Introduzca su nombre.",
+      "emailInvalid": "Introduzca una dirección de correo válida.",
+      "phoneInvalid": "Introduzca un número de teléfono válido.",
+      "consentRequired": "Confirme la casilla de privacidad antes de enviar."
+    }
+  },
+  "thankYou": {
+    "meta": {
+      "title": "Solicitud recibida",
+      "description": "{name} ha registrado su solicitud de oferta y responde confidencialmente en {hours, number} horas."
+    },
+    "eyebrow": "Solicitud registrada",
+    "heading": "Hemos recibido su <em>solicitud</em>",
+    "neutralHeading": "Su solicitud está <em>anotada</em>",
+    "referenceLabel": "Referencia",
+    "lead": "Gracias por compartir los datos de su propiedad. Nuestro equipo en Ámsterdam se pondrá en contacto confidencialmente dentro de {hours, number} horas.",
+    "neutralLead": "Si acaba de enviar el formulario, nuestro equipo en Ámsterdam revisará su consulta dentro de {hours, number} horas.",
+    "stepsEyebrow": "Siguientes pasos",
+    "stepsHeading": "Cómo continuamos",
+    "steps": {
+      "s1": {
+        "number": "01",
+        "title": "Breve llamada inicial",
+        "body": "Un especialista revisa el código postal y las rentas y le llama en la franja horaria elegida."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Oferta en {hours, number} horas",
+        "body": "Recibe una propuesta de compra clara y sin compromiso ni comisiones de intermediación."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Notaría en {min, number} a {max, number} semanas",
+        "body": "Si hay acuerdo, los contratos continúan conforme a art. 7:226 BW ante notario neerlandés."
+      }
+    },
+    "backHome": "Volver al inicio",
+    "readFaq": "Preguntas frecuentes",
+    "callLabel": "Llamar al {phone}",
+    "officeHoursNote": "Lunes a viernes, de {open} a {close}"
+  },
+  "emails": {
+    "none": "No indicado",
+    "footerLegal": "{legalName} · {street} · {postalCode} {city}",
+    "fields": {
+      "reference": "Referencia",
+      "locale": "Idioma",
+      "propertyType": "Tipo de propiedad",
+      "units": "Unidades",
+      "city": "Ciudad",
+      "postcode": "Código postal",
+      "occupancy": "Situación de alquiler",
+      "monthlyRent": "Renta mensual neta",
+      "timeframe": "Plazo deseado",
+      "message": "Notas",
+      "name": "Propietario",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "contactTime": "Horario preferido",
+      "consentVersion": "Versión consentimiento",
+      "estimate": "Rango orientativo"
+    },
+    "notification": {
+      "preview": "Nueva solicitud {reference} ({city})",
+      "eyebrow": "Nueva consulta de inmueble",
+      "heading": "Solicitud {reference}",
+      "intro": "Enviada mediante {name}. Responda en {hours, number} horas con Responder para escribir directamente al propietario.",
+      "subject": "{name} solicitud {reference} · {city}"
+    },
+    "confirmation": {
+      "preview": "Su solicitud {reference} ha sido recibida (respuesta en {hours, number} h)",
+      "eyebrow": "Acuse de recibo",
+      "heading": "Hemos recibido los datos de su inmueble en {name}",
+      "greeting": "Estimado/a {name},",
+      "body": "Gracias por contactar con {name}. Hemos registrado los datos de su propiedad de forma confidencial y responderemos en {hours, number} horas.",
+      "referenceLabel": "Su número de referencia",
+      "nextStepsTitle": "Cómo procedemos ahora",
+      "step1": "Nuestro equipo revisa la información pública del Kadaster junto con los datos aportados.",
+      "step2": "En un plazo de {hours, number} horas nos comunicamos con una valoración orientativa sin compromiso.",
+      "step3": "Si decide avanzar, la escritura se firma ante notario neerlandés en {min, number} a {max, number} semanas respetando los contratos de alquiler.",
+      "closing": "Si surge alguna novedad urgente antes de nuestra llamada, responda a este correo o llame a Ámsterdam en {hours, number} horas.",
+      "signature": "Atentamente,\nEquipo de adquisiciones de {name}",
+      "phoneLabel": "Teléfono directo:",
+      "subject": "{name}: confirmación de solicitud {reference}"
     }
   }
 }

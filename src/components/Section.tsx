@@ -12,9 +12,10 @@ const sectionVariants = cva('relative', {
     },
     pad: {
       none: '',
-      sm: 'py-12 sm:py-16',
-      md: 'py-16 sm:py-24',
-      lg: 'py-20 sm:py-32',
+      sm: 'py-[var(--spacing-section-sm)]',
+      md: 'py-[var(--spacing-section-md)]',
+      lg: 'py-[var(--spacing-section)]',
+      inner: 'pt-[var(--spacing-page-top)] pb-[var(--spacing-section)]',
     },
   },
   defaultVariants: {

@@ -43,6 +43,7 @@ export function Logo({variant = 'light', symbolOnly = false, label, className}: 
       width={width}
       height={height}
       unoptimized
+      loading="eager"
       className={cn(symbolOnly ? 'h-10 w-10' : 'h-8 w-auto', className)}
     />
   );

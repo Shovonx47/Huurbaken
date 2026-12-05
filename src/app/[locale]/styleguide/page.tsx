@@ -3,17 +3,26 @@ import {notFound} from 'next/navigation';
 import {hasLocale} from 'next-intl';
 import {getFormatter, getTranslations} from 'next-intl/server';
 
+import {Accordion} from '@/components/Accordion';
 import {Button} from '@/components/Button';
+import {ComparisonTable} from '@/components/ComparisonTable';
 import {Container} from '@/components/Container';
+import {CtaBand} from '@/components/CtaBand';
+import {DurationBars} from '@/components/DurationBars';
 import {Eyebrow} from '@/components/Eyebrow';
 import {Heading} from '@/components/Heading';
 import {Logo} from '@/components/Logo';
+import {Quote} from '@/components/Quote';
 import {Section} from '@/components/Section';
+import {StatStrip} from '@/components/StatStrip';
+import {StyleguideMotionLab} from '@/components/StyleguideMotionLab';
 import {COMPANY} from '@/content/company';
 import {ROUTES, type Locale} from '@/i18n/config';
 import {buildMetadata} from '@/i18n/metadata';
 import {routing} from '@/i18n/routing';
 import {AA_NORMAL_TEXT, contrastRatio} from '@/lib/color';
+import {buildComparisonData} from '@/lib/comparison';
+import {RICH_TEXT} from '@/lib/rich';
 import {cn} from '@/lib/utils';
 
 type StyleguidePageProps = {
@@ -99,14 +108,74 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
     notFound();
   }
 
-  const t = await getTranslations({locale, namespace: 'styleguide'});
-  const tCommon = await getTranslations({locale, namespace: 'common'});
+  const [t, tCommon, tHome, tTable] = await Promise.all([
+    getTranslations({locale, namespace: 'styleguide'}),
+    getTranslations({locale, namespace: 'common'}),
+    getTranslations({locale, namespace: 'home'}),
+    getTranslations({locale, namespace: 'home.comparison.table'}),
+  ]);
   const format = await getFormatter({locale});
   const currentLocale: Locale = locale;
 
+  const sampleStats = [
+    {label: tHome('stats.offerLabel'), kind: 'integer' as const, value: COMPANY.offerHours},
+    {label: tHome('stats.commissionLabel'), kind: 'percent' as const, value: COMPANY.commission},
+    {
+      label: tHome('stats.closingLabel'),
+      kind: 'range' as const,
+      value: COMPANY.closingWeeks.min,
+      maxValue: COMPANY.closingWeeks.max,
+    },
+    {
+      label: tHome('stats.unitsLabel', {year: String(COMPANY.foundedYear)}),
+      kind: 'plus' as const,
+      value: COMPANY.unitsAcquired,
+    },
+  ];
+
+  const sampleBars = [
+    {
+      id: 'sg-market',
+      label: tHome('comparison.bars.marketLabel'),
+      valueLabel: tHome('comparison.bars.marketValue', {
+        min: COMPANY.marketWeeks.min,
+        max: COMPANY.marketWeeks.max,
+      }),
+      proportion: 1,
+    },
+    {
+      id: 'sg-huurbaken',
+      label: tHome('comparison.bars.huurbakenLabel', {name: COMPANY.name}),
+      valueLabel: tHome('comparison.bars.huurbakenValue', {
+        min: COMPANY.closingWeeks.min,
+        max: COMPANY.closingWeeks.max,
+      }),
+      proportion: COMPANY.closingWeeks.max / COMPANY.marketWeeks.max,
+      highlight: true,
+    },
+  ];
+
+  const sampleTable = buildComparisonData(tTable);
+
+  const sampleFaq = [
+    {
+      id: tHome('faq.items.q1.id'),
+      question: tHome('faq.items.q1.question'),
+      answer: tHome('faq.items.q1.answer', {hours: COMPANY.offerHours}),
+    },
+    {
+      id: tHome('faq.items.q2.id'),
+      question: tHome('faq.items.q2.question'),
+      answer: tHome('faq.items.q2.answer', {
+        name: COMPANY.name,
+        section: COMPANY.statutorySection,
+      }),
+    },
+  ];
+
   return (
     <>
-      <Section pad="sm" className="border-b border-stone">
+      <Section pad="sm" className="border-b border-stone pt-[var(--spacing-page-top)]">
         <Container>
           <Eyebrow>{tCommon('brand', {name: COMPANY.name})}</Eyebrow>
           <Heading as="h1" size="title" className="mt-4">
@@ -118,6 +187,12 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
             <span aria-hidden className="h-3 w-px bg-stone" />
             <span>{currentLocale}</span>
           </p>
+        </Container>
+      </Section>
+
+      <Section pad="sm">
+        <Container>
+          <StyleguideMotionLab />
         </Container>
       </Section>
 
@@ -204,7 +279,7 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
                 key={row.token}
                 className="grid gap-3 border-b border-stone py-6 lg:grid-cols-12 lg:gap-8"
               >
-                <p className="font-mono text-[0.6875rem] tracking-wide text-muted uppercase lg:col-span-2">
+                <p className="font-mono text-[0.6875rem] tracking-wide text-ink-2 uppercase lg:col-span-2">
                   {row.token}
                 </p>
                 <p className={cn('text-ink lg:col-span-10', row.className)}>
@@ -275,6 +350,71 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
                   symbolOnly
                   label={tCommon('brand', {name: COMPANY.name})}
                   className="h-16 w-16"
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section pad="lg" className="border-t border-stone">
+        <Container>
+          <Heading as="h2" size="heading">
+            {t('components.title')}
+          </Heading>
+          <p className="mt-3 max-w-[65ch] text-body text-ink-2">{t('components.description')}</p>
+
+          <div className="mt-12 space-y-14">
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">{t('components.statLabel')}</h3>
+              <StatStrip items={sampleStats} />
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">{t('components.barsLabel')}</h3>
+              <DurationBars items={sampleBars} className="max-w-[68ch]" />
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">{t('components.tableLabel')}</h3>
+              <ComparisonTable
+                caption={sampleTable.caption}
+                headers={sampleTable.headers}
+                rows={sampleTable.rows.slice(0, 3)}
+              />
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">{t('components.quoteLabel')}</h3>
+              <Quote
+                quote={tHome('testimonials.items.q1.quote')}
+                author={tHome('testimonials.items.q1.author')}
+                meta={tHome('testimonials.items.q1.meta')}
+                className="max-w-[52ch]"
+              />
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">
+                {t('components.accordionLabel')}
+              </h3>
+              <Accordion
+                items={sampleFaq}
+                defaultOpenIds={[sampleFaq[0].id]}
+                className="max-w-[72ch]"
+              />
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-eyebrow text-muted uppercase">{t('components.ctaLabel')}</h3>
+              <div className="overflow-hidden rounded-sm border border-stone">
+                <CtaBand
+                  eyebrow={tHome('cta.eyebrow')}
+                  heading={tHome.rich('cta.heading', RICH_TEXT)}
+                  body={tHome('cta.body', {hours: COMPANY.offerHours})}
+                  ctaLabel={tCommon('ctaOffer')}
+                  phoneLabel={tHome('cta.phoneLabel')}
+                  tone="ink"
                 />
               </div>
             </div>

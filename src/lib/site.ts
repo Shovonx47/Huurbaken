@@ -6,5 +6,5 @@ import {COMPANY} from '@/content/company';
  */
 export const SITE = {
   name: COMPANY.name,
-  url: 'https://huurbaken.de',
+  url: 'https://huurbaken.nl',
 } as const;

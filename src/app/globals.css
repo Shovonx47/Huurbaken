@@ -34,6 +34,10 @@
   --text-heading--line-height: 1.15;
   --text-heading--letter-spacing: -0.008em;
   --text-heading--font-weight: 500;
+  --text-card: clamp(1.25rem, calc(var(--text-display) * 0.28), 1.625rem);
+  --text-card--line-height: 1.2;
+  --text-card--letter-spacing: -0.005em;
+  --text-card--font-weight: 500;
   --text-title: clamp(1.875rem, calc(var(--text-display) * 0.6), 3.45rem);
   --text-title--line-height: 1.08;
   --text-title--letter-spacing: -0.012em;
@@ -50,6 +54,10 @@
 
   --container-content: 80rem;
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(3.5rem, 7vw, 6.5rem);
+  --spacing-section-md: clamp(3rem, 5.5vw, 5.25rem);
+  --spacing-section-sm: clamp(2.25rem, 4.5vw, 3.75rem);
+  --spacing-page-top: clamp(2rem, 4vw, 3.5rem);
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -74,7 +82,7 @@
   h3,
   h4 {
     text-wrap: balance;
-    hyphens: auto;
+    hyphens: manual;
   }
 
   p,
@@ -82,6 +90,7 @@
   dd,
   dt {
     text-wrap: pretty;
+    hyphens: auto;
   }
 
   /*
@@ -127,4 +136,13 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

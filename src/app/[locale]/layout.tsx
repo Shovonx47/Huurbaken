@@ -5,6 +5,7 @@ import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, getTranslations} from 'next-intl/server';
 import type {ReactNode} from 'react';
 
+import {ConsentManager} from '@/components/ConsentManager';
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
 import {COMPANY} from '@/content/company';
@@ -12,11 +13,14 @@ import {FORMATS, LOCALES, LOCALE_META, TIME_ZONE} from '@/i18n/config';
 import {routing} from '@/i18n/routing';
 import {SITE} from '@/lib/site';
 import {cn} from '@/lib/utils';
+import {MotionProvider} from '@/motion/MotionProvider';
+import {REDUCED_MOTION_BOOT_SCRIPT} from '@/motion/reduced-motion';
 
 import '../globals.css';
 
 const fraunces = Fraunces({
   subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
   axes: ['opsz'],
   display: 'swap',
   variable: '--font-fraunces',
@@ -76,8 +80,15 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
     <html
       lang={meta.htmlLang}
       dir={meta.dir}
+      suppressHydrationWarning
       className={cn(fraunces.variable, instrumentSans.variable)}
     >
+      <head>
+        <script
+          // Safe static pre-paint script reading reduced-motion preference from localStorage.
+          dangerouslySetInnerHTML={{__html: REDUCED_MOTION_BOOT_SCRIPT}}
+        />
+      </head>
       <body className="flex min-h-dvh flex-col bg-paper text-ink">
         <a
           href="#main"
@@ -91,11 +102,14 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
           timeZone={TIME_ZONE}
           formats={FORMATS}
         >
-          <Header />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
+          <MotionProvider>
+            <Header />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <ConsentManager />
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

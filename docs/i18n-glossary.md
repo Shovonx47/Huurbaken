@@ -15,14 +15,22 @@ exactly; if a term has to change, change it here first and then everywhere.
 
 ## Supporting vocabulary
 
-| English         | Dutch             | German            | French          | Italian                | Spanish              |
-| --------------- | ----------------- | ----------------- | --------------- | ---------------------- | -------------------- |
-| broker          | makelaar          | Makler            | agence          | agente                 | agencia              |
-| commission      | courtage          | Provision         | commission      | provvigione            | comisión             |
-| notarised       | notarieel         | notariell         | notarié         | notarile               | notarial             |
-| handover (keys) | sleuteloverdracht | Schlüsselübergabe | remise des clés | consegna delle chiavi  | entrega de llaves    |
-| tenancy         | huurovereenkomst  | Mietverhältnis    | bail            | contratto di locazione | contrato de alquiler |
-| working days    | werkdagen         | Werktage          | jours ouvrés    | giorni lavorativi      | días laborables      |
+| English            | Dutch             | German                  | French                       | Italian                   | Spanish                |
+| ------------------ | ----------------- | ----------------------- | ---------------------------- | ------------------------- | ---------------------- |
+| broker             | makelaar          | Makler                  | agence                       | agente                    | agencia                |
+| commission         | courtage          | Provision               | commission                   | provvigione               | comisión               |
+| notarised          | notarieel         | notariell               | notarié                      | notarile                  | notarial               |
+| handover (keys)    | sleuteloverdracht | Schlüsselübergabe       | remise des clés              | consegna delle chiavi     | entrega de llaves      |
+| tenancy            | huurovereenkomst  | Mietverhältnis          | bail                         | contratto di locazione    | contrato de alquiler   |
+| working days       | werkdagen         | Werktage                | jours ouvrés                 | giorni lavorativi         | días laborables        |
+| net rent           | kale huur         | Kaltmiete (kale huur)   | loyer nu                     | canone netto              | renta neta             |
+| notary             | notaris           | Notar                   | notaire                      | notaio                    | notario                |
+| land registry      | Kadaster          | Kataster (Kadaster)     | cadastre (Kadaster)          | catasto (Kadaster)        | registro (Kadaster)    |
+| tenancy agreement  | huurovereenkomst  | Mietvertrag             | contrat de bail              | contratto di locazione    | contrato de alquiler   |
+| mixed-use building | woon-winkelpand   | Wohn- und Geschäftshaus | immeuble mixte               | edificio a uso misto      | edificio mixto         |
+| non-binding        | vrijblijvend      | unverbindlich           | sans engagement              | non vincolante            | sin compromiso         |
+| privacy notice     | privacyverklaring | Datenschutzerklärung    | politique de confidentialité | informativa sulla privacy | política de privacidad |
+| legal notice       | bedrijfsgegevens  | Impressum               | mentions légales             | note legali               | aviso legal            |
 
 ## Register
 
@@ -34,6 +42,5 @@ Formal throughout, second person plural-of-politeness:
 - Italian: **Lei** (not `tu`)
 - Spanish: **usted** (not `tú`)
 
-The brand name is never translated. Street names stay in German as defined in
-`src/content/company.ts`; only the city name is localised (`Berlijn`, `Berlin`,
-`Berlin`, `Berlin`, `Berlino`, `Berlín`).
+The brand name is never translated. Street and city names follow `src/content/company.ts`
+(`Keizersgracht 482`, `1017 EG`, `Amsterdam`, `Netherlands` localised appropriately).

@@ -7,10 +7,25 @@
     "menuOpen": "Menu openen",
     "menuClose": "Menu sluiten",
     "ctaOffer": "Vraag een bod aan",
+    "breadcrumbsLabel": "Kruimelpad",
+    "homeCrumb": "Start",
+    "phoneLabel": "Directe lijn",
+    "emailLabel": "E-mail",
+    "hoursLabel": "Bereikbaarheid",
+    "hoursValue": "Maandag tot en met vrijdag, {open} tot {close}",
     "meta": {
       "titleTemplate": "%s | {name}",
       "defaultTitle": "{name} koopt verhuurde woningen rechtstreeks van eigenaren",
-      "defaultDescription": "{name} koopt verhuurde woningen en panden rechtstreeks van de eigenaar: geen makelaar, geen bezichtigingsrondes, een notariële verkoop in {min} tot {max} weken."
+      "defaultDescription": "{name} koopt verhuurde woningen en panden rechtstreeks van de eigenaar: geen makelaar, geen bezichtigingsrondes, een notariële verkoop in {min, number} tot {max, number} weken."
+    },
+    "whatsappAction": "Bericht via WhatsApp",
+    "whatsappPrefill": "Beste {name}, ik wil graag vertrouwelijk overleggen over een bod op een verhuurde woning.",
+    "privacySettings": "Privacyvoorkeuren",
+    "consentBanner": {
+      "title": "Cookie- en analysevoorkeuren",
+      "body": "Wij laden optionele statistieken uitsluitend met uw toestemming om te meten of bezoekers ons aanvraagformulier bereiken. U kunt uw keuze altijd aanpassen.",
+      "accept": "Statistieken toestaan",
+      "reject": "Alleen noodzakelijk"
     }
   },
   "nav": {
@@ -21,43 +36,590 @@
     "about": "Over ons"
   },
   "footer": {
-    "tagline": "Wij kopen verhuurde woningen en panden rechtstreeks van eigenaren. Gevestigd in Berlijn.",
+    "tagline": "Wij kopen verhuurde woningen en panden rechtstreeks van eigenaren. Gevestigd in Amsterdam.",
     "companyTitle": "Bedrijf",
     "legalTitle": "Juridisch",
     "addressTitle": "Adres",
-    "address": "{legalName}\n{street}\n{postalCode} Berlijn",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
     "phoneLabel": "Telefoon",
     "emailLabel": "E-mail",
     "privacy": "Privacy",
-    "impressum": "Colofon",
-    "copyright": "© {year} {company}"
+    "legalNotice": "Bedrijfsgegevens",
+    "copyright": "© {year} {company}",
+    "reduceMotion": "Beweging verminderen"
   },
   "home": {
-    "eyebrow": "Rechtstreeks van eigenaar · Berlijn",
-    "headline": "Wij kopen uw verhuurde woning rechtstreeks van u.",
-    "lead": "Geen makelaar, geen bezichtigingen, geen keten van kopers. {name} neemt het pand over zoals het er staat, met de huurder erin, en verzorgt de notariële afwikkeling van het eerste bod tot de sleuteloverdracht.",
+    "eyebrow": "01 · Rechtstreekse aankoop · Amsterdam",
+    "headline": "Uw huurders blijven. Uw pand wordt <em>verkocht</em>.",
+    "lead": "{name} koopt verhuurde woningen en panden rechtstreeks van de eigenaar. Een eerste bod binnen {hours, number} uur, bij de notaris op een datum naar uw keuze.",
     "secondaryCta": "Bekijk hoe het werkt",
     "facts": {
       "valuation": {
         "label": "Waardering",
-        "value": "Eerste bod binnen {hours} uur"
+        "value": "Eerste bod binnen {hours, number} uur"
       },
       "closing": {
         "label": "Verkoop",
-        "value": "Afronding in {min} tot {max} weken"
+        "value": "Afronding in {min, number} tot {max, number} weken"
       },
       "cost": {
         "label": "Kosten",
-        "value": "{commission, plural, =0 {Geen courtage voor de verkoper} other {{commission}% courtage voor de verkoper}}"
+        "value": "{commission, plural, =0 {Geen courtage voor de verkoper} other {{commission, number, percent} courtage voor de verkoper}}"
+      }
+    },
+    "stats": {
+      "offerLabel": "uur tot een indicatief bod",
+      "commissionLabel": "courtage voor de verkoper",
+      "closingLabel": "weken tot notariële overdracht",
+      "unitsLabel": "verhuurde eenheden aangekocht sinds {year}"
+    },
+    "process": {
+      "eyebrow": "02 · Werkwijze",
+      "heading": "Van eerste gesprek tot <em>notaris</em>",
+      "intro": "Vijf overzichtelijke stappen houden de verkoop rustig en voorspelbaar, zonder openbare advertenties of bezichtigingsrondes.",
+      "cta": "Bekijk alle vijf stappen",
+      "steps": {
+        "s1": {
+          "number": "Stap 01",
+          "title": "Vertel ons over het pand",
+          "summary": "Deel het adres, het aantal eenheden en de kale huur in een gesprek van {minutes, number} minuten. Een uitgebreid dossier is vooraf niet nodig."
+        },
+        "s2": {
+          "number": "Stap 02",
+          "title": "Bod binnen {hours, number} uur",
+          "summary": "Binnen {hours, number} uur bellen wij u terug met een indicatief voorstel op basis van de kale huur, de staat en de huurovereenkomsten."
+        },
+        "s3": {
+          "number": "Stap 03",
+          "title": "Notariële akte op uw datum",
+          "summary": "Na een kort bezoek en controle van het huurcontract tekenen wij in {min, number} tot {max, number} weken bij een notaris naar keuze. {name} betaalt notaris en kadaster."
+        }
+      }
+    },
+    "comparison": {
+      "eyebrow": "03 · Vergelijking",
+      "heading": "Rechtstreekse verkoop naast de <em>open</em> markt",
+      "intro": "Een verhuurd pand via een makelaar verkopen kost vaak maanden aan bezichtigingen en financieringsrondes. Rechtstreekse verkoop neemt beide weg.",
+      "bars": {
+        "marketLabel": "Gemiddelde verkoop via makelaar van een verhuurd pand",
+        "marketValue": "{min, number} tot {max, number} weken",
+        "huurbakenLabel": "Rechtstreekse verkoop aan {name}",
+        "huurbakenValue": "{min, number} tot {max, number} weken"
+      },
+      "table": {
+        "caption": "Vergelijking tussen verkoop via de open markt en rechtstreekse verkoop aan Huurbaken",
+        "headers": {
+          "aspect": "Onderdeel",
+          "market": "Verkoop via makelaar",
+          "huurbaken": "Rechtstreeks aan {name}"
+        },
+        "rows": {
+          "cost": {
+            "aspect": "Kosten",
+            "market": "Verkoper betaalt vaak makelaarscourtage en voorbereidingskosten.",
+            "huurbaken": "{commission, number, percent} courtage; {name} betaalt notaris en Kadaster."
+          },
+          "time": {
+            "aspect": "Doorlooptijd",
+            "market": "Doorgaans {min, number} tot {max, number} weken van publicatie tot uitbetaling.",
+            "huurbaken": "Bod binnen {hours, number} uur; overdracht meestal in {min, number} tot {max, number} weken."
+          },
+          "viewings": {
+            "aspect": "Bezichtigingen",
+            "market": "Meerdere rondes met vreemden door bewoonde appartementen.",
+            "huurbaken": "Eén kort, vooraf afgestemd bezoek door ons aankoopteam."
+          },
+          "certainty": {
+            "aspect": "Zekerheid",
+            "market": "Koop kan afketsen als de bankfinanciering van de koper stokt.",
+            "huurbaken": "Aankoop uit eigen middelen zonder financieringsvoorbehoud."
+          },
+          "privacy": {
+            "aspect": "Discretie",
+            "market": "Adres en foto's staan publiek op vastgoedportalen.",
+            "huurbaken": "Volledig onderhands; stukken blijven strikt vertrouwelijk."
+          },
+          "tenants": {
+            "aspect": "Huurders",
+            "market": "Onrust door langdurige verkoop en wisselende bezoekers.",
+            "huurbaken": "Bij eigendomsoverdracht treedt {name} van rechtswege in de huurovereenkomst volgens het Nederlands Burgerlijk Wetboek ({section}). Huurprijs, looptijd en waarborgsom blijven gelijk."
+          }
+        }
+      }
+    },
+    "testimonials": {
+      "eyebrow": "04 · Eigenaren",
+      "heading": "Hoe verkopers het <em>ervaren</em>",
+      "items": {
+        "q1": {
+          "quote": "Wij wilden een geërfd pand met acht woningen in Amsterdam-Zuid verkopen zonder onze vaste huurders te verontrusten. Van het eerste gesprek tot de notaris duurde vijf weken.",
+          "author": "Sabine K.",
+          "meta": "Amsterdam-Zuid · Meergezinspand met acht woningen"
+        },
+        "q2": {
+          "quote": "Een makelaar rekende op een half jaar bezichtigingen. Twee dagen na het delen van de huurlijst gaf Huurbaken een reëel bod, met behoud van alle contracten.",
+          "author": "Thomas R.",
+          "meta": "Utrecht · Woon-winkelpand"
+        },
+        "q3": {
+          "quote": "Ons appartement werd al veertien jaar door hetzelfde echtpaar bewoond. De zekerheid dat hun huurcontract volgens {section} intact bleef gaf de doorslag.",
+          "author": "Hanna M.",
+          "meta": "Rotterdam · Verhuurd appartement"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "05 · Vragen",
+      "heading": "Duidelijke antwoorden voor u <em>beslist</em>",
+      "cta": "Lees alle twaalf vragen",
+      "items": {
+        "q1": {
+          "id": "home-faq-1",
+          "question": "Hoe snel ontvang ik een indicatief bod?",
+          "answer": "Binnen {hours, number} uur na uw aanvraag bellen wij u met een eerste indicatie. Onze waardering kijkt naar de kale huur, de ligging, de bouwkundige staat en de huurvoorwaarden."
+        },
+        "q2": {
+          "id": "home-faq-2",
+          "question": "Moeten mijn huurders voor de verkoop verhuizen?",
+          "answer": "Nee, uw huurders blijven wonen. Bij eigendomsoverdracht treedt {name} in de huurovereenkomst volgens het Nederlands Burgerlijk Wetboek ({section}). Huurprijs, looptijd en waarborgsom blijven precies zoals ze zijn."
+        },
+        "q3": {
+          "id": "home-faq-3",
+          "question": "Zijn er makelaarskosten of notariskosten voor de verkoper?",
+          "answer": "Nee, u betaalt {commission, number, percent} courtage en geen transactiekosten. {name} voldoet zowel de notariskosten als de inschrijving bij het Kadaster."
+        },
+        "q4": {
+          "id": "home-faq-4",
+          "question": "Zit ik ergens aan vast zodra ik een bod ontvang?",
+          "answer": "Nee, elk voorstel blijft vrijblijvend totdat de akte bij de notaris is ondertekend. U beslist in alle rust of en wanneer u wilt verkopen."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "06 · Volgende stap",
+      "heading": "Spreek direct met ons <em>aankoopteam</em>",
+      "body": "Vertel ons kort over uw verhuurde woning of pand en ontvang binnen {hours, number} uur een vertrouwelijk, vrijblijvend bod.",
+      "phoneLabel": "Direct telefoonnummer"
+    }
+  },
+  "howItWorks": {
+    "meta": {
+      "title": "Hoe het werkt",
+      "description": "Vijf stappen van de eerste gegevens tot notariële overdracht in {min, number} tot {max, number} weken, met behoud van de zittende huurders."
+    },
+    "eyebrow": "01 · Werkwijze",
+    "heading": "Vijf stappen van eerste contact tot <em>sleuteloverdracht</em>",
+    "intro": "Een verhuurde woning verkopen vraagt geen openbare advertentie of maandenlange rondleidingen. Zo verloopt een rechtstreekse overname door {name}.",
+    "steps": {
+      "eyebrow": "Stap voor stap",
+      "heading": "De vijf stappen van een directe <em>verkoop</em>",
+      "s1": {
+        "number": "01",
+        "title": "Vertel ons over het pand",
+        "body": "Geef adres, aantal eenheden en huurgegevens door in een gesprek van {minutes, number} minuten of per bericht. Een verkoopbrochure vooraf is niet nodig."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Indicatief bod binnen {hours, number} uur",
+        "body": "Binnen {hours, number} uur bellen wij u terug met een eerste waardering op basis van kale huur, buurt, onderhoudsstaat en contractduur."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Een kort bezoek en inzage in het dossier",
+        "body": "Sluit de richting aan, dan komt één specialist kort langs op afspraak en bekijkt de huurovereenkomst en de onderhoudsgegevens. Zonder publiek."
+      },
+      "s4": {
+        "number": "04",
+        "title": "Schriftelijk definitief bod, vrijblijvend",
+        "body": "Na het bezoek ontvangt u een helder schriftelijk koopvoorstel met exacte prijs en planning. Niets is bindend tot bij de notaris."
+      },
+      "s5": {
+        "number": "05",
+        "title": "Notarisafspraak op uw datum",
+        "body": "Overdracht vindt plaats binnen {min, number} tot {max, number} weken bij een notaris naar uw keuze. {name} financiert uit eigen middelen en betaalt notaris en Kadaster."
+      }
+    },
+    "checklist": {
+      "eyebrow": "02 · Documenten",
+      "heading": "Wat wij van u <em>nodig</em> hebben",
+      "intro": "Voor de eerste waardering volstaan kerncijfers. De overige stukken volgen rustig vóór de notariële afspraak.",
+      "items": {
+        "i1": "Adres, type gebouw en aantal woon- of bedrijfsruimten.",
+        "i2": "Huidige kale huur en een overzicht van de servicekosten.",
+        "i3": "Kopieën van de huurovereenkomst en eventuele aanvullingen.",
+        "i4": "Geschatte woonoppervlakte en, zodra aanwezig, een kadastraal uittreksel.",
+        "i5": "Beknopte informatie over recent werk aan dak, verwarming of gevel."
+      }
+    },
+    "tenants": {
+      "eyebrow": "03 · Huurbescherming",
+      "heading": "Wat er met uw <em>huurders</em> gebeurt",
+      "p1": "In het dagelijks leven van uw huurders verandert niets. Bij eigendomsoverdracht treedt {name} in de bestaande huurovereenkomst volgens het Nederlands Burgerlijk Wetboek ({section}). Huurprijs, looptijd en waarborgsom blijven precies zoals ze zijn.",
+      "p2": "Huurprijzen, waarborgsommen en opzegbescherming blijven volledig bestaan. Ons beheerteam neemt het contact met huurders pas na de eigendomsoverdracht rustig over."
+    },
+    "cta": {
+      "eyebrow": "04 · Waardering",
+      "heading": "Klaar voor een eerste <em>richtprijs</em>?",
+      "body": "Spreek rechtstreeks met ons Amsterdamse aankoopteam voor een vrijblijvend indicatief voorstel binnen {hours, number} uur.",
+      "phoneLabel": "Direct telefoonnummer"
+    }
+  },
+  "whyHuurbaken": {
+    "meta": {
+      "title": "Waarom Huurbaken",
+      "description": "Waarom eigenaren verhuurde woningen rechtstreeks aan {name} verkopen: eigen kapitaal, {commission, number, percent} courtage en behoud van bestaande huurcontracten."
+    },
+    "eyebrow": "01 · Uitgangspunten",
+    "heading": "Gebouwd voor verhuurde huizen. En voor de mensen <em>erin</em>.",
+    "intro": "Op de open markt blijven verhuurde panden vaak liggen terwijl kopers op een hypotheek wachten of leegstand eisen. {name} werkt andersom.",
+    "principles": {
+      "p1": {
+        "number": "01",
+        "title": "Eigen middelen, geen bankvertraging",
+        "body": "Wij kopen uit eigen kapitaal. Een overeengekomen prijs blijft niet hangen op kredietcommissies of financieringsvoorbehouden."
+      },
+      "p2": {
+        "number": "02",
+        "title": "Discreet van begin tot eind",
+        "body": "Uw adres verschijnt nooit op openbare huizenplatforms. Stukken blijven strikt binnen ons Amsterdamse aankoopteam."
+      },
+      "p3": {
+        "number": "03",
+        "title": "Huurcontracten blijven intact",
+        "body": "Bij eigendomsoverdracht treedt {name} in de bestaande huurovereenkomst volgens het Nederlands Burgerlijk Wetboek ({section}). Huurprijs, looptijd en waarborgsom blijven precies zoals ze zijn."
+      },
+      "p4": {
+        "number": "04",
+        "title": "Duidelijke kostenstructuur",
+        "body": "U betaalt {commission, number, percent} verkoopcourtage. {name} draagt de notariskosten en de inschrijvingskosten bij het Kadaster."
+      }
+    },
+    "comparison": {
+      "eyebrow": "02 · Overzicht",
+      "heading": "Uw verkoopopties naast <em>elkaar</em>"
+    },
+    "whatWeBuy": {
+      "eyebrow": "03 · Aankoopprofiel",
+      "heading": "Wat wij in <em>Nederland</em> aankopen",
+      "intro": "Sinds {year} kocht {name} ruim {units, number} verhuurde eenheden in Nederlandse steden en regio’s. Wij beoordelen elk pand op zijn eigen merites zonder starre standaardmodellen.",
+      "items": {
+        "t1": {
+          "title": "Huurwoningen",
+          "body": "Appartementsrechten met zittende huurders in Nederlandse steden, ook bij langlopende huurcontracten."
+        },
+        "t2": {
+          "title": "Meergezinspanden",
+          "body": "Vooroorlogse panden en naoorlogse woonblokken van vier tot veertig eenheden, zowel verzorgd als met achterstallig onderhoud."
+        },
+        "t3": {
+          "title": "Woon-winkelpanden",
+          "body": "Gemengde panden met praktijkruimte, winkel of atelier op de begane grond en woningen erboven."
+        },
+        "t4": {
+          "title": "Portefeuilles",
+          "body": "Meerdere verhuurde panden in één gebundelde notariële overdracht op een afgestemd moment."
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "04 · Volgende stap",
+      "heading": "Bespreek uw pand in alle <em>vertrouwen</em>",
+      "body": "Bel rechtstreeks met ons team voor een eerste indicatief bod binnen {hours, number} uur zonder courtage.",
+      "phoneLabel": "Direct telefoonnummer"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "Veelgestelde vragen",
+      "description": "Directe antwoorden over doorlooptijd, waardering, {commission, number, percent} courtage, huurbescherming volgens {section} en gegevensbescherming bij {name}."
+    },
+    "eyebrow": "01 · Veelgestelde vragen",
+    "heading": "Twaalf heldere antwoorden voor <em>eigenaren</em>",
+    "intro": "Hieronder leest u hoe de rechtstreekse verkoop van verhuurde woningen en gebouwen in Nederland in de praktijk werkt.",
+    "legalNote": "Deze pagina geeft algemene feitelijke informatie over ons aankoopproces en vervangt geen persoonlijk juridisch of fiscaal advies.",
+    "groups": {
+      "process": {
+        "title": "Proces",
+        "items": {
+          "q1": {
+            "id": "faq-process-1",
+            "question": "Hoe snel ontvang ik een eerste bod?",
+            "answer": "Binnen {hours, number} uur bellen wij u met een eerste indicatief bod. Ons team beoordeelt hiervoor direct de kale huur, de staat van het pand en recente referentietransacties."
+          },
+          "q2": {
+            "id": "faq-process-2",
+            "question": "Hoe lang duurt de volledige verkoop?",
+            "answer": "De meeste overdrachten verlopen binnen {min, number} tot {max, number} weken bij een notaris naar uw keuze. Omdat wij met eigen kapitaal kopen, sluit de passeerdatum aan op uw planning."
+          },
+          "q3": {
+            "id": "faq-process-3",
+            "question": "Komen er groepen kijkers door de verhuurde woningen?",
+            "answer": "Nee, er zijn geen open huizen of opeenvolgende bezichtigingsrondes. Eén aankoopadviseur plant één kort bezoek in nadat u zich in de indicatieve prijs kunt vinden."
+          }
+        }
+      },
+      "tenants": {
+        "title": "Huurders",
+        "items": {
+          "q1": {
+            "id": "faq-tenants-1",
+            "question": "Moeten zittende huurders vertrekken?",
+            "answer": "Nee, uw huurders blijven ongestoord wonen. Bij eigendomsoverdracht treedt {name} in de bestaande huurovereenkomst volgens het Nederlands Burgerlijk Wetboek ({section}). Huurprijs, looptijd en waarborgsom blijven precies zoals ze zijn."
+          },
+          "q2": {
+            "id": "faq-tenants-2",
+            "question": "Kan de koper bij overname zomaar de huur of voorwaarden aanpassen?",
+            "answer": "Nee, alle afspraken in de bestaande huurovereenkomst blijven na de overdracht onverkort bindend. Waarborgsommen en wettelijke huurbescherming blijven volledig in stand."
+          },
+          "q3": {
+            "id": "faq-tenants-3",
+            "question": "Wanneer worden huurders over de verkoop geïnformeerd?",
+            "answer": "Huurders worden pas geïnformeerd na de notariële overdracht of vooraf wanneer één korte afspraak toegang vraagt. Eerdere gesprekken met u blijven strikt vertrouwelijk."
+          }
+        }
+      },
+      "price": {
+        "title": "Prijs en kosten",
+        "items": {
+          "q1": {
+            "id": "faq-price-1",
+            "question": "Betaal ik als verkoper courtage of bemiddelingskosten?",
+            "answer": "Nee, bij rechtstreekse verkoop aan {name} betaalt u {commission, number, percent} courtage. Er zijn ook geen kosten voor advertenties, foto's of waardebepaling."
+          },
+          "q2": {
+            "id": "faq-price-2",
+            "question": "Wie draagt de kosten voor notaris en kadaster?",
+            "answer": "{name} betaalt zowel de rekening van de notaris als de inschrijvingskosten bij het Kadaster. De overeengekomen koopsom ontvangt u zonder aftrek van deze kosten."
+          },
+          "q3": {
+            "id": "faq-price-3",
+            "question": "Hoe bepaalt Huurbaken de koopprijs?",
+            "answer": "De waardering berust op de kale huur, de bouwkundige staat, de ligging en de lopende huurovereenkomsten. Wij rekenen vanuit langjarige exploitatie in plaats van snelle doorverkoop."
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "items": {
+          "q1": {
+            "id": "faq-privacy-1",
+            "question": "Komt mijn woning ooit op openbare verkoopsites te staan?",
+            "answer": "Nee, {name} koopt uitsluitend voor de eigen portefeuille en adverteert nooit met woningen van derden. Adresgegevens en foto's blijven buiten openbare platforms."
+          },
+          "q2": {
+            "id": "faq-privacy-2",
+            "question": "Zit ik aan de aanvraag of het eerste bod vast?",
+            "answer": "Nee, zowel de eerste indicatie als het definitieve schriftelijke bod zijn geheel vrijblijvend. Een verkoop wordt pas bindend na ondertekening van de akte bij de notaris."
+          },
+          "q3": {
+            "id": "faq-privacy-3",
+            "question": "Wie krijgt inzage in mijn huurovereenkomsten en stukken?",
+            "answer": "Alleen ons Amsterdamse aankoopteam bekijkt uw documenten om het voorstel te beoordelen. Mocht u niet verkopen, dan verwijderen wij op verzoek alle ontvangen stukken."
+          }
+        }
+      }
+    },
+    "cta": {
+      "eyebrow": "02 · Nog een vraag",
+      "heading": "Stel uw vraag <em>rechtstreeks</em>",
+      "body": "Bel of mail ons met uw vraag over een verhuurde woning of gebouw in Nederland.",
+      "phoneLabel": "Direct telefoonnummer"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "Over ons",
+      "description": "{name} is in {year} opgericht in Amsterdam en kocht sindsdien ruim {units, number} verhuurde woningen rechtstreeks van particuliere eigenaren in Nederland."
+    },
+    "eyebrow": "01 · Over ons",
+    "heading": "Rechtstreekse vastgoedkopers met wortels in <em>Amsterdam</em>",
+    "intro": "{name} werd in {year} opgericht om verhuurde woningen en woongebouwen in Nederland rechtstreeks van particuliere eigenaren over te nemen en voor de lange termijn te beheren.",
+    "story": {
+      "eyebrow": "02 · Achtergrond",
+      "heading": "Ruim {units, number} verhuurde eenheden sinds <em>{year}</em>",
+      "p1": "Particuliere verhuurders die een appartement of geërfd woongebouw willen verkopen, belanden vaak tussen maandenlange bezichtigingen en onzekere financieringsrondes.",
+      "p2": "Wij richtten {name} op als een rustig alternatief. Sinds {year} kocht ons Amsterdamse team ruim {units, number} woningen uit eigen middelen, met volledige voortzetting van de lopende huurcontracten en overdracht op een datum die u schikt."
+    },
+    "nameStory": {
+      "eyebrow": "03 · De naam",
+      "heading": "Waarom wij <em>{name}</em> heten",
+      "body": "Huur staat voor de verhuurde woningen waar wij in gespecialiseerd zijn, baken voor een vast herkenningspunt op zee. De naam staat voor heldere communicatie, continuïteit voor huurders en een betrouwbaar verloop van eerste gesprek tot sleuteloverdracht."
+    },
+    "principles": {
+      "eyebrow": "04 · Onze houding",
+      "heading": "Drie vaste uitgangspunten",
+      "items": {
+        "p1": {
+          "number": "01",
+          "title": "Eigendom voor de lange termijn",
+          "body": "Wij houden de panden die wij kopen in eigen beheer, zodat bewoners op continuïteit kunnen rekenen."
+        },
+        "p2": {
+          "number": "02",
+          "title": "Eigen kapitaal",
+          "body": "Doordat wij niet afhankelijk zijn van externe bankgoedkeuring, houden wij strakke overdrachtstermijnen aan."
+        },
+        "p3": {
+          "number": "03",
+          "title": "Nuchtere cijfers",
+          "body": "Elke waardering baseren wij transparant op kale huur, bouwkundige staat en locatie."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "05 · Team",
+      "heading": "De mensen aan de lijn",
+      "intro": "Vier vaste specialisten verzorgen vanuit Amsterdam de waarderingen, juridische voorbereiding en persoonlijke begeleiding.",
+      "members": {
+        "m1": {
+          "name": "Hendrik",
+          "initials": "HV",
+          "role": "Directeur",
+          "bio": "Stuurt aankopen en definitieve waarderingen aan, met vijftien jaar ervaring in Nederlands woningbeheer."
+        },
+        "m2": {
+          "name": "Katrin",
+          "initials": "KL",
+          "role": "Hoofd Waarderingen",
+          "bio": "Beoordeelt kale huur, huurcontracten en lokale markten verspreid over heel Nederland."
+        },
+        "m3": {
+          "name": "Lukas",
+          "initials": "LB",
+          "role": "Transactie en notariaat",
+          "bio": "Bereidt stukken bij het Kadaster voor, stemt notarisafspraken af en bewaakt de tijdige betaling."
+        },
+        "m4": {
+          "name": "Marleen",
+          "initials": "MS",
+          "role": "Overdracht en huurderscontact",
+          "bio": "Begeleidt de overgang na passeren zodat bestaande huurders vanaf de eerste dag duidelijkheid hebben."
+        }
+      }
+    },
+    "office": {
+      "eyebrow": "06 · Amsterdam-Centrum",
+      "heading": "Ons kantoor",
+      "address": "{name}\n{street}\n{postalCode} Amsterdam"
+    },
+    "cta": {
+      "eyebrow": "07 · Rechtstreeks contact",
+      "heading": "Bespreek uw pand direct met <em>ons</em>",
+      "body": "Bel ons kantoor in Amsterdam voor een eerste, vrijblijvende kennismaking.",
+      "phoneLabel": "Direct telefoonnummer"
+    }
+  },
+  "getAnOffer": {
+    "meta": {
+      "title": "Vraag een bod aan",
+      "description": "Neem telefonisch of per e-mail contact op met {name} voor een vertrouwelijk en vrijblijvend bod binnen {hours, number} uur."
+    },
+    "eyebrow": "01 · Rechtstreeks contact",
+    "heading": "Vraag een vrijblijvend <em>bod</em> aan",
+    "lead1": "Spreek rechtstreeks met ons aankoopteam in Amsterdam en ontvang binnen {hours, number} uur een indicatieve waardering. Elke aanvraag wordt vertrouwelijk en zonder verplichting behandeld.",
+    "lead2": "U heeft geen verkoopbrochure of taxatierapport nodig om te bellen. Het adres, het aantal eenheden en de huidige kale huur volstaan voor een eerste inschatting.",
+    "detailsTitle": "Direct contact",
+    "addressTitle": "Bezoekadres",
+    "address": "{name}\n{street}\n{postalCode} Amsterdam",
+    "prepare": {
+      "eyebrow": "02 · Handig bij het gesprek",
+      "heading": "Drie gegevens voor een snelle inschatting",
+      "i1": "Het adres van het pand en het globale bouwjaar.",
+      "i2": "Het aantal woningen of bedrijfsruimten en het totale woonoppervlak.",
+      "i3": "De actuele kale huur en of alle eenheden zijn verhuurd."
+    },
+    "sidebarEyebrow": "Bod binnen {hours, number} uur",
+    "privacyLink": "Hoe wij uw aanvraag beschermen (AVG)"
+  },
+  "legalNotice": {
+    "meta": {
+      "title": "Bedrijfsgegevens",
+      "description": "Wettelijke bedrijfs-, KvK- en contactgegevens van {name} in Amsterdam."
+    },
+    "eyebrow": "Juridische informatie",
+    "heading": "<em>Bedrijfsgegevens</em>",
+    "intro": "Wettelijk verplichte gegevens voor {name}.",
+    "sections": {
+      "company": {
+        "title": "Onderneming en adres",
+        "body": "{legalName}\n{street}\n{postalCode} Amsterdam\nNederland"
+      },
+      "contact": {
+        "title": "Contact",
+        "phoneLabel": "Telefoon",
+        "emailLabel": "E-mail"
+      },
+      "management": {
+        "title": "Vertegenwoordiging",
+        "body": "Vertegenwoordigd door directeur {director}."
+      },
+      "register": {
+        "title": "Handelsregister",
+        "body": "Ingeschreven bij {court}\nRegisternummer: {registerNumber}"
+      },
+      "vat": {
+        "title": "Btw-identificatienummer",
+        "body": "Btw-identificatienummer: {vatId}"
+      },
+      "editorial": {
+        "title": "Redactionele verantwoordelijkheid",
+        "body": "{director}\n{name}, {street}, {postalCode} Amsterdam"
+      }
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy",
+      "description": "Privacyverklaring over hoe {name} contactaanvragen en technische serverlogs verwerkt conform de AVG."
+    },
+    "eyebrow": "Gegevensbescherming",
+    "heading": "<em>Privacyverklaring</em>",
+    "intro": "In deze privacyverklaring leest u hoe {name} persoonsgegevens verwerkt wanneer u deze website bezoekt of contact opneemt met ons aankoopteam.",
+    "sections": {
+      "controller": {
+        "title": "1. Verwerkingsverantwoordelijke",
+        "body": "De verantwoordelijke voor de gegevensverwerking in de zin van de Algemene Verordening Gegevensbescherming (AVG) is {legalName}, {street}, {postalCode} Amsterdam, Nederland. U bereikt ons via {email} of telefonisch op {phone}."
+      },
+      "data": {
+        "title": "2. Welke gegevens wij verwerken",
+        "body": "Bij een bezoek aan onze pagina's leggen technische serverlogs uw IP-adres, datum, tijd, opgevraagde pagina en browsertype vast. Wanneer u ons belt of mailt over een pand, verwerken wij uw contactgegevens en de door u verstrekte woninggegevens."
+      },
+      "purposes": {
+        "title": "3. Doeleinden en rechtsgrondslagen",
+        "body": "Serverlogs houden de website veilig en technisch stabiel op basis van ons gerechtvaardigd belang (artikel 6 lid 1 onder f AVG). Contact- en objectgegevens verwerken wij uitsluitend om uw aanvraag te beoordelen en een vrijblijvend bod op te stellen (artikel 6 lid 1 onder b AVG)."
+      },
+      "retention": {
+        "title": "6. Bewaartermijn",
+        "body": "Ingediende woningaanvragen worden na {months, number} maanden verwijderd of geanonimiseerd, tenzij wettelijke handels- of fiscale bewaarplichten gelden na een transactie. Technische serverlogs verlopen automatisch na korte cycli."
+      },
+      "rights": {
+        "title": "8. Uw rechten",
+        "body": "Op grond van de AVG heeft u recht op inzage, rectificatie, gegevenswissing, beperking van de verwerking, gegevensoverdraagbaarheid en bezwaar, evenals het recht een klacht in te dienen bij de Autoriteit Persoonsgegevens."
+      },
+      "contact": {
+        "title": "9. Privacycontact",
+        "body": "Voor vragen over gegevensbescherming of om uw rechten uit te oefenen kunt u schrijven naar {email} of naar ons kantooradres in Amsterdam."
+      },
+      "processors": {
+        "title": "4. Verwerkers en ontvangers",
+        "body": "Uw aanvraag wordt alleen gedeeld met ons acquisitieteam en geselecteerde EU-infrastructuurpartners onder verwerkersovereenkomsten: PostgreSQL-opslag binnen de Europese Unie, versleutelde e-mailbezorging en Cloudflare Turnstile tegen geautomatiseerd misbruik."
+      },
+      "transfers": {
+        "title": "5. Doorgifte buiten de EER",
+        "body": "Aanvragen worden opgeslagen binnen de Europese Economische Ruimte. Indien beveiligings- of e-mailverkeer buiten de EER plaatsvindt, gelden modelcontractbepalingen van de Europese Commissie."
+      },
+      "storage": {
+        "title": "7. Beveiliging en versleuteling",
+        "body": "Formuliergegevens worden versleuteld verzonden. Voor misbruikpreventie zonder opslag van uw IP-adres gebruikt de snelheidslimiet een eenzijdige cryptografische hash met een serversleutel."
       }
     }
   },
   "images": {
-    "berlinAltbauFacade": "Zonovergoten negentiende-eeuwse Berlijnse woongevel met crèmekleurig stucwerk, rode bakstenen penanten, hoge kruisramen en smeedijzeren Franse balkons.",
+    "nineteenthCenturyBrickFacade": "Zonovergoten negentiende-eeuwse woongevel met crèmekleurig stucwerk, rode bakstenen penanten, hoge kruisramen en smeedijzeren Franse balkons.",
     "gruenderzeitCornerFacade": "Crèmekleurig historisch hoekpand met een afgeronde erker, gevelreliëfs, houten kozijnen en kale wintertakken.",
     "sandstoneAltbauWindows": "Warme kalkstenen woongevel met klassieke raamfrontons, gecanneleerde pilasters en gebeeldhouwde friezen in het namiddaglicht.",
     "ochreResidentialWindows": "Okergele en zachtroze gepleisterde gevels van aangrenzende woonhuizen met hoge houten ramen waarin het middaglicht weerkaatst.",
-    "apartmentBalconiesShutters": "Travertijnen woongevel met saliegroene rolluiken, donkere metalen balkons, klimplanten en bloembakken.",
+    "ochreBalconyApartmentFacade": "Okergeel appartementengebouw omgeven door groen met balkons, witte ramen en warm middaglicht.",
     "brickFacadeAmberBlinds": "Rode bakstenen gevel van een appartementengebouw met donkere kozijnen en warm okerkleurige zonwering in de lage middagzon.",
     "duskLitBrickWindow": "Lichte bakstenen gevel bij schemering met een hoog houten raam waarachter warm amberkleurig licht schijnt langs gordijnen en kamerplanten.",
     "duskApartmentWindows": "Woongebouw van meerdere verdiepingen bij schemering met verspreide warm verlichte ramen en een naastgelegen hoekpand bij een lantaarnpaal."
@@ -107,6 +669,270 @@
       "onPaper": "Op papier",
       "onInk": "Op ink",
       "symbolOnly": "Alleen beeldmerk"
+    },
+    "components": {
+      "title": "Patrooncomponenten",
+      "description": "Gedeelde bouwstenen over de hele website: kerncijfers, doorlooptijdbalken, semantische vergelijkingstabel, citaten, Base UI-accordeon en afsluitende CTA-band.",
+      "statLabel": "Kerncijfers",
+      "barsLabel": "Doorlooptijdbalken",
+      "tableLabel": "Vergelijkingstabel",
+      "quoteLabel": "Citaat",
+      "accordionLabel": "Accordeon",
+      "ctaLabel": "CTA-band"
+    },
+    "motion": {
+      "title": "Bewegingslab",
+      "description": "Bediening om de openingssequentie, paginaovergangen, verminderde beweging en WebGL-kwaliteitsniveaus te testen.",
+      "replayIntro": "Intro herhalen",
+      "routeTransition": "Paginaovergang",
+      "languageTransition": "Taalovergang",
+      "reduceMotionToggle": "Beweging verminderen schakelen",
+      "qualityLabel": "Kwaliteitsniveau",
+      "qualityAuto": "Automatisch",
+      "qualityLow": "Laag",
+      "qualityMed": "Middel",
+      "qualityHigh": "Hoog",
+      "statsLabel": "Prestatiemonitor"
+    }
+  },
+  "motion": {
+    "introLabel": "Openingsscène",
+    "skipIntro": "Overslaan",
+    "announceRoute": "Genavigeerd naar {title}",
+    "routeTitles": {
+      "home": "Rechtstreekse aankoop",
+      "howItWorks": "Hoe het werkt",
+      "whyHuurbaken": "Waarom Huurbaken",
+      "faq": "Veelgestelde vragen",
+      "about": "Over ons",
+      "getAnOffer": "Vraag een bod aan",
+      "privacy": "Privacy",
+      "legalNotice": "Bedrijfsgegevens",
+      "styleguide": "Stijlgids",
+      "thankYou": "Aanvraag ontvangen"
+    },
+    "posters": {
+      "heroAlt": "Nederlandse woonstraat in de schemering met één warm verlicht raam.",
+      "processAlt": "Avondbeeld van een Nederlands verhuurd woongebouw met warm verlichte appartementen.",
+      "beaconAlt": "Rustige nachtelijke skyline boven de stad met warm licht aan de horizon."
+    }
+  },
+  "leadForm": {
+    "progressAriaLabel": "Voortgang van uw aanvraag",
+    "honeypotLabel": "Bedrijfswebsite",
+    "errorSummaryTitle": "Controleer alstublieft de gemarkeerde velden voordat u doorgaat.",
+    "stepAnnouncement": "Stap {current, number} van {total, number}: {title}",
+    "unavailable": {
+      "title": "Het online formulier is tijdelijk niet beschikbaar",
+      "body": "Belt u alstublieft rechtstreeks met ons acquisitieteam in Amsterdam op {phone} of stuur een e-mail; wij noteren uw woninggegevens direct."
+    },
+    "serverErrors": {
+      "tooFast": "Dit formulier werd ongewoon snel verzonden. Controleer uw gegevens en verzend opnieuw.",
+      "turnstileFailed": "De beveiligingscontrole kon niet worden afgerond. Wacht een ogenblik en probeer het opnieuw.",
+      "rateLimited": "Vanaf uw verbinding zijn recent meerdere aanvragen verzonden. Wacht alstublieft even of bel ons rechtstreeks.",
+      "validationFailed": "Enkele gegevens moeten worden gecorrigeerd voordat wij uw aanvraag kunnen opslaan.",
+      "unavailable": "Uw aanvraag kon momenteel niet online worden opgeslagen. Bel ons rechtstreeks zodat wij u direct helpen."
+    },
+    "steps": {
+      "property": {
+        "number": "01",
+        "title": "Object",
+        "heading": "Over de verhuurde woning",
+        "lead": "Basisgegevens over locatie en verhuurstatus zijn voldoende voor een eerste beoordeling."
+      },
+      "details": {
+        "number": "02",
+        "title": "Gegevens",
+        "heading": "Huur en planning",
+        "lead": "Optionele kerncijfers en toelichting helpen ons bij een gerichte indicatieve waardering."
+      },
+      "contact": {
+        "number": "03",
+        "title": "Contact",
+        "heading": "Waar wij uw bod sturen",
+        "lead": "Wij behandelen iedere aanvraag strikt vertrouwelijk en nemen nooit contact op met huurders."
+      }
+    },
+    "fields": {
+      "propertyType": {
+        "label": "Type vastgoed",
+        "options": {
+          "single_apartment": "Verhuurd appartement of woonhuis",
+          "apartment_building": "Meergezinspand / complex",
+          "mixed_use": "Winkel en bovenwoningen",
+          "portfolio": "Vastgoedportefeuille",
+          "other": "Overig verhuurd vastgoed"
+        }
+      },
+      "units": {
+        "label": "Aantal eenheden",
+        "placeholder": "bijv. 4"
+      },
+      "city": {
+        "label": "Plaats",
+        "placeholder": "Amsterdam"
+      },
+      "postcode": {
+        "label": "Nederlandse postcode",
+        "placeholder": "1017 EG",
+        "hint": "Vier cijfers en twee letters, bijvoorbeeld 1017 EG."
+      },
+      "occupancy": {
+        "label": "Huidige verhuursituatie",
+        "options": {
+          "fully_rented": "Volledig verhuurd",
+          "partly_rented": "Deels verhuurd",
+          "vacant": "Momenteel leegstaand"
+        }
+      },
+      "monthlyRentEur": {
+        "label": "Totale maandelijkse kale huur (EUR, optioneel)",
+        "placeholder": "4.250",
+        "hint": "Laat leeg indien u het exacte bedrag niet bij de hand heeft."
+      },
+      "timeframe": {
+        "label": "Gewenste leveringsdatum (optioneel)",
+        "placeholder": "Kies een termijn indien bekend",
+        "options": {
+          "asap": "Zo spoedig mogelijk",
+          "within_3_months": "Binnen drie maanden",
+          "6_months_plus": "Over zes maanden of later",
+          "exploring": "Eerst vrijblijvend verkennen"
+        }
+      },
+      "message": {
+        "label": "Toelichting op huurcontracten, staat of timing (optioneel)",
+        "placeholder": "Bijvoorbeeld erfpacht, energielabel of gewenst beltijdstip.",
+        "counter": "{count} / {max}"
+      },
+      "name": {
+        "label": "Uw volledige naam",
+        "placeholder": "Volledige naam"
+      },
+      "email": {
+        "label": "E-mailadres",
+        "placeholder": "naam@voorbeeld.nl"
+      },
+      "phone": {
+        "label": "Telefoonnummer",
+        "placeholder": "+31 6 12345678",
+        "hint": "Nederlands of internationaal nummer zodat ons team u kan bereiken."
+      },
+      "contactTime": {
+        "label": "Gewenst beltijdstip (optioneel)",
+        "placeholder": "Geen voorkeur",
+        "options": {
+          "morning": "Ochtend",
+          "afternoon": "Middag",
+          "evening": "Vroege avond",
+          "any": "Tijdens kantooruren"
+        }
+      },
+      "consent": {
+        "label": "Ik verzoek Huurbaken dit vastgoed te beoordelen en vertrouwelijk contact op te nemen conform de <privacy>privacyverklaring</privacy>.",
+        "note": "Opslag in de EU tot maximaal {months, number} maanden. Vragen of verwijdering: {privacyEmail}."
+      }
+    },
+    "actions": {
+      "back": "Vorige",
+      "next": "Volgende stap",
+      "submit": "Bod aanvragen",
+      "submitting": "Bezig met verzenden..."
+    },
+    "errors": {
+      "genericRequired": "Controleer dit veld alstublieft.",
+      "propertyTypeRequired": "Kies het type vastgoed.",
+      "unitsRequired": "Vul het aantal eenheden in.",
+      "unitsRange": "Vul een geheel aantal eenheden in tot maximaal {maxUnits, number}.",
+      "cityRequired": "Vul de plaatsnaam in.",
+      "postcodeInvalid": "Vul een geldige Nederlandse postcode in (vier cijfers en twee letters).",
+      "occupancyRequired": "Kies de huidige verhuursituatie.",
+      "rentInvalid": "Vul een geldig eurobedrag in of laat dit veld leeg.",
+      "messageTooLong": "Beperk uw toelichting tot maximaal {maxLength, number} tekens.",
+      "nameRequired": "Vul uw naam in.",
+      "emailInvalid": "Vul een geldig e-mailadres in.",
+      "phoneInvalid": "Vul een geldig telefoonnummer in.",
+      "consentRequired": "Bevestig de privacyverklaring voordat u de aanvraag verstuurt."
+    }
+  },
+  "thankYou": {
+    "meta": {
+      "title": "Aanvraag ontvangen",
+      "description": "{name} heeft uw aanvraag geregistreerd en reageert vertrouwelijk binnen {hours, number} uur."
+    },
+    "eyebrow": "Aanvraag geregistreerd",
+    "heading": "Wij hebben uw aanvraag <em>ontvangen</em>",
+    "neutralHeading": "Uw aanvraag is <em>genoteerd</em>",
+    "referenceLabel": "Referentie",
+    "lead": "Dank u voor het delen van de woninggegevens. Ons acquisitieteam in Amsterdam neemt binnen {hours, number} uur vertrouwelijk contact met u op.",
+    "neutralLead": "Indien u zojuist het formulier heeft verzonden, bekijkt ons team in Amsterdam uw aanvraag binnen {hours, number} uur.",
+    "stepsEyebrow": "Vervolg",
+    "stepsHeading": "Wat u nu kunt verwachten",
+    "steps": {
+      "s1": {
+        "number": "01",
+        "title": "Kort kennismakingsgesprek",
+        "body": "Een acquisitiespecialist bekijkt de postcode en huurgegevens en belt u op het gewenste moment."
+      },
+      "s2": {
+        "number": "02",
+        "title": "Bod binnen {hours, number} uur",
+        "body": "U ontvangt een helder, vrijblijvend aankoopvoorstel zonder makelaarscourtage."
+      },
+      "s3": {
+        "number": "03",
+        "title": "Notaris binnen {min, number} tot {max, number} weken",
+        "body": "Bij overeenstemming gaan bestaande huurcontracten op grond van art. 7:226 BW over bij een Nederlandse notaris."
+      }
+    },
+    "backHome": "Terug naar home",
+    "readFaq": "Veelgestelde vragen",
+    "callLabel": "Bel {phone}",
+    "officeHoursNote": "Maandag t/m vrijdag, {open} tot {close}"
+  },
+  "emails": {
+    "none": "Niet opgegeven",
+    "footerLegal": "{legalName} · {street} · {postalCode} {city}",
+    "fields": {
+      "reference": "Referentie",
+      "locale": "Taal",
+      "propertyType": "Type vastgoed",
+      "units": "Eenheden",
+      "city": "Plaats",
+      "postcode": "Postcode",
+      "occupancy": "Verhuursituatie",
+      "monthlyRent": "Maandelijkse kale huur",
+      "timeframe": "Gewenste termijn",
+      "message": "Toelichting",
+      "name": "Naam eigenaar",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "contactTime": "Gewenst beltijdstip",
+      "consentVersion": "Toestemmingsversie",
+      "estimate": "Indicatief rekentoolbereik"
+    },
+    "notification": {
+      "preview": "Nieuwe aanvraag {reference} ({city})",
+      "eyebrow": "Nieuwe objectaanvraag",
+      "heading": "Aanvraag {reference}",
+      "intro": "Verzonden via {name}. Reageer binnen {hours, number} uur via Beantwoorden rechtstreeks aan de eigenaar.",
+      "subject": "{name} aanvraag {reference} · {city}"
+    },
+    "confirmation": {
+      "preview": "Uw aanvraag {reference} is ontvangen (reactie binnen {hours, number} uur)",
+      "eyebrow": "Ontvangstbevestiging",
+      "heading": "Wij hebben uw gegevens ontvangen bij {name}",
+      "greeting": "Geachte {name},",
+      "body": "Hartelijk dank voor uw aanvraag bij {name}. Wij hebben uw gegevens vertrouwelijk vastgelegd en reageren binnen {hours, number} uur.",
+      "referenceLabel": "Uw referentienummer",
+      "nextStepsTitle": "Het verdere verloop",
+      "step1": "Ons acquisitieteam raadpleegt openbare Kadastergegevens en beoordeelt uw opgave.",
+      "step2": "Binnen {hours, number} uur nemen wij telefonisch of schriftelijk contact op met een vrijblijvend indicatief bod.",
+      "step3": "Bij akkoord vindt de overdracht plaats bij een Nederlandse notaris binnen {min, number} tot {max, number} weken, met behoud van alle huurrechten.",
+      "closing": "Mocht er vooraf nog iets veranderen, beantwoord dan gerust deze e-mail of bel ons kantoor in Amsterdam binnen {hours, number} uur.",
+      "signature": "Met vriendelijke groet,\nAcquisitieteam {name}",
+      "phoneLabel": "Direct nummer:",
+      "subject": "{name}: bevestiging aanvraag {reference}"
     }
   }
 }

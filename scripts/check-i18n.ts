@@ -11,7 +11,7 @@
  * Exits non-zero on errors. Warnings never fail the build.
  */
 
-import {readdirSync, readFileSync} from 'node:fs';
+import {readdirSync, readFileSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 
 import {TYPE, parse, type MessageFormatElement} from '@formatjs/icu-messageformat-parser';
@@ -20,6 +20,7 @@ import {LOCALES, REFERENCE_LOCALE, type Locale} from '../src/i18n/config';
 
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const ALLOW_SAME_FILE = join(process.cwd(), 'scripts', 'i18n-allow-same.json');
+const ALLOW_NUMBERS_FILE = join(process.cwd(), 'scripts', 'i18n-allow-numbers.json');
 
 const BANNED_CONTENT_PATTERNS: readonly {label: string; pattern: RegExp}[] = [
   {label: 'fictional', pattern: /\bfictional\b/i},
@@ -50,6 +51,16 @@ const BANNED_CONTENT_PATTERNS: readonly {label: string; pattern: RegExp}[] = [
       /\b(?:next\s+phases|volgende\s+fases|n[aä]chsten\s+phasen|prochaines\s+phases|prossime\s+fasi|pr[oó]ximas\s+fases)\b/i,
   },
   {label: 'full site follows', pattern: /\bfull\s+site\s+follows\b/i},
+  {label: 'seamless', pattern: /\bseamless(?:ly)?\b/i},
+  {label: 'tailor / tailored', pattern: /\btailor(?:ed|ing|s)?\b/i},
+  {label: 'journey', pattern: /\bjourneys?\b/i},
+  {label: 'unlock', pattern: /\bunlock(?:ed|ing|s)?\b/i},
+  {label: 'elevate', pattern: /\belevat(?:e|ed|es|ing)\b/i},
+  {label: 'leverage', pattern: /\bleverag(?:e|ed|es|ing)\b/i},
+  {label: 'hassle-free', pattern: /\bhassle[\s-]?free\b/i},
+  {label: 'game-changing', pattern: /\bgame[\s-]?chang(?:ing|er)\b/i},
+  {label: 'cutting-edge', pattern: /\bcutting[\s-]?edge\b/i},
+  {label: 'whether you are', pattern: /\bwhether\s+you(?:'re|\s+are)\b/i},
 ];
 
 type FlatMessages = Map<string, string>;
@@ -142,7 +153,61 @@ function collectSignature(elements: MessageFormatElement[], signature: Signature
   return signature;
 }
 
-function signatureOf(message: string, path: string): Signature | undefined {
+function collectLiterals(elements: MessageFormatElement[]): string[] {
+  const literals: string[] = [];
+
+  for (const element of elements) {
+    if (element.type === TYPE.literal) {
+      literals.push(element.value);
+    } else if (element.type === TYPE.select || element.type === TYPE.plural) {
+      for (const option of Object.values(element.options)) {
+        literals.push(...collectLiterals(option.value));
+      }
+    } else if (element.type === TYPE.tag) {
+      literals.push(...collectLiterals(element.children));
+    }
+  }
+
+  return literals;
+}
+
+const ALLOWED_LEGAL_NAME_KEYS = new Set([
+  'legalNotice.sections.company.body',
+  'privacy.sections.controller.body',
+  'emails.footerLegal',
+]);
+
+function walkFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    const stat = statSync(full);
+    if (stat.isDirectory()) {
+      results.push(...walkFiles(full));
+    } else if (/\.(?:ts|tsx|js|mjs|json|md)$/i.test(entry)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function scanTreeForGmbh() {
+  for (const root of ['src', 'messages', 'docs']) {
+    const dir = join(process.cwd(), root);
+    for (const file of walkFiles(dir)) {
+      const content = readFileSync(file, 'utf8');
+      if (/\bGmbH\b/i.test(content)) {
+        errors.push(`Forbidden "GmbH" reference found in ${file}`);
+      }
+    }
+  }
+}
+
+function signatureOf(
+  message: string,
+  path: string,
+  key: string,
+): {signature: Signature; literals: string[]} | undefined {
   try {
     const ast = parse(message);
     const signature = collectSignature(ast, {
@@ -152,11 +217,20 @@ function signatureOf(message: string, path: string): Signature | undefined {
       plural: [],
     });
 
+    if (signature.arguments.includes('legalName') && !ALLOWED_LEGAL_NAME_KEYS.has(key)) {
+      errors.push(
+        `${path}: "{legalName}" is restricted to legalNotice, privacy controller, and email footers`,
+      );
+    }
+
     return {
-      arguments: [...signature.arguments].sort(),
-      tags: [...signature.tags].sort(),
-      select: [...signature.select].sort(),
-      plural: [...signature.plural].sort(),
+      signature: {
+        arguments: [...signature.arguments].sort(),
+        tags: [...signature.tags].sort(),
+        select: [...signature.select].sort(),
+        plural: [...signature.plural].sort(),
+      },
+      literals: collectLiterals(ast),
     };
   } catch (error) {
     errors.push(`${path}: malformed ICU message: ${(error as Error).message}`);
@@ -164,7 +238,13 @@ function signatureOf(message: string, path: string): Signature | undefined {
   }
 }
 
-function checkContentRules(locale: Locale, key: string, value: string) {
+function checkContentRules(
+  locale: Locale,
+  key: string,
+  value: string,
+  literals: readonly string[],
+  allowNumbers: Set<string>,
+) {
   if (value.includes('\u2014')) {
     errors.push(`${locale}: "${key}" contains an em dash (U+2014)`);
   }
@@ -172,6 +252,63 @@ function checkContentRules(locale: Locale, key: string, value: string) {
   for (const {label, pattern} of BANNED_CONTENT_PATTERNS) {
     if (pattern.test(value)) {
       errors.push(`${locale}: "${key}" contains banned term (${label})`);
+    }
+  }
+
+  // Enforce Dutch entity/legal migration: reject stale German brand or statute references.
+  const staleGermanPatterns: readonly {label: string; pattern: RegExp}[] = [
+    {label: 'BGB statute', pattern: /\bBGB\b/},
+    {label: 'DDG statute', pattern: /\bDDG\b/},
+    {label: 'HRB / Amtsgericht register', pattern: /\b(?:HRB|Amtsgericht)\b/i},
+    {label: 'Nettokaltmiete term', pattern: /\bNettokaltmiete\b/i},
+    {label: 'Berlin city reference', pattern: /\b(?:Berlin|Berlijn|Berlino|Berlín)\b/i},
+    {label: 'German legal entity GmbH', pattern: /\bGmbH\b/i},
+    {label: 'Charlottenburg register', pattern: /\bCharlottenburg\b/i},
+    {label: 'Linienstraße address', pattern: /\bLinienstra(?:ß|ss)e\b/i},
+    {label: 'huurbaken.de domain', pattern: /\bhuurbaken\.de\b/i},
+    {label: 'Wilmersdorf reference', pattern: /\bWilmersdorf\b/i},
+    {label: '+49 phone prefix', pattern: /\+49\b/},
+  ];
+  for (const {label, pattern} of staleGermanPatterns) {
+    if (pattern.test(value)) {
+      errors.push(`${locale}: "${key}" contains outdated non-Dutch reference (${label})`);
+    }
+  }
+
+  // Fail if "B.V." appears in any message outside the legal and privacy namespaces.
+  const inLegalOrPrivacy = key.startsWith('legalNotice.') || key.startsWith('privacy.');
+  if (!inLegalOrPrivacy && /\bB\.?\s?V\./i.test(value)) {
+    errors.push(
+      `${locale}: "${key}" contains "B.V." outside the legalNotice and privacy namespaces`,
+    );
+  }
+
+  // Ensure statutory article citation uses non-breaking spaces if mentioned explicitly.
+  for (const match of value.matchAll(/\bBW\b/g)) {
+    const windowStart = Math.max(0, (match.index ?? 0) - 24);
+    const snippet = value.slice(windowStart, (match.index ?? 0) + 2);
+    if (!/art\.\u00a0\d+:\d+\u00a0BW$/.test(snippet)) {
+      errors.push(
+        `${locale}: "${key}" mentions BW without exact "art.\\u00a0<nr>\\u00a0BW" citation`,
+      );
+    }
+  }
+
+  // Fail on hardcoded digits or unformatted % / currency literals unless allow-listed.
+  if (!allowNumbers.has(key)) {
+    for (const text of literals) {
+      if (/\d/.test(text)) {
+        errors.push(
+          `${locale}: "${key}" contains hardcoded digit(s) (${JSON.stringify(text)}); pass via ICU variable + formatter or allow-list in scripts/i18n-allow-numbers.json`,
+        );
+        break;
+      }
+      if (/[€$]|(?:^|[^%])%(?!s)/.test(text)) {
+        errors.push(
+          `${locale}: "${key}" contains unformatted % or currency literal (${JSON.stringify(text)}); format via Intl`,
+        );
+        break;
+      }
     }
   }
 }
@@ -209,6 +346,7 @@ function main() {
   }
 
   const allowSame = new Set<string>(readJson(ALLOW_SAME_FILE) as string[]);
+  const allowNumbers = new Set<string>(readJson(ALLOW_NUMBERS_FILE) as string[]);
   const bundles = new Map<Locale, FlatMessages>();
 
   for (const locale of LOCALES) {
@@ -231,12 +369,12 @@ function main() {
       errors.push(`${REFERENCE_LOCALE}: "${key}" is empty`);
     }
 
-    checkContentRules(REFERENCE_LOCALE, key, value);
+    const parsed = signatureOf(value, `${REFERENCE_LOCALE}: "${key}"`, key);
 
-    const signature = signatureOf(value, `${REFERENCE_LOCALE}: "${key}"`);
+    checkContentRules(REFERENCE_LOCALE, key, value, parsed?.literals ?? [value], allowNumbers);
 
-    if (signature) {
-      referenceSignatures.set(key, signature);
+    if (parsed) {
+      referenceSignatures.set(key, parsed.signature);
     }
   }
 
@@ -269,10 +407,10 @@ function main() {
         errors.push(`${locale}: "${key}" is empty`);
       }
 
-      checkContentRules(locale, key, value);
-
       // (c) ICU parity.
-      const signature = signatureOf(value, `${locale}: "${key}"`);
+      const parsed = signatureOf(value, `${locale}: "${key}"`, key);
+      checkContentRules(locale, key, value, parsed?.literals ?? [value], allowNumbers);
+      const signature = parsed?.signature;
       const expected = referenceSignatures.get(key);
 
       if (signature && expected && describe(signature) !== describe(expected)) {
@@ -296,6 +434,7 @@ function main() {
     `i18n:check: ${LOCALES.length} locales x ${reference.size} keys, reference messages/${REFERENCE_LOCALE}.json`,
   );
 
+  scanTreeForGmbh();
   report();
 }
 

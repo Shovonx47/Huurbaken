@@ -71,6 +71,7 @@ export function Header() {
             size="sm"
             className="hidden sm:inline-flex"
             aria-label={t('ctaOffer')}
+            aria-current={pathname === ROUTES.getAnOffer ? 'page' : undefined}
           >
             {t('ctaOffer')}
           </ButtonLink>

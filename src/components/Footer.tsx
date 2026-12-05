@@ -1,11 +1,15 @@
-import {getFormatter, getTranslations} from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
 
+import {ConsentReopenButton} from '@/components/ConsentManager';
 import {Container} from '@/components/Container';
 import {Logo} from '@/components/Logo';
+import {ReduceMotionToggle} from '@/components/ReduceMotionToggle';
+import {TrackedPhoneLink, WhatsAppLink} from '@/components/TrackedContactLink';
 import {COMPANY} from '@/content/company';
 import {ROUTES} from '@/i18n/config';
 import {Link} from '@/i18n/navigation';
 import {NAV_ITEMS} from '@/lib/nav';
+import {cn} from '@/lib/utils';
 
 const linkClass =
   'text-small text-paper transition-colors duration-300 ease-brand hover:text-amber';
@@ -19,10 +23,10 @@ export async function Footer() {
 
   return (
     <footer className="bg-ink text-paper">
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo variant="dark" label={tCommon('brand', {name: COMPANY.name})} />
+            <Logo variant="dark" label={tCommon('brand', { name: COMPANY.name })} />
             <p className="mt-6 max-w-xs text-small text-stone">{t('tagline')}</p>
           </div>
 
@@ -48,8 +52,8 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={ROUTES.impressum} className={linkClass}>
-                  {t('impressum')}
+                <Link href={ROUTES.legalNotice} className={linkClass}>
+                  {t('legalNotice')}
                 </Link>
               </li>
             </ul>
@@ -60,16 +64,14 @@ export async function Footer() {
             <address className="mt-4 space-y-4 not-italic">
               <p className="text-small whitespace-pre-line text-paper">
                 {t('address', {
-                  legalName: COMPANY.legalName,
+                  name: COMPANY.brandName,
                   street: COMPANY.address.street,
                   postalCode: COMPANY.address.postalCode,
                 })}
               </p>
               <div className="space-y-1">
                 <p className="text-eyebrow text-stone uppercase">{t('phoneLabel')}</p>
-                <a href={`tel:${COMPANY.phone.replace(/\s/g, '')}`} className={linkClass}>
-                  {COMPANY.phone}
-                </a>
+                <TrackedPhoneLink placement="footer" className={linkClass} />
               </div>
               <div className="space-y-1">
                 <p className="text-eyebrow text-stone uppercase">{t('emailLabel')}</p>
@@ -77,12 +79,20 @@ export async function Footer() {
                   {COMPANY.email}
                 </a>
               </div>
+              <WhatsAppLink
+                placement="footer"
+                className={cn(linkClass, 'inline-flex items-center gap-2')}
+              />
             </address>
           </div>
         </div>
 
-        <div className="mt-16 border-t border-paper/20 pt-6 text-small text-stone">
-          <p>{t('copyright', {year, company: COMPANY.legalName})}</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper/20 pt-6 text-small text-stone">
+          <p>{t('copyright', { year, company: COMPANY.brandName })}</p>
+          <div className="flex flex-wrap items-center gap-6">
+            <ConsentReopenButton className={linkClass} />
+            <ReduceMotionToggle label={t('reduceMotion')} />
+          </div>
         </div>
       </Container>
     </footer>

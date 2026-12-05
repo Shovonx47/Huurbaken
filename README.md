@@ -2,13 +2,11 @@
 
 Huurbaken is a fictional company built for the 24-hour challenge.
 
-It is structured as a German residential buyer that acquires rented homes and
-buildings directly from their owners: no broker, no viewing tours, and a
+It is structured as a Dutch residential buyer (Amsterdam) that acquires rented homes and
+buildings directly from their owners across the Netherlands: no broker, no viewing tours, and a
 notarised sale with the tenancy in place.
 
-**Current scope.** Only `/` and `/[locale]/styleguide` exist. The header and
-footer already link to `/how-it-works`, `/why-huurbaken`, `/faq`, `/about`,
-`/get-an-offer`, `/privacy` and `/impressum`; those routes arrive next.
+**Current scope.** Full editorial site across all six locales (`nl`, `en`, `de`, `fr`, `it`, `es`): `/`, `/how-it-works`, `/why-huurbaken`, `/faq`, `/about`, `/get-an-offer` (contact-first entry; the multi-step interactive valuation form arrives next), `/privacy`, `/legal-notice`, and internal `/styleguide` (`noindex`).
 
 ## Run
 
@@ -29,7 +27,8 @@ Node 22.13+ or Node 24 LTS. Package manager: npm (no pnpm on this machine).
 | `npm run lint`       | ESLint flat config, including the i18n import guards.               |
 | `npm run typecheck`  | `tsc --noEmit` (strict).                                            |
 | `npm run format`     | Prettier, with Tailwind class sorting.                              |
-| `npm run i18n:check` | Translation completeness, key parity and ICU parity.                |
+| `npm run i18n:check` | Translation completeness, key parity, ICU parity and content guard. |
+| `npm run test:e2e`   | Playwright end-to-end and axe-core checks against `next start`.     |
 
 ## Brand
 
@@ -110,28 +109,48 @@ native review** before launch.
 
 ## Stack
 
-Only what phase 1 uses. No component kit with a recognisable default look: Base
-UI is headless and every style here is ours.
+No component kit with a recognisable default look: Base UI is headless and every style and motion primitive here is ours.
 
-| Package                                           | Role                              | Why it is here                                                                     |
-| ------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------- |
-| `next` 16.5.0                                     | Framework                         | App Router, React Server Components, per-locale static generation.                 |
-| `react` / `react-dom` 19.3.1                      | UI runtime                        | Required by Next 16.                                                               |
-| `next-intl` 4.16.3                                | i18n and locale routing           | The only i18n/routing library: routing, ICU messages, formatters, metadata, proxy. |
-| `@base-ui/react` 1.9.0                            | Headless Menu and Dialog          | Accessible focus trap, ESC, scroll lock and keyboard navigation without a look.    |
-| `class-variance-authority` 0.7.1                  | Variant API                       | Typed `primary`/`secondary`/`ghost` variants for buttons and sections.             |
-| `clsx` 2.1.1                                      | Conditional classes               | Tiny, no runtime styling engine.                                                   |
-| `tailwind-merge` 3.7.3                            | Class conflict resolution         | Lets components accept a `className` override safely.                              |
-| `lucide-react` 1.87.0                             | Icons (globe, menu, close, check) | Tree-shakeable SVG icons; no icon font, no emoji.                                  |
-| `tailwindcss` 4.3.3                               | Utility CSS + tokens              | Design tokens live in CSS via `@theme`, so the palette is one file.                |
-| `@tailwindcss/turbopack` 4.3.3                    | Tailwind CSS loader for Turbopack | Next 16 builds with Turbopack; this wires Tailwind v4 in.                          |
-| `typescript` 5                                    | Types                             | `strict: true`; missing locales and keys fail to compile.                          |
-| `eslint` 10 + `eslint-config-next`                | Linting                           | Flat config with Next's rules.                                                     |
-| `eslint-plugin-i18next` 6.1.5                     | `no-literal-string`               | Flags hardcoded JSX text before it reaches a review.                               |
-| `prettier` 3 + `prettier-plugin-tailwindcss`      | Formatting                        | One class order across the codebase.                                               |
-| `tsx` 4.23                                        | Runs TypeScript scripts           | `scripts/check-i18n.ts` without a build step.                                      |
-| `@formatjs/icu-messageformat-parser`              | ICU AST parser                    | Compares variables, tags and plural structure across locales.                      |
-| `@types/node`, `@types/react`, `@types/react-dom` | Type packages                     | Required for TypeScript.                                                           |
+| Package                                           | Role                              | Why it is here                                                                               |
+| ------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------- |
+| `next` 16.5.0                                     | Framework                         | App Router, React Server Components, per-locale static generation.                           |
+| `react` / `react-dom` 19.3.1                      | UI runtime                        | Required by Next 16.                                                                         |
+| `next-intl` 4.16.3                                | i18n and locale routing           | The only i18n/routing library: routing, ICU messages, formatters, metadata, proxy.           |
+| `@base-ui/react` 1.9.0                            | Headless Accordion, Menu & Dialog | Accessible focus trap, ESC, scroll lock and keyboard navigation without a look.              |
+| `three` 0.186.0 + `@types/three`                  | WebGL2 engine                     | Lazy-loaded architectural dusk street, live-photo process canvas, and skyline beacon scenes. |
+| `@react-three/fiber` 9.8.2                        | React Three renderer              | Stable React 19 renderer for WebGL2 scenes (R3F v10 alpha skipped intentionally).            |
+| `@react-three/drei` 10.7.9                        | R3F helpers & shaders             | `shaderMaterial`, `ContactShadows`, `PerformanceMonitor`, `useDetectGPU`, `useProgress`.     |
+| `@react-three/postprocessing` 3.2.2               | Selective postprocessing          | Subtle mipmap `Bloom` on `high` tier only for lit amber windows and beacon beam.             |
+| `maath` 0.10.8                                    | Frame damping math                | Exponentially smooth camera, lantern and beam damping inside `useFrame`.                     |
+| `gsap` 3.15.1 + `@gsap/react` 2.1.2               | Timelines, scroll & text splits   | `ScrollTrigger`, `SplitText`, page-transition curtains, intro and cursor `quickTo`.          |
+| `lenis` 1.3.30                                    | Smooth desktop wheel scroll       | Synced to `gsap.ticker` and `ScrollTrigger` on fine pointers without reduced motion.         |
+| `motion` 15.0.1                                   | Component UI state motion         | Staggered drawer items, accordion/tabs and metric count-ups.                                 |
+| `class-variance-authority` 0.7.1                  | Variant API                       | Typed `primary`/`secondary`/`ghost` variants for buttons and sections.                       |
+| `clsx` 2.1.1                                      | Conditional classes               | Tiny, no runtime styling engine.                                                             |
+| `tailwind-merge` 3.7.3                            | Class conflict resolution         | Lets components accept a `className` override safely.                                        |
+| `lucide-react` 1.87.0                             | Icons (globe, menu, close, check) | Tree-shakeable SVG icons; no icon font, no emoji.                                            |
+| `tailwindcss` 4.3.3                               | Utility CSS + tokens              | Design tokens live in CSS via `@theme`, so the palette is one file.                          |
+| `@tailwindcss/turbopack` 4.3.3                    | Tailwind CSS loader for Turbopack | Next 16 builds with Turbopack; this wires Tailwind v4 in.                                    |
+| `schema-dts` 2.1.0                                | Schema.org TypeScript types       | Type-checks JSON-LD structured data (`Organization`, `WebSite`, `FAQPage`, etc.).            |
+| `@playwright/test` 1.65.2                         | End-to-end test runner            | Verifies all routes, locales, SEO metadata, keyboard flows and viewports.                    |
+| `@axe-core/playwright` 4.14.1                     | Accessibility auditor             | Runs WCAG AA automated checks across all rendered pages.                                     |
+| `typescript` 5                                    | Types                             | `strict: true`; missing locales and keys fail to compile.                                    |
+| `eslint` 10 + `eslint-config-next`                | Linting                           | Flat config with Next's rules.                                                               |
+| `eslint-plugin-i18next` 6.1.5                     | `no-literal-string`               | Flags hardcoded JSX text before it reaches a review.                                         |
+| `prettier` 3 + `prettier-plugin-tailwindcss`      | Formatting                        | One class order across the codebase.                                                         |
+| `tsx` 4.23                                        | Runs TypeScript scripts           | `scripts/check-i18n.ts` without a build step.                                                |
+| `@formatjs/icu-messageformat-parser`              | ICU AST parser                    | Compares variables, tags and plural structure across locales.                                |
+| `@types/node`, `@types/react`, `@types/react-dom` | Type packages                     | Required for TypeScript.                                                                     |
+
+## Motion and 3D
+
+Every animation and interactive scene builds on a single brand idea: _"the light left on"_. Timing curves live in `src/motion/tokens.ts`.
+
+- **Division of labour**: **GSAP** (`ScrollTrigger`, `SplitText`, `gsap.quickTo`) drives timelines, scroll scrubbing, text line-mask splits, custom pointer tracking, page transitions and the opening sequence; **motion** handles component UI state (`MobileMenu`, `Stat`); **R3F `useFrame` + `maath` damping** drives 3D transforms and uniforms. No element has the same property animated by two libraries.
+- **Quality tiers (`low` / `med` / `high`)**: Determined from WebGL2 support, `saveData`, hardware concurrency, memory, viewport width and `drei` `useDetectGPU`, then stepped down dynamically by `PerformanceMonitor` (or overridden via `?quality=low|med|high`). `low` shows crisp static AVIF/WebP posters and CSS gradients (zero WebGL bundle loaded); `med` renders DPR up to `1.25` without postprocessing; `high` renders DPR up to `1.75` with mipmap `Bloom` and full instance counts.
+- **Context & lifecycle safeguards**: Separate per-scene canvases dynamically import only after `<html data-motion>` settles to `"idle"` + `requestIdleCallback` inside viewport proximity (`IntersectionObserver`), unmount offscreen cleanly (enforced max `2` live WebGL contexts via `context-registry.ts`), pause `frameloop` to `"never"` during intro and route transitions and `"demand"` when hidden, dispose geometries/textures/shaders cleanly on unmount, fall back to static posters on `webglcontextlost`, and restore cleanly on `webglcontextrestored`.
+- **Accessibility & reduced motion**: Honouring both OS `prefers-reduced-motion` and the persistent footer **Reduce motion** toggle (`localStorage`, pre-paint `<head>` script) disables Lenis, the intro, transition wipes, cursor tracking, reveals and 3D canvases.
+- **Budgets**: `three`, R3F, `drei` and postprocessing live exclusively in lazy chunks (`scripts/capture-posters.mjs` generates <= 90 KB AVIF/WebP posters for instant SSR LCP). Initial route JS remains within ~60 KB gzip of the Phase 2 baseline.
 
 ## Structure
 
@@ -139,13 +158,25 @@ UI is headless and every style here is ours.
 brand/              logo/, favicon/, colors.md, fonts.md
 messages/           nl|en|de|fr|it|es.json
 docs/               i18n.md, i18n-glossary.md
-public/images/      static residential architecture photographs
-scripts/            check-i18n.ts, i18n-allow-same.json
+public/images/      static residential architecture photos + AVIF/WebP scene posters
+scripts/            check-i18n.ts, i18n-allow-same.json, i18n-allow-numbers.json,
+                    capture-posters.mjs
 src/content/        company.ts (single source of truth for company facts)
-src/app/[locale]/   layout.tsx, page.tsx, styleguide/page.tsx
+src/motion/         tokens.ts, reduced-motion.ts, loading-bus.ts, gsap-setup.ts,
+                    MotionProvider.tsx, hooks.ts
+src/three/          detect.ts, context-registry.ts, shaders.ts, QualityController.tsx,
+                    SceneFrame.tsx, HeroScene.tsx, ProcessScene.tsx, BeaconScene.tsx,
+                    scenes/{HeroStreetCanvas,ProcessAltbauCanvas,BeaconSkylineCanvas}.tsx
+src/app/[locale]/   layout, home, how-it-works, why-huurbaken, faq, about,
+                    get-an-offer, legal-notice, privacy, styleguide
 src/app/            globals.css, icon.svg, favicon.ico, apple-icon.png
-src/components/     Header, MobileMenu, LanguageSwitcher, Footer, Button, TextLink,
-                    Container, Section, Eyebrow, Heading, Logo
-src/i18n/           config, routing, navigation, messages, request, metadata
-src/lib/            nav, site, color, utils
+src/components/     Header, MobileMenu, LanguageSwitcher, LocaleFlag, Footer,
+                    ReduceMotionToggle, Button, TextLink, Container, Section,
+                    Eyebrow, Heading, Logo, Stat, StatStrip, CondensedProcess,
+                    DetailedProcess, DurationBars, ComparisonTable, Quote,
+                    Accordion, CtaBand, Breadcrumbs, PageBreadcrumbs, ParallaxPhoto,
+                    BlockReveal, StyleguideMotionLab, JsonLd, transitions/
+src/i18n/           config, routing, raw-navigation, navigation, messages, request, metadata
+src/lib/            nav, site, color, comparison, images, jsonld, rich, utils
+tests/              e2e.spec.ts (Playwright + axe-core + WebGL + transition verification suite)
 ```
