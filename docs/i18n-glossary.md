@@ -34,6 +34,6 @@ Formal throughout, second person plural-of-politeness:
 - Italian: **Lei** (not `tu`)
 - Spanish: **usted** (not `tú`)
 
-The brand name is never translated. Street names and the `Beispielstraße 12`
-test address stay as they are; only the city name is localised (`Berlijn`,
-`Berlin`, `Berlin`, `Berlin`, `Berlino`, `Berlín`).
+The brand name is never translated. Street names stay in German as defined in
+`src/content/company.ts`; only the city name is localised (`Berlijn`, `Berlin`,
+`Berlin`, `Berlin`, `Berlino`, `Berlín`).

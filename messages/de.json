@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Zum Inhalt springen",
     "languageLabel": "Sprache",
     "menu": "Menü",
@@ -8,9 +8,9 @@
     "menuClose": "Menü schließen",
     "ctaOffer": "Angebot anfordern",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken kauft vermietete Wohnungen direkt von Eigentümern",
-      "defaultDescription": "Huurbaken kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in rund sechs Wochen."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} kauft vermietete Wohnungen direkt von Eigentümern",
+      "defaultDescription": "{name} kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in {min} bis {max} Wochen."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Berlin.",
     "companyTitle": "Unternehmen",
     "legalTitle": "Rechtliches",
-    "contactTitle": "Kontakt",
-    "addressLabel": "Fiktive Adresse (Testdaten)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlin",
+    "addressTitle": "Adresse",
+    "address": "{legalName}\n{street}\n{postalCode} Berlin",
     "phoneLabel": "Telefon",
     "emailLabel": "E-Mail",
     "privacy": "Datenschutz",
     "impressum": "Impressum",
-    "disclaimer": "Fiktives Unternehmen — ausschließlich Testdaten",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Direkt vom Eigentümer · Berlin",
     "headline": "Wir kaufen Ihre vermietete Immobilie direkt von Ihnen.",
-    "lead": "Kein Makler, keine Besichtigungen, keine Käuferkette. Huurbaken übernimmt die Immobilie im bestehenden Zustand, samt Mietverhältnis, und begleitet die notarielle Abwicklung vom ersten Angebot bis zur Schlüsselübergabe.",
+    "lead": "Kein Makler, keine Besichtigungen, keine Käuferkette. {name} übernimmt die Immobilie im bestehenden Zustand, samt Mietverhältnis, und begleitet die notarielle Abwicklung vom ersten Angebot bis zur Schlüsselübergabe.",
     "secondaryCta": "So funktioniert es",
-    "placeholderNote": "Phase 1: das Fundament. Die vollständige Website folgt in den nächsten Phasen.",
     "facts": {
       "valuation": {
         "label": "Bewertung",
-        "value": "Indikatives Angebot innerhalb von fünf Werktagen"
+        "value": "Erstes Angebot innerhalb von {hours} Stunden"
       },
       "closing": {
         "label": "Verkauf",
-        "value": "Notarielle Übertragung in rund sechs Wochen"
+        "value": "Abschluss in {min} bis {max} Wochen"
       },
       "cost": {
         "label": "Kosten",
-        "value": "Keine Maklerprovision für Verkäufer"
+        "value": "{commission, plural, =0 {Keine Provision für Verkäufer} other {{commission}% Provision für Verkäufer}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Sonnenbeschienene Berliner Altbaufassade aus dem 19. Jahrhundert mit cremefarbenem Putz, roten Klinkerpfeilern, hohen Sprossenfenstern und schmiedeeisernen französischen Balkonen.",
+    "gruenderzeitCornerFacade": "Cremefarbener Gründerzeit-Eckbau mit rundem Erkerturm, Stuckreliefs, Holzfenstern und kahlen Winterästen.",
+    "sandstoneAltbauWindows": "Warme Sandsteinfassade eines Wohnhauses mit klassischen Fenstergiebeln, Pilastern und plastischen Friesen im späten Nachmittagslicht.",
+    "ochreResidentialWindows": "Ockerfarbene und gedämpft rosafarbene Putzfassaden benachbarter Wohnhäuser mit hohen Holzfenstern, die das Nachmittagslicht widerspiegeln.",
+    "apartmentBalconiesShutters": "Travertin-Wohnfassade mit salbeigrünen Fensterläden, dunklen Metallbalkonen, Kletterpflanzen und Balkonkästen.",
+    "brickFacadeAmberBlinds": "Rote Backsteinfassade eines Wohnhauses mit dunklen Fensterrahmen und warm ockerfarbenen Markisen in der tiefstehenden Nachmittagssonne.",
+    "duskLitBrickWindow": "Helle Backsteinfassade in der Dämmerung mit einem hohen Holzfenster, das hinter Vorhängen und Zimmerpflanzen warm bernsteinfarben leuchtet.",
+    "duskApartmentWindows": "Mehrgeschossiges Wohnhaus in der Dämmerung mit vereinzelt warm beleuchteten Fenstern und einem benachbarten Eckgebäude neben einer Straßenlaterne."
   },
   "styleguide": {
     "title": "Styleguide",

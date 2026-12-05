@@ -5,7 +5,8 @@
  *   b. every locale has exactly the key set of the reference locale (no missing, no extra keys)
  *   c. ICU parity: the same variables, the same rich-text tags, the same plural/select arguments
  *   d. no empty values
- *   e. WARN when a non-reference value is identical to the reference one, unless allow-listed
+ *   e. no banned placeholder/fictional/demo/phase words or em dashes (U+2014)
+ *   f. WARN when a non-reference value is identical to the reference one, unless allow-listed
  *
  * Exits non-zero on errors. Warnings never fail the build.
  */
@@ -19,6 +20,37 @@ import {LOCALES, REFERENCE_LOCALE, type Locale} from '../src/i18n/config';
 
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const ALLOW_SAME_FILE = join(process.cwd(), 'scripts', 'i18n-allow-same.json');
+
+const BANNED_CONTENT_PATTERNS: readonly {label: string; pattern: RegExp}[] = [
+  {label: 'fictional', pattern: /\bfictional\b/i},
+  {label: 'fictief / fictieve', pattern: /\bfictie(?:f|ve)\b/i},
+  {label: 'fiktiv', pattern: /\bfiktiv(?:e|en|er|es)?\b/i},
+  {label: 'fictif / fictive', pattern: /\bficti(?:f|fs|ve|ves)\b/i},
+  {label: 'fittizio / fittizia', pattern: /\bfittizi(?:o|a|e|i)\b/i},
+  {label: 'ficticio / ficticia', pattern: /\bfictici(?:o|os|a|as)\b/i},
+  {label: 'test data', pattern: /\btest[\s-]?data\b/i},
+  {label: 'testdata / testgegevens', pattern: /\btest(?:data|gegevens)\b/i},
+  {label: 'Testdaten', pattern: /\btest[\s-]?daten\b/i},
+  {label: 'données de test', pattern: /\bdonn[eé]es\s+de\s+test\b/i},
+  {label: 'dati di prova', pattern: /\bdati\s+di\s+prova\b/i},
+  {label: 'datos de prueba', pattern: /\bdatos\s+de\s+prueba\b/i},
+  {label: 'placeholder', pattern: /\bplaceholders?\b/i},
+  {label: 'Platzhalter', pattern: /\bplatzhalter\b/i},
+  {label: 'plaatsvervanger', pattern: /\bplaatsvervanger\b/i},
+  {label: 'segnaposto', pattern: /\bsegnaposto\b/i},
+  {label: 'marcador de posición', pattern: /\bmarcador(?:es)?\s+de\s+posici[oó]n\b/i},
+  {label: 'demo', pattern: /\bdemos?\b/i},
+  {label: 'lorem', pattern: /\blorem\b/i},
+  {label: 'ipsum', pattern: /\bipsum\b/i},
+  {label: 'Beispielstraße', pattern: /\bbeispielstra(?:ß|ss)e\b/i},
+  {label: 'phase 1 / fase 1', pattern: /\b(?:phase|fase)\s*1\b/i},
+  {
+    label: 'next phases',
+    pattern:
+      /\b(?:next\s+phases|volgende\s+fases|n[aä]chsten\s+phasen|prochaines\s+phases|prossime\s+fasi|pr[oó]ximas\s+fases)\b/i,
+  },
+  {label: 'full site follows', pattern: /\bfull\s+site\s+follows\b/i},
+];
 
 type FlatMessages = Map<string, string>;
 
@@ -127,8 +159,20 @@ function signatureOf(message: string, path: string): Signature | undefined {
       plural: [...signature.plural].sort(),
     };
   } catch (error) {
-    errors.push(`${path}: malformed ICU message — ${(error as Error).message}`);
+    errors.push(`${path}: malformed ICU message: ${(error as Error).message}`);
     return undefined;
+  }
+}
+
+function checkContentRules(locale: Locale, key: string, value: string) {
+  if (value.includes('\u2014')) {
+    errors.push(`${locale}: "${key}" contains an em dash (U+2014)`);
+  }
+
+  for (const {label, pattern} of BANNED_CONTENT_PATTERNS) {
+    if (pattern.test(value)) {
+      errors.push(`${locale}: "${key}" contains banned term (${label})`);
+    }
   }
 }
 
@@ -181,11 +225,13 @@ function main() {
 
   const referenceSignatures = new Map<string, Signature>();
 
-  // (d) empty values in the reference bundle, plus its ICU signatures.
+  // (d) empty values and (e) content rules in the reference bundle, plus its ICU signatures.
   for (const [key, value] of reference) {
     if (value.trim() === '') {
       errors.push(`${REFERENCE_LOCALE}: "${key}" is empty`);
     }
+
+    checkContentRules(REFERENCE_LOCALE, key, value);
 
     const signature = signatureOf(value, `${REFERENCE_LOCALE}: "${key}"`);
 
@@ -223,6 +269,8 @@ function main() {
         errors.push(`${locale}: "${key}" is empty`);
       }
 
+      checkContentRules(locale, key, value);
+
       // (c) ICU parity.
       const signature = signatureOf(value, `${locale}: "${key}"`);
       const expected = referenceSignatures.get(key);
@@ -233,19 +281,19 @@ function main() {
         );
       }
 
-      // (e) untranslated values.
+      // (f) untranslated values.
       const referenceValue = reference.get(key);
 
       if (typeof referenceValue === 'string' && value === referenceValue && !allowSame.has(key)) {
         warnings.push(
-          `${locale}: "${key}" is identical to ${REFERENCE_LOCALE} — translate it or allow-list it in scripts/i18n-allow-same.json`,
+          `${locale}: "${key}" is identical to ${REFERENCE_LOCALE}: translate it or allow-list it in scripts/i18n-allow-same.json`,
         );
       }
     }
   }
 
   console.log(
-    `i18n:check — ${LOCALES.length} locales × ${reference.size} keys, reference messages/${REFERENCE_LOCALE}.json`,
+    `i18n:check: ${LOCALES.length} locales x ${reference.size} keys, reference messages/${REFERENCE_LOCALE}.json`,
   );
 
   report();

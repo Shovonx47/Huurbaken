@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Direct naar de inhoud",
     "languageLabel": "Taal",
     "menu": "Menu",
@@ -8,9 +8,9 @@
     "menuClose": "Menu sluiten",
     "ctaOffer": "Vraag een bod aan",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken koopt verhuurde woningen rechtstreeks van eigenaren",
-      "defaultDescription": "Huurbaken koopt verhuurde woningen en panden rechtstreeks van de eigenaar: geen makelaar, geen bezichtigingsrondes, een notariële verkoop in ongeveer zes weken."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} koopt verhuurde woningen rechtstreeks van eigenaren",
+      "defaultDescription": "{name} koopt verhuurde woningen en panden rechtstreeks van de eigenaar: geen makelaar, geen bezichtigingsrondes, een notariële verkoop in {min} tot {max} weken."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "Wij kopen verhuurde woningen en panden rechtstreeks van eigenaren. Gevestigd in Berlijn.",
     "companyTitle": "Bedrijf",
     "legalTitle": "Juridisch",
-    "contactTitle": "Contact",
-    "addressLabel": "Fictief adres (testgegevens)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlijn",
+    "addressTitle": "Adres",
+    "address": "{legalName}\n{street}\n{postalCode} Berlijn",
     "phoneLabel": "Telefoon",
     "emailLabel": "E-mail",
     "privacy": "Privacy",
     "impressum": "Colofon",
-    "disclaimer": "Fictief bedrijf — uitsluitend testgegevens",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Rechtstreeks van eigenaar · Berlijn",
     "headline": "Wij kopen uw verhuurde woning rechtstreeks van u.",
-    "lead": "Geen makelaar, geen bezichtigingen, geen keten van kopers. Huurbaken neemt het pand over zoals het er staat, met de huurder erin, en verzorgt de notariële afwikkeling van het eerste bod tot de sleuteloverdracht.",
+    "lead": "Geen makelaar, geen bezichtigingen, geen keten van kopers. {name} neemt het pand over zoals het er staat, met de huurder erin, en verzorgt de notariële afwikkeling van het eerste bod tot de sleuteloverdracht.",
     "secondaryCta": "Bekijk hoe het werkt",
-    "placeholderNote": "Fase 1: het fundament. De volledige website volgt in de volgende fases.",
     "facts": {
       "valuation": {
         "label": "Waardering",
-        "value": "Indicatief bod binnen vijf werkdagen"
+        "value": "Eerste bod binnen {hours} uur"
       },
       "closing": {
         "label": "Verkoop",
-        "value": "Notariële overdracht in ongeveer zes weken"
+        "value": "Afronding in {min} tot {max} weken"
       },
       "cost": {
         "label": "Kosten",
-        "value": "Geen courtage voor de verkoper"
+        "value": "{commission, plural, =0 {Geen courtage voor de verkoper} other {{commission}% courtage voor de verkoper}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Zonovergoten negentiende-eeuwse Berlijnse woongevel met crèmekleurig stucwerk, rode bakstenen penanten, hoge kruisramen en smeedijzeren Franse balkons.",
+    "gruenderzeitCornerFacade": "Crèmekleurig historisch hoekpand met een afgeronde erker, gevelreliëfs, houten kozijnen en kale wintertakken.",
+    "sandstoneAltbauWindows": "Warme kalkstenen woongevel met klassieke raamfrontons, gecanneleerde pilasters en gebeeldhouwde friezen in het namiddaglicht.",
+    "ochreResidentialWindows": "Okergele en zachtroze gepleisterde gevels van aangrenzende woonhuizen met hoge houten ramen waarin het middaglicht weerkaatst.",
+    "apartmentBalconiesShutters": "Travertijnen woongevel met saliegroene rolluiken, donkere metalen balkons, klimplanten en bloembakken.",
+    "brickFacadeAmberBlinds": "Rode bakstenen gevel van een appartementengebouw met donkere kozijnen en warm okerkleurige zonwering in de lage middagzon.",
+    "duskLitBrickWindow": "Lichte bakstenen gevel bij schemering met een hoog houten raam waarachter warm amberkleurig licht schijnt langs gordijnen en kamerplanten.",
+    "duskApartmentWindows": "Woongebouw van meerdere verdiepingen bij schemering met verspreide warm verlichte ramen en een naastgelegen hoekpand bij een lantaarnpaal."
   },
   "styleguide": {
     "title": "Stylegids",

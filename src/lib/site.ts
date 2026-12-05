@@ -1,10 +1,10 @@
+import {COMPANY} from '@/content/company';
+
 /**
- * Site constants that are data rather than copy (URLs, contact details).
- * Everything a visitor reads comes from `messages/`.
+ * Technical site constants (canonical domain and site name).
+ * Company identity and contact data live in `src/content/company.ts`.
  */
 export const SITE = {
-  name: 'Huurbaken',
+  name: COMPANY.name,
   url: 'https://huurbaken.de',
-  email: 'hallo@huurbaken.de',
-  phone: '+49 30 5557 8210',
 } as const;

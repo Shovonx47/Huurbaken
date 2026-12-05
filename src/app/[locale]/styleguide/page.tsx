@@ -9,6 +9,7 @@ import {Eyebrow} from '@/components/Eyebrow';
 import {Heading} from '@/components/Heading';
 import {Logo} from '@/components/Logo';
 import {Section} from '@/components/Section';
+import {COMPANY} from '@/content/company';
 import {ROUTES, type Locale} from '@/i18n/config';
 import {buildMetadata} from '@/i18n/metadata';
 import {routing} from '@/i18n/routing';
@@ -107,13 +108,13 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
     <>
       <Section pad="sm" className="border-b border-stone">
         <Container>
-          <Eyebrow>{tCommon('brand')}</Eyebrow>
+          <Eyebrow>{tCommon('brand', {name: COMPANY.name})}</Eyebrow>
           <Heading as="h1" size="title" className="mt-4">
             {t('title')}
           </Heading>
           <p className="mt-4 max-w-[60ch] text-lead text-ink-2">{t('intro')}</p>
           <p className="mt-2 flex items-center gap-2 font-mono text-small text-muted">
-            <span>{tCommon('brand')}</span>
+            <span>{tCommon('brand', {name: COMPANY.name})}</span>
             <span aria-hidden className="h-3 w-px bg-stone" />
             <span>{currentLocale}</span>
           </p>
@@ -253,20 +254,28 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
             <div className="rounded-sm border border-stone bg-paper p-8">
               <p className="text-eyebrow text-muted uppercase">{t('logo.onPaper')}</p>
               <div className="mt-6">
-                <Logo label={tCommon('brand')} />
+                <Logo label={tCommon('brand', {name: COMPANY.name})} />
               </div>
             </div>
             <div className="rounded-sm border border-stone bg-ink p-8">
               <p className="text-eyebrow text-stone uppercase">{t('logo.onInk')}</p>
               <div className="mt-6">
-                <Logo variant="dark" label={tCommon('brand')} />
+                <Logo variant="dark" label={tCommon('brand', {name: COMPANY.name})} />
               </div>
             </div>
             <div className="flex flex-col rounded-sm border border-stone bg-paper p-8">
               <p className="text-eyebrow text-muted uppercase">{t('logo.symbolOnly')}</p>
               <div className="mt-6 flex items-center gap-6">
-                <Logo symbolOnly label={tCommon('brand')} className="h-8 w-8" />
-                <Logo symbolOnly label={tCommon('brand')} className="h-16 w-16" />
+                <Logo
+                  symbolOnly
+                  label={tCommon('brand', {name: COMPANY.name})}
+                  className="h-8 w-8"
+                />
+                <Logo
+                  symbolOnly
+                  label={tCommon('brand', {name: COMPANY.name})}
+                  className="h-16 w-16"
+                />
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Aller au contenu",
     "languageLabel": "Langue",
     "menu": "Menu",
@@ -8,9 +8,9 @@
     "menuClose": "Fermer le menu",
     "ctaOffer": "Demander une offre",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken achète des logements loués directement auprès des propriétaires",
-      "defaultDescription": "Huurbaken achète des logements et des immeubles loués directement auprès de leurs propriétaires : pas d'agence, pas de visites, une vente notariée en six semaines environ."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} achète des logements loués directement auprès des propriétaires",
+      "defaultDescription": "{name} achète des logements et des immeubles loués directement auprès de leurs propriétaires : pas d'agence, pas de visites, une vente notariée en {min} à {max} semaines."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "Nous achetons des logements et des immeubles loués directement auprès de leurs propriétaires. Établis à Berlin.",
     "companyTitle": "Entreprise",
     "legalTitle": "Informations légales",
-    "contactTitle": "Contact",
-    "addressLabel": "Adresse fictive (données de test)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlin",
+    "addressTitle": "Adresse",
+    "address": "{legalName}\n{street}\n{postalCode} Berlin",
     "phoneLabel": "Téléphone",
     "emailLabel": "E-mail",
     "privacy": "Confidentialité",
     "impressum": "Mentions légales",
-    "disclaimer": "Entreprise fictive — données de test uniquement",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Directement du propriétaire · Berlin",
     "headline": "Nous achetons votre bien loué directement auprès de vous.",
-    "lead": "Pas d'agence, pas de visites, pas de chaîne d'acheteurs. Huurbaken reprend le bien en l'état, bail en cours, et prend en charge la procédure notariée de la première offre jusqu'à la remise des clés.",
+    "lead": "Pas d'agence, pas de visites, pas de chaîne d'acheteurs. {name} reprend le bien en l'état, bail en cours, et prend en charge la procédure notariée de la première offre jusqu'à la remise des clés.",
     "secondaryCta": "Découvrir notre méthode",
-    "placeholderNote": "Phase 1 : les fondations. Le site complet arrive dans les prochaines phases.",
     "facts": {
       "valuation": {
         "label": "Estimation",
-        "value": "Offre indicative sous cinq jours ouvrés"
+        "value": "Première offre sous {hours} heures"
       },
       "closing": {
         "label": "Vente",
-        "value": "Transfert notarié en six semaines environ"
+        "value": "Finalisation en {min} à {max} semaines"
       },
       "cost": {
         "label": "Frais",
-        "value": "Aucune commission d'agence pour le vendeur"
+        "value": "{commission, plural, =0 {Aucune commission pour le vendeur} other {{commission}% de commission pour le vendeur}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Façade berlinoise ensoleillée du XIXe siècle en enduit crème et piliers de brique rouge, dotée de hautes fenêtres à croisillons et de balcons en fer forgé.",
+    "gruenderzeitCornerFacade": "Immeuble d'angle ancien couleur crème avec rotonde en encorbellement, reliefs en stuc, fenêtres à cadres en bois et branches d'hiver.",
+    "sandstoneAltbauWindows": "Façade d'immeuble en pierre claire chaleureuse ornée de frontons classiques, de pilastres cannelés et de frises sculptées en fin d'après-midi.",
+    "ochreResidentialWindows": "Façades en enduit ocre et rose poudré d'immeubles d'habitation voisins dont les hautes fenêtres en bois reflètent la lumière de l'après-midi.",
+    "apartmentBalconiesShutters": "Façade résidentielle en travertin avec volets vert sauge, balcons en métal sombre, plantes grimpantes et jardinières.",
+    "brickFacadeAmberBlinds": "Façade d'immeuble en brique rouge aux encadrements sombres et stores ocre chaleureux éclairés par le soleil bas de l'après-midi.",
+    "duskLitBrickWindow": "Façade en brique claire au crépuscule avec une haute fenêtre à cadre en bois éclairée d'une lumière ambrée chaude derrière des rideaux et des plantes.",
+    "duskApartmentWindows": "Immeuble d'habitation à plusieurs étages au crépuscule avec quelques fenêtres chaleureusement éclairées et un bâtiment d'angle près d'un réverbère."
   },
   "styleguide": {
     "title": "Charte graphique",

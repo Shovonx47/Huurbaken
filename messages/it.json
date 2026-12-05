@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Vai al contenuto",
     "languageLabel": "Lingua",
     "menu": "Menu",
@@ -8,9 +8,9 @@
     "menuClose": "Chiudi il menu",
     "ctaOffer": "Richieda un'offerta",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken acquista immobili affittati direttamente dai proprietari",
-      "defaultDescription": "Huurbaken acquista appartamenti e immobili affittati direttamente dai proprietari: nessun agente, nessuna visita, una vendita notarile in circa sei settimane."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} acquista immobili affittati direttamente dai proprietari",
+      "defaultDescription": "{name} acquista appartamenti e immobili affittati direttamente dai proprietari: nessun agente, nessuna visita, una vendita notarile tra {min} e {max} settimane."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "Acquistiamo abitazioni e immobili affittati direttamente dai proprietari. Con sede a Berlino.",
     "companyTitle": "Azienda",
     "legalTitle": "Informazioni legali",
-    "contactTitle": "Contatti",
-    "addressLabel": "Indirizzo fittizio (dati di prova)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlino",
+    "addressTitle": "Indirizzo",
+    "address": "{legalName}\n{street}\n{postalCode} Berlino",
     "phoneLabel": "Telefono",
     "emailLabel": "Email",
     "privacy": "Privacy",
     "impressum": "Note legali",
-    "disclaimer": "Azienda fittizia — solo dati di prova",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Direttamente dal proprietario · Berlino",
     "headline": "Acquistiamo il Suo immobile affittato direttamente da Lei.",
-    "lead": "Nessun agente, nessuna visita, nessuna catena di acquirenti. Huurbaken rileva l'immobile così com'è, con il contratto di locazione in corso, e cura l'atto notarile dalla prima offerta alla consegna delle chiavi.",
+    "lead": "Nessun agente, nessuna visita, nessuna catena di acquirenti. {name} rileva l'immobile così com'è, con il contratto di locazione in corso, e cura l'atto notarile dalla prima offerta alla consegna delle chiavi.",
     "secondaryCta": "Scopra come funziona",
-    "placeholderNote": "Fase 1: le fondamenta. Il sito completo arriverà nelle prossime fasi.",
     "facts": {
       "valuation": {
         "label": "Valutazione",
-        "value": "Offerta indicativa entro cinque giorni lavorativi"
+        "value": "Prima offerta entro {hours} ore"
       },
       "closing": {
         "label": "Vendita",
-        "value": "Trasferimento notarile in circa sei settimane"
+        "value": "Conclusione tra {min} e {max} settimane"
       },
       "cost": {
         "label": "Costi",
-        "value": "Nessuna provvigione per il venditore"
+        "value": "{commission, plural, =0 {Nessuna provvigione per il venditore} other {{commission}% di provvigione per il venditore}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Facciata berlinese d'epoca soleggiata con intonaco crema, lesene in mattoni rossi, alte finestre a croce e balconcini in ferro battuto.",
+    "gruenderzeitCornerFacade": "Edificio storico d'angolo color crema con bovindo arrotondato, rilievi in stucco, finestre con telai in legno e rami spogli d'inverno.",
+    "sandstoneAltbauWindows": "Facciata in pietra chiara dalle tonalità calde con timpani classici sopra le finestre, lesene e fregi scolpiti nella luce del tardo pomeriggio.",
+    "ochreResidentialWindows": "Facciate in intonaco ocra e rosa tenue di edifici residenziali vicini con alte finestre in legno che riflettono la luce pomeridiana.",
+    "apartmentBalconiesShutters": "Facciata residenziale in travertino con persiane verde salvia, balconi in metallo scuro, rampicanti e fioriere.",
+    "brickFacadeAmberBlinds": "Facciata in mattoni rossi di un edificio residenziale con infissi scuri e tende ocra caldo illuminate dal sole basso del pomeriggio.",
+    "duskLitBrickWindow": "Facciata in mattoni chiari al crepuscolo con un'alta finestra in legno illuminata di calda luce ambrata dietro tende e piante d'appartamento.",
+    "duskApartmentWindows": "Edificio residenziale multipiano al crepuscolo con diverse finestre caldamente illuminate e un palazzo d'angolo accanto a un lampione."
   },
   "styleguide": {
     "title": "Guida di stile",

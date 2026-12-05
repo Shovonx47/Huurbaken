@@ -7,6 +7,7 @@ import type {ReactNode} from 'react';
 
 import {Footer} from '@/components/Footer';
 import {Header} from '@/components/Header';
+import {COMPANY} from '@/content/company';
 import {FORMATS, LOCALES, LOCALE_META, TIME_ZONE} from '@/i18n/config';
 import {routing} from '@/i18n/routing';
 import {SITE} from '@/lib/site';
@@ -49,8 +50,15 @@ export async function generateMetadata({params}: LocaleLayoutProps): Promise<Met
   return {
     metadataBase: new URL(SITE.url),
     applicationName: SITE.name,
-    title: {default: t('defaultTitle'), template: t('titleTemplate')},
-    description: t('defaultDescription'),
+    title: {
+      default: t('defaultTitle', {name: COMPANY.name}),
+      template: t('titleTemplate', {name: COMPANY.name}),
+    },
+    description: t('defaultDescription', {
+      name: COMPANY.name,
+      min: COMPANY.closingWeeks.min,
+      max: COMPANY.closingWeeks.max,
+    }),
   };
 }
 

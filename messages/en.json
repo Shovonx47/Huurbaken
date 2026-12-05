@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Skip to content",
     "languageLabel": "Language",
     "menu": "Menu",
@@ -8,9 +8,9 @@
     "menuClose": "Close menu",
     "ctaOffer": "Request an offer",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken buys rented homes directly from their owners",
-      "defaultDescription": "Huurbaken buys rented apartments and buildings directly from their owners: no broker, no viewing tours, a notarised sale in around six weeks."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} buys rented homes directly from their owners",
+      "defaultDescription": "{name} buys rented apartments and buildings directly from their owners: no broker, no viewing tours, a notarised sale in {min} to {max} weeks."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "We buy rented homes and buildings directly from their owners. Based in Berlin.",
     "companyTitle": "Company",
     "legalTitle": "Legal",
-    "contactTitle": "Contact",
-    "addressLabel": "Fictional address (test data)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlin",
+    "addressTitle": "Address",
+    "address": "{legalName}\n{street}\n{postalCode} Berlin",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "privacy": "Privacy",
     "impressum": "Legal notice",
-    "disclaimer": "Fictional company — test data only",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Direct from the owner · Berlin",
     "headline": "We buy your rented home directly from you.",
-    "lead": "No broker, no viewing tours, no chain of buyers. Huurbaken takes over the property as it stands, with the tenancy in place, and handles the notarisation from the first offer to the handover of the keys.",
+    "lead": "No broker, no viewing tours, no chain of buyers. {name} takes over the property as it stands, with the tenancy in place, and handles the notarisation from the first offer to the handover of the keys.",
     "secondaryCta": "See how it works",
-    "placeholderNote": "Phase 1: the foundation. The full site follows in the next phases.",
     "facts": {
       "valuation": {
         "label": "Valuation",
-        "value": "Indicative offer within five working days"
+        "value": "First offer within {hours} hours"
       },
       "closing": {
         "label": "Sale",
-        "value": "Notarised transfer in around six weeks"
+        "value": "Closing in {min} to {max} weeks"
       },
       "cost": {
         "label": "Costs",
-        "value": "No broker commission for the seller"
+        "value": "{commission, plural, =0 {No commission for the seller} other {{commission}% commission for the seller}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Sunlit nineteenth-century Berlin apartment facade with cream plaster, red brick piers, tall cross-pane windows and wrought-iron French balconies.",
+    "gruenderzeitCornerFacade": "Cream-coloured historic corner apartment building with a rounded bay tower, plaster reliefs, wood-framed windows and bare winter branches.",
+    "sandstoneAltbauWindows": "Warm limestone apartment facade with classical window pediments, fluted pilasters and sculpted frieze panels in late afternoon light.",
+    "ochreResidentialWindows": "Ochre and muted rose plaster facades of neighbouring apartment houses with tall wood-framed windows reflecting afternoon sunlight.",
+    "apartmentBalconiesShutters": "Travertine residential facade with sage-green window shutters, dark metal balconies, climbing greenery and terracotta planters.",
+    "brickFacadeAmberBlinds": "Red brick apartment building facade with dark window frames and warm ochre roller shades lit by low afternoon sun.",
+    "duskLitBrickWindow": "Pale brick apartment facade at dusk with one tall wooden-framed window glowing warm amber behind light curtains and potted plants.",
+    "duskApartmentWindows": "Multi-storey residential apartment block at dusk with scattered warmly lit windows and a corner residential building beside a street lamp."
   },
   "styleguide": {
     "title": "Styleguide",

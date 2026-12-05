@@ -8,6 +8,7 @@ import {Container} from '@/components/Container';
 import {LanguageSwitcher} from '@/components/LanguageSwitcher';
 import {Logo} from '@/components/Logo';
 import {MobileMenu} from '@/components/MobileMenu';
+import {COMPANY} from '@/content/company';
 import {ROUTES} from '@/i18n/config';
 import {Link, usePathname} from '@/i18n/navigation';
 import {NAV_ITEMS} from '@/lib/nav';
@@ -31,13 +32,13 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b transition-colors duration-300 ease-brand',
-        isScrolled ? 'border-stone bg-paper/95 backdrop-blur-sm' : 'border-transparent bg-paper',
+        'sticky top-0 z-40 border-b bg-paper transition-colors duration-300 ease-brand',
+        isScrolled ? 'border-stone' : 'border-transparent',
       )}
     >
       <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
         <Link href={ROUTES.home} className="shrink-0">
-          <Logo label={t('brand')} className="h-7 w-auto lg:h-8" />
+          <Logo label={t('brand', {name: COMPANY.name})} className="h-7 w-auto lg:h-8" />
         </Link>
 
         <nav aria-label={tNav('primaryLabel')} className="hidden items-center gap-7 lg:flex">

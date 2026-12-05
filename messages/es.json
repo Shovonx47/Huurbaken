@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Huurbaken",
+    "brand": "{name}",
     "skipToContent": "Ir al contenido",
     "languageLabel": "Idioma",
     "menu": "Menú",
@@ -8,9 +8,9 @@
     "menuClose": "Cerrar el menú",
     "ctaOffer": "Solicite una oferta",
     "meta": {
-      "titleTemplate": "%s — Huurbaken",
-      "defaultTitle": "Huurbaken compra viviendas alquiladas directamente a sus propietarios",
-      "defaultDescription": "Huurbaken compra viviendas y edificios alquilados directamente a sus propietarios: sin agencia, sin visitas y una venta notarial en unas seis semanas."
+      "titleTemplate": "%s | {name}",
+      "defaultTitle": "{name} compra viviendas alquiladas directamente a sus propietarios",
+      "defaultDescription": "{name} compra viviendas y edificios alquilados directamente a sus propietarios: sin agencia, sin visitas y una venta notarial entre {min} y {max} semanas."
     }
   },
   "nav": {
@@ -24,38 +24,43 @@
     "tagline": "Compramos viviendas y edificios alquilados directamente a sus propietarios. Con sede en Berlín.",
     "companyTitle": "Empresa",
     "legalTitle": "Información legal",
-    "contactTitle": "Contacto",
-    "addressLabel": "Dirección ficticia (datos de prueba)",
-    "addressLine1": "Huurbaken GmbH",
-    "addressLine2": "Beispielstraße 12",
-    "addressLine3": "10115 Berlín",
+    "addressTitle": "Dirección",
+    "address": "{legalName}\n{street}\n{postalCode} Berlín",
     "phoneLabel": "Teléfono",
     "emailLabel": "Correo electrónico",
     "privacy": "Privacidad",
     "impressum": "Aviso legal",
-    "disclaimer": "Empresa ficticia — solo datos de prueba",
-    "copyright": "© {year} Huurbaken"
+    "copyright": "© {year} {company}"
   },
   "home": {
     "eyebrow": "Directamente del propietario · Berlín",
     "headline": "Compramos su vivienda alquilada directamente a usted.",
-    "lead": "Sin agencia, sin visitas y sin cadena de compradores. Huurbaken asume el inmueble tal y como está, con el contrato de alquiler vigente, y se encarga de la formalización notarial desde la primera oferta hasta la entrega de llaves.",
+    "lead": "Sin agencia, sin visitas y sin cadena de compradores. {name} asume el inmueble tal y como está, con el contrato de alquiler vigente, y se encarga de la formalización notarial desde la primera oferta hasta la entrega de llaves.",
     "secondaryCta": "Vea cómo funciona",
-    "placeholderNote": "Fase 1: los cimientos. El sitio completo llegará en las próximas fases.",
     "facts": {
       "valuation": {
         "label": "Valoración",
-        "value": "Oferta indicativa en cinco días laborables"
+        "value": "Primera oferta en {hours} horas"
       },
       "closing": {
         "label": "Venta",
-        "value": "Transmisión notarial en unas seis semanas"
+        "value": "Cierre entre {min} y {max} semanas"
       },
       "cost": {
         "label": "Costes",
-        "value": "Sin comisión de agencia para el vendedor"
+        "value": "{commission, plural, =0 {Sin comisión para el vendedor} other {{commission}% de comisión para el vendedor}}"
       }
     }
+  },
+  "images": {
+    "berlinAltbauFacade": "Fachada berlinesa del siglo XIX iluminada por el sol con estuco crema, pilares de ladrillo rojo, ventanales de cuarterones y balcones de hierro forjado.",
+    "gruenderzeitCornerFacade": "Edificio residencial histórico en esquina de color crema con mirador curvo, relieves de estuco, ventanas de madera y ramas invernales.",
+    "sandstoneAltbauWindows": "Fachada residencial de piedra caliza cálida con frontones clásicos sobre las ventanas, pilastras y frisos esculpidos a la luz de la tarde.",
+    "ochreResidentialWindows": "Fachadas en revoco ocre y rosa apagado de edificios residenciales vecinos con altos ventanales de madera que reflejan el sol de la tarde.",
+    "apartmentBalconiesShutters": "Fachada residencial de travertino con persianas verde salvia, balcones metálicos oscuros, enredaderas y jardineras.",
+    "brickFacadeAmberBlinds": "Fachada de edificio de ladrillo rojo con carpintería oscura y estores en ocre cálido iluminados por el sol bajo de la tarde.",
+    "duskLitBrickWindow": "Fachada de ladrillo claro al anochecer con una ventana alta de madera que brilla con luz ámbar cálida tras las cortinas y plantas de interior.",
+    "duskApartmentWindows": "Edificio residencial de varias plantas al anochecer con ventanas iluminadas en tono cálido y un edificio contiguo junto a una farola."
   },
   "styleguide": {
     "title": "Guía de estilo",

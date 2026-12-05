@@ -6,9 +6,9 @@ import {cn} from '@/lib/utils';
 const headingVariants = cva('font-display text-balance hyphens-auto', {
   variants: {
     size: {
-      display: 'text-display font-semibold',
-      title: 'text-title font-semibold',
-      heading: 'text-heading font-medium',
+      display: 'text-display',
+      title: 'text-title',
+      heading: 'text-heading',
     },
     tone: {
       ink: 'text-ink',

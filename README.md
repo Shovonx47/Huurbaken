@@ -1,17 +1,14 @@
 # Huurbaken
 
-Huurbaken is a fictional German company that buys rented homes and buildings
-directly from their owners: no broker, no viewing tours, a notarised sale with
-the tenancy in place.
+Huurbaken is a fictional company built for the 24-hour challenge.
 
-This repository is **phase 1 of 5 — foundation**: the brand set, the design
-system, the six-language shell and the internationalisation architecture that
-every later phase builds on.
+It is structured as a German residential buyer that acquires rented homes and
+buildings directly from their owners: no broker, no viewing tours, and a
+notarised sale with the tenancy in place.
 
-**Phase 1 scope.** Only `/` and `/[locale]/styleguide` exist. The header and
+**Current scope.** Only `/` and `/[locale]/styleguide` exist. The header and
 footer already link to `/how-it-works`, `/why-huurbaken`, `/faq`, `/about`,
-`/get-an-offer`, `/privacy` and `/impressum`; those pages arrive in phases 2–5
-and 404 until then.
+`/get-an-offer`, `/privacy` and `/impressum`; those routes arrive next.
 
 ## Run
 
@@ -36,11 +33,14 @@ Node 22.13+ or Node 24 LTS. Package manager: npm (no pnpm on this machine).
 
 ## Brand
 
-The mark is an "H-house": the walls and the crossbar form an H, the window is
-lit amber. Every file below is the original artwork, with its embedded C2PA
-provenance payload stripped (it was ~10 kB of unused metadata per file) and
-nothing else changed. All wordmark letterforms are outlined paths — no `<text>`
-elements, no font dependency, so the logo renders identically everywhere.
+The canonical brand deliverable lives in **[`brand/`](brand/)**:
+
+- **[`brand/logo/`](brand/logo/)**: the three core logo SVGs (`huurbaken-logo.svg`, `huurbaken-logo-dark.svg`, `huurbaken-symbol.svg`).
+- **[`brand/favicon/`](brand/favicon/)**: browser and app icons (`icon.svg`, `favicon.ico`, `apple-icon.png`, `icon-192.png`, `icon-512.png`).
+- **[`brand/colors.md`](brand/colors.md)**: colour tokens, hex values, usage roles and WCAG contrast notes.
+- **[`brand/fonts.md`](brand/fonts.md)**: Fraunces and Instrument Sans type specification (Google Fonts, SIL Open Font License).
+
+`public/brand/` and `src/app/` hold the web copies served by the application (including `huurbaken-symbol-dark.svg`). The mark is an "H-house": the walls and the crossbar form an H, and the window is lit amber. All wordmark letterforms are outlined paths with no `<text>` elements or font dependencies.
 
 | File                                     | Use                                                                                                              |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -89,10 +89,10 @@ indicator as a whole clears the 3:1 requirement.
 | Instrument Sans | Body and interface (variable) | `next/font/google`, self-hosted, `display: swap` |
 
 Subsets `latin` + `latin-ext`. Scale is fluid (`clamp()`), from 16 px body to
-`clamp(3rem, 8vw, 8rem)` for display. Radii stay at 2/4/6 px; separation is
-done with 1 px `stone` hairlines, never with shadows. Motion uses
-`cubic-bezier(0.22, 1, 0.36, 1)` at 150/300/600 ms, and every transition is
-disabled under `prefers-reduced-motion: reduce`.
+`clamp(2.75rem, 6vw, 5.75rem)` for display with Fraunces `opsz` capped at 72.
+Radii stay at 2/4/6 px; separation is done with 1 px `stone` hairlines, never
+with shadows. Motion uses `cubic-bezier(0.22, 1, 0.36, 1)` at 150/300/600 ms,
+and every transition is disabled under `prefers-reduced-motion: reduce`.
 
 ## Languages
 
@@ -136,9 +136,12 @@ UI is headless and every style here is ours.
 ## Structure
 
 ```
+brand/              logo/, favicon/, colors.md, fonts.md
 messages/           nl|en|de|fr|it|es.json
 docs/               i18n.md, i18n-glossary.md
+public/images/      static residential architecture photographs
 scripts/            check-i18n.ts, i18n-allow-same.json
+src/content/        company.ts (single source of truth for company facts)
 src/app/[locale]/   layout.tsx, page.tsx, styleguide/page.tsx
 src/app/            globals.css, icon.svg, favicon.ico, apple-icon.png
 src/components/     Header, MobileMenu, LanguageSwitcher, Footer, Button, TextLink,
