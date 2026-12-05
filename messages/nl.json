@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Direct naar de inhoud",
+    "languageLabel": "Taal",
+    "menu": "Menu",
+    "menuOpen": "Menu openen",
+    "menuClose": "Menu sluiten",
+    "ctaOffer": "Vraag een bod aan",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken koopt verhuurde woningen rechtstreeks van eigenaren",
+      "defaultDescription": "Huurbaken koopt verhuurde woningen en panden rechtstreeks van de eigenaar: geen makelaar, geen bezichtigingsrondes, een notariële verkoop in ongeveer zes weken."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Hoofdnavigatie",
+    "howItWorks": "Hoe het werkt",
+    "whyHuurbaken": "Waarom Huurbaken",
+    "faq": "Veelgestelde vragen",
+    "about": "Over ons"
+  },
+  "footer": {
+    "tagline": "Wij kopen verhuurde woningen en panden rechtstreeks van eigenaren. Gevestigd in Berlijn.",
+    "companyTitle": "Bedrijf",
+    "legalTitle": "Juridisch",
+    "contactTitle": "Contact",
+    "addressLabel": "Fictief adres (testgegevens)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlijn",
+    "phoneLabel": "Telefoon",
+    "emailLabel": "E-mail",
+    "privacy": "Privacy",
+    "impressum": "Colofon",
+    "disclaimer": "Fictief bedrijf — uitsluitend testgegevens",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Rechtstreeks van eigenaar · Berlijn",
+    "headline": "Wij kopen uw verhuurde woning rechtstreeks van u.",
+    "lead": "Geen makelaar, geen bezichtigingen, geen keten van kopers. Huurbaken neemt het pand over zoals het er staat, met de huurder erin, en verzorgt de notariële afwikkeling van het eerste bod tot de sleuteloverdracht.",
+    "secondaryCta": "Bekijk hoe het werkt",
+    "placeholderNote": "Fase 1: het fundament. De volledige website volgt in de volgende fases.",
+    "facts": {
+      "valuation": {
+        "label": "Waardering",
+        "value": "Indicatief bod binnen vijf werkdagen"
+      },
+      "closing": {
+        "label": "Verkoop",
+        "value": "Notariële overdracht in ongeveer zes weken"
+      },
+      "cost": {
+        "label": "Kosten",
+        "value": "Geen courtage voor de verkoper"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Stylegids",
+    "intro": "Kleur, typografie, knoppen en logo zoals ze op deze site worden gebruikt. Elke contrastwaarde is berekend uit de aangeleverde kleurwaarden.",
+    "palette": {
+      "title": "Kleurenpalet",
+      "roleInk": "Lopende tekst, koppen en donkere secties",
+      "roleInk2": "Tussenkoppen en ondersteunende tekst",
+      "rolePaper": "Achtergrond van de pagina",
+      "rolePaper2": "Afwisselende banden en rustige vlakken",
+      "roleStone": "Haarlijnen en scheidingslijnen",
+      "roleMuted": "Bijschriften en metadata",
+      "roleAmber": "Call-to-actions, accenten, het verlichte raam",
+      "roleAmberDeep": "Alleen voor niet-tekst: randen en indicatoren",
+      "roleBrick": "Fouten en kritieke meldingen, randen en iconen",
+      "contrastOnPaper": "Op papier",
+      "contrastOnInk": "Op ink",
+      "passAA": "AA",
+      "failAA": "Onder AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Typografische schaal",
+      "description": "Fraunces voor koppen, Instrument Sans voor lopende tekst en interface. De groottes schalen vloeiend tussen 375 en 1920 pixels.",
+      "sampleDisplay": "Verhuurde woning",
+      "sampleTitle": "Een huis dat al verhuurd is",
+      "sampleHeading": "Zonder makelaar",
+      "sampleLead": "Een introductieregel, iets groter gezet, voor de zin die de redenering draagt.",
+      "sampleBody": "Lopende tekst op 16 pixels: de maat waarop deze site vooral wordt gelezen, op papier, met een royale regelafstand.",
+      "sampleSmall": "Kleine letter: bijschriften, labels, juridische noten."
+    },
+    "buttons": {
+      "title": "Knoppen",
+      "description": "Drie varianten, één gevulde kleur. Amber draagt de actie; omlijnd en ghost blijven op papier.",
+      "primary": "Primair",
+      "secondary": "Secundair",
+      "ghost": "Ghost",
+      "disabled": "Uitgeschakeld",
+      "statesNote": "Hover keert de primaire knop om naar ink en maakt de omlijning ink; toetsenbordfocus tekent een amberkleurige ring met ink-offset. Bij minder beweging verdwijnen alle overgangen."
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Het lichte logo op papier, het donkere op ink, en het beeldmerk los voor kleine ruimtes.",
+      "onPaper": "Op papier",
+      "onInk": "Op ink",
+      "symbolOnly": "Alleen beeldmerk"
+    }
+  }
+}

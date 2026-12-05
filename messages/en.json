@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Skip to content",
+    "languageLabel": "Language",
+    "menu": "Menu",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "ctaOffer": "Request an offer",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken buys rented homes directly from their owners",
+      "defaultDescription": "Huurbaken buys rented apartments and buildings directly from their owners: no broker, no viewing tours, a notarised sale in around six weeks."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Primary",
+    "howItWorks": "How it works",
+    "whyHuurbaken": "Why Huurbaken",
+    "faq": "FAQ",
+    "about": "About us"
+  },
+  "footer": {
+    "tagline": "We buy rented homes and buildings directly from their owners. Based in Berlin.",
+    "companyTitle": "Company",
+    "legalTitle": "Legal",
+    "contactTitle": "Contact",
+    "addressLabel": "Fictional address (test data)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlin",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "privacy": "Privacy",
+    "impressum": "Legal notice",
+    "disclaimer": "Fictional company — test data only",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Direct from the owner · Berlin",
+    "headline": "We buy your rented home directly from you.",
+    "lead": "No broker, no viewing tours, no chain of buyers. Huurbaken takes over the property as it stands, with the tenancy in place, and handles the notarisation from the first offer to the handover of the keys.",
+    "secondaryCta": "See how it works",
+    "placeholderNote": "Phase 1: the foundation. The full site follows in the next phases.",
+    "facts": {
+      "valuation": {
+        "label": "Valuation",
+        "value": "Indicative offer within five working days"
+      },
+      "closing": {
+        "label": "Sale",
+        "value": "Notarised transfer in around six weeks"
+      },
+      "cost": {
+        "label": "Costs",
+        "value": "No broker commission for the seller"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Styleguide",
+    "intro": "Colour, type, buttons and logo as they are used on this site. Every ratio is calculated from the shipped colour values.",
+    "palette": {
+      "title": "Palette",
+      "roleInk": "Body text, headings and dark sections",
+      "roleInk2": "Secondary headings and supporting copy",
+      "rolePaper": "Page background",
+      "rolePaper2": "Alternating bands and quiet surfaces",
+      "roleStone": "Hairline borders and dividers",
+      "roleMuted": "Captions and metadata",
+      "roleAmber": "Calls to action, highlights, lit window",
+      "roleAmberDeep": "Non-text only: borders and indicators",
+      "roleBrick": "Errors and critical notices, borders and icons",
+      "contrastOnPaper": "On paper",
+      "contrastOnInk": "On ink",
+      "passAA": "AA",
+      "failAA": "Below AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Type scale",
+      "description": "Fraunces for headings, Instrument Sans for body and interface. Sizes are fluid between 375px and 1920px.",
+      "sampleDisplay": "Rented home",
+      "sampleTitle": "A house that is already let",
+      "sampleHeading": "Without a broker",
+      "sampleLead": "A lead paragraph, set a little larger, for the sentence that carries the argument.",
+      "sampleBody": "Body copy at 16 pixels: the size at which most of this site is read, on paper, with generous leading.",
+      "sampleSmall": "Small print: captions, labels, legal notes."
+    },
+    "buttons": {
+      "title": "Buttons",
+      "description": "Three variants, one filled colour. Amber carries the action; outline and ghost stay on paper.",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "ghost": "Ghost",
+      "disabled": "Disabled",
+      "statesNote": "Hover inverts the primary button to ink and turns the outline ink; keyboard focus draws an amber ring with an ink offset. Reduced-motion preferences remove every transition."
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "The light logo on paper, the dark logo on ink, and the symbol on its own for small spaces.",
+      "onPaper": "On paper",
+      "onInk": "On ink",
+      "symbolOnly": "Symbol only"
+    }
+  }
+}

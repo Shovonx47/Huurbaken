@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Ir al contenido",
+    "languageLabel": "Idioma",
+    "menu": "Menú",
+    "menuOpen": "Abrir el menú",
+    "menuClose": "Cerrar el menú",
+    "ctaOffer": "Solicite una oferta",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken compra viviendas alquiladas directamente a sus propietarios",
+      "defaultDescription": "Huurbaken compra viviendas y edificios alquilados directamente a sus propietarios: sin agencia, sin visitas y una venta notarial en unas seis semanas."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Navegación principal",
+    "howItWorks": "Cómo funciona",
+    "whyHuurbaken": "Por qué Huurbaken",
+    "faq": "Preguntas frecuentes",
+    "about": "Sobre nosotros"
+  },
+  "footer": {
+    "tagline": "Compramos viviendas y edificios alquilados directamente a sus propietarios. Con sede en Berlín.",
+    "companyTitle": "Empresa",
+    "legalTitle": "Información legal",
+    "contactTitle": "Contacto",
+    "addressLabel": "Dirección ficticia (datos de prueba)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlín",
+    "phoneLabel": "Teléfono",
+    "emailLabel": "Correo electrónico",
+    "privacy": "Privacidad",
+    "impressum": "Aviso legal",
+    "disclaimer": "Empresa ficticia — solo datos de prueba",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Directamente del propietario · Berlín",
+    "headline": "Compramos su vivienda alquilada directamente a usted.",
+    "lead": "Sin agencia, sin visitas y sin cadena de compradores. Huurbaken asume el inmueble tal y como está, con el contrato de alquiler vigente, y se encarga de la formalización notarial desde la primera oferta hasta la entrega de llaves.",
+    "secondaryCta": "Vea cómo funciona",
+    "placeholderNote": "Fase 1: los cimientos. El sitio completo llegará en las próximas fases.",
+    "facts": {
+      "valuation": {
+        "label": "Valoración",
+        "value": "Oferta indicativa en cinco días laborables"
+      },
+      "closing": {
+        "label": "Venta",
+        "value": "Transmisión notarial en unas seis semanas"
+      },
+      "cost": {
+        "label": "Costes",
+        "value": "Sin comisión de agencia para el vendedor"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Guía de estilo",
+    "intro": "Color, tipografía, botones y logotipo tal y como se usan en este sitio. Cada ratio se calcula a partir de los valores de color entregados.",
+    "palette": {
+      "title": "Paleta",
+      "roleInk": "Texto corrido, titulares y secciones oscuras",
+      "roleInk2": "Subtítulos y textos de apoyo",
+      "rolePaper": "Fondo de la página",
+      "rolePaper2": "Bandas alternas y superficies serenas",
+      "roleStone": "Filetes y separadores",
+      "roleMuted": "Pies de foto y metadatos",
+      "roleAmber": "Llamadas a la acción, acentos, la ventana iluminada",
+      "roleAmberDeep": "Solo para elementos no textuales: bordes e indicadores",
+      "roleBrick": "Errores y avisos críticos, bordes e iconos",
+      "contrastOnPaper": "Sobre papel",
+      "contrastOnInk": "Sobre ink",
+      "passAA": "AA",
+      "failAA": "Por debajo de AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Escala tipográfica",
+      "description": "Fraunces para los titulares, Instrument Sans para el texto y la interfaz. Los tamaños escalan de forma fluida entre 375 y 1920 píxeles.",
+      "sampleDisplay": "Vivienda alquilada",
+      "sampleTitle": "Una casa ya alquilada",
+      "sampleHeading": "Sin agencia",
+      "sampleLead": "Un párrafo de entrada, algo más grande, para la frase que sostiene el argumento.",
+      "sampleBody": "Texto corrido a 16 píxeles: el tamaño en el que se lee la mayor parte de este sitio, sobre papel, con un interlineado generoso.",
+      "sampleSmall": "Letra pequeña: pies de foto, etiquetas, notas legales."
+    },
+    "buttons": {
+      "title": "Botones",
+      "description": "Tres variantes, un solo color pleno. El ámbar carga la acción; el contorno y el fantasma se quedan sobre papel.",
+      "primary": "Primario",
+      "secondary": "Secundario",
+      "ghost": "Fantasma",
+      "disabled": "Desactivado",
+      "statesNote": "Al pasar el cursor, el botón primario se invierte a ink y el contorno pasa a ink; el foco de teclado dibuja un anillo ámbar con un desfase ink. Con movimiento reducido desaparecen todas las transiciones."
+    },
+    "logo": {
+      "title": "Logotipo",
+      "description": "El logotipo claro sobre papel, el oscuro sobre ink y el símbolo solo para espacios pequeños.",
+      "onPaper": "Sobre papel",
+      "onInk": "Sobre ink",
+      "symbolOnly": "Solo símbolo"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Aller au contenu",
+    "languageLabel": "Langue",
+    "menu": "Menu",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "ctaOffer": "Demander une offre",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken achète des logements loués directement auprès des propriétaires",
+      "defaultDescription": "Huurbaken achète des logements et des immeubles loués directement auprès de leurs propriétaires : pas d'agence, pas de visites, une vente notariée en six semaines environ."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Navigation principale",
+    "howItWorks": "Notre méthode",
+    "whyHuurbaken": "Pourquoi Huurbaken",
+    "faq": "Questions fréquentes",
+    "about": "À propos"
+  },
+  "footer": {
+    "tagline": "Nous achetons des logements et des immeubles loués directement auprès de leurs propriétaires. Établis à Berlin.",
+    "companyTitle": "Entreprise",
+    "legalTitle": "Informations légales",
+    "contactTitle": "Contact",
+    "addressLabel": "Adresse fictive (données de test)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlin",
+    "phoneLabel": "Téléphone",
+    "emailLabel": "E-mail",
+    "privacy": "Confidentialité",
+    "impressum": "Mentions légales",
+    "disclaimer": "Entreprise fictive — données de test uniquement",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Directement du propriétaire · Berlin",
+    "headline": "Nous achetons votre bien loué directement auprès de vous.",
+    "lead": "Pas d'agence, pas de visites, pas de chaîne d'acheteurs. Huurbaken reprend le bien en l'état, bail en cours, et prend en charge la procédure notariée de la première offre jusqu'à la remise des clés.",
+    "secondaryCta": "Découvrir notre méthode",
+    "placeholderNote": "Phase 1 : les fondations. Le site complet arrive dans les prochaines phases.",
+    "facts": {
+      "valuation": {
+        "label": "Estimation",
+        "value": "Offre indicative sous cinq jours ouvrés"
+      },
+      "closing": {
+        "label": "Vente",
+        "value": "Transfert notarié en six semaines environ"
+      },
+      "cost": {
+        "label": "Frais",
+        "value": "Aucune commission d'agence pour le vendeur"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Charte graphique",
+    "intro": "Couleurs, typographie, boutons et logo tels qu'ils sont utilisés sur ce site. Chaque ratio est calculé à partir des valeurs de couleur livrées.",
+    "palette": {
+      "title": "Palette",
+      "roleInk": "Texte courant, titres et sections sombres",
+      "roleInk2": "Sous-titres et textes d'accompagnement",
+      "rolePaper": "Fond de page",
+      "rolePaper2": "Bandes alternées et surfaces calmes",
+      "roleStone": "Filets et séparateurs",
+      "roleMuted": "Légendes et métadonnées",
+      "roleAmber": "Appels à l'action, accents, la fenêtre éclairée",
+      "roleAmberDeep": "Réservé au non-texte : bordures et indicateurs",
+      "roleBrick": "Erreurs et avis critiques, bordures et icônes",
+      "contrastOnPaper": "Sur papier",
+      "contrastOnInk": "Sur ink",
+      "passAA": "AA",
+      "failAA": "Sous AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Échelle typographique",
+      "description": "Fraunces pour les titres, Instrument Sans pour le texte et l'interface. Les tailles évoluent de façon fluide entre 375 et 1920 pixels.",
+      "sampleDisplay": "Immeuble loué",
+      "sampleTitle": "Une maison déjà louée",
+      "sampleHeading": "Sans agence",
+      "sampleLead": "Un paragraphe d'introduction, légèrement plus grand, pour la phrase qui porte l'argument.",
+      "sampleBody": "Texte courant à 16 pixels : la taille à laquelle ce site se lit le plus souvent, sur papier, avec une interligne généreuse.",
+      "sampleSmall": "Petits caractères : légendes, libellés, mentions légales."
+    },
+    "buttons": {
+      "title": "Boutons",
+      "description": "Trois variantes, une seule couleur pleine. L'ambre porte l'action ; le contour et le fantôme restent sur papier.",
+      "primary": "Principal",
+      "secondary": "Secondaire",
+      "ghost": "Fantôme",
+      "disabled": "Désactivé",
+      "statesNote": "Au survol, le bouton principal s'inverse en ink et le contour devient ink ; le focus clavier dessine un anneau ambre avec un décalage ink. En mouvement réduit, toutes les transitions disparaissent."
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Le logotype clair sur papier, le sombre sur ink, et le symbole seul pour les petits espaces.",
+      "onPaper": "Sur papier",
+      "onInk": "Sur ink",
+      "symbolOnly": "Symbole seul"
+    }
+  }
+}

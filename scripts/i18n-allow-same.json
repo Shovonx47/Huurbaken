@@ -1,0 +1,19 @@
+[
+  "common.brand",
+  "common.menu",
+  "common.meta.titleTemplate",
+  "footer.addressLine1",
+  "footer.addressLine2",
+  "footer.addressLine3",
+  "footer.contactTitle",
+  "footer.copyright",
+  "footer.emailLabel",
+  "footer.privacy",
+  "styleguide.title",
+  "styleguide.palette.title",
+  "styleguide.palette.passAA",
+  "styleguide.palette.ratio",
+  "styleguide.buttons.title",
+  "styleguide.buttons.ghost",
+  "styleguide.logo.title"
+]

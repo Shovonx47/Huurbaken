@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Vai al contenuto",
+    "languageLabel": "Lingua",
+    "menu": "Menu",
+    "menuOpen": "Apri il menu",
+    "menuClose": "Chiudi il menu",
+    "ctaOffer": "Richieda un'offerta",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken acquista immobili affittati direttamente dai proprietari",
+      "defaultDescription": "Huurbaken acquista appartamenti e immobili affittati direttamente dai proprietari: nessun agente, nessuna visita, una vendita notarile in circa sei settimane."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Navigazione principale",
+    "howItWorks": "Come funziona",
+    "whyHuurbaken": "Perché Huurbaken",
+    "faq": "Domande frequenti",
+    "about": "Chi siamo"
+  },
+  "footer": {
+    "tagline": "Acquistiamo abitazioni e immobili affittati direttamente dai proprietari. Con sede a Berlino.",
+    "companyTitle": "Azienda",
+    "legalTitle": "Informazioni legali",
+    "contactTitle": "Contatti",
+    "addressLabel": "Indirizzo fittizio (dati di prova)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlino",
+    "phoneLabel": "Telefono",
+    "emailLabel": "Email",
+    "privacy": "Privacy",
+    "impressum": "Note legali",
+    "disclaimer": "Azienda fittizia — solo dati di prova",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Direttamente dal proprietario · Berlino",
+    "headline": "Acquistiamo il Suo immobile affittato direttamente da Lei.",
+    "lead": "Nessun agente, nessuna visita, nessuna catena di acquirenti. Huurbaken rileva l'immobile così com'è, con il contratto di locazione in corso, e cura l'atto notarile dalla prima offerta alla consegna delle chiavi.",
+    "secondaryCta": "Scopra come funziona",
+    "placeholderNote": "Fase 1: le fondamenta. Il sito completo arriverà nelle prossime fasi.",
+    "facts": {
+      "valuation": {
+        "label": "Valutazione",
+        "value": "Offerta indicativa entro cinque giorni lavorativi"
+      },
+      "closing": {
+        "label": "Vendita",
+        "value": "Trasferimento notarile in circa sei settimane"
+      },
+      "cost": {
+        "label": "Costi",
+        "value": "Nessuna provvigione per il venditore"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Guida di stile",
+    "intro": "Colori, tipografia, pulsanti e logo come vengono usati su questo sito. Ogni rapporto di contrasto è calcolato dai valori di colore forniti.",
+    "palette": {
+      "title": "Palette",
+      "roleInk": "Testo corrente, titoli e sezioni scure",
+      "roleInk2": "Sottotitoli e testi di supporto",
+      "rolePaper": "Sfondo della pagina",
+      "rolePaper2": "Bande alternate e superfici tranquille",
+      "roleStone": "Filetti e separatori",
+      "roleMuted": "Didascalie e metadati",
+      "roleAmber": "Inviti all'azione, accenti, la finestra illuminata",
+      "roleAmberDeep": "Solo per elementi non testuali: bordi e indicatori",
+      "roleBrick": "Errori e avvisi critici, bordi e icone",
+      "contrastOnPaper": "Su carta",
+      "contrastOnInk": "Su ink",
+      "passAA": "AA",
+      "failAA": "Sotto AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Scala tipografica",
+      "description": "Fraunces per i titoli, Instrument Sans per il testo e l'interfaccia. Le dimensioni variano in modo fluido tra 375 e 1920 pixel.",
+      "sampleDisplay": "Casa affittata",
+      "sampleTitle": "Una casa già affittata",
+      "sampleHeading": "Senza agenzia",
+      "sampleLead": "Un paragrafo introduttivo, leggermente più grande, per la frase che regge l'argomento.",
+      "sampleBody": "Testo corrente a 16 pixel: la misura in cui questo sito viene letto soprattutto, su carta, con interlinea ampia.",
+      "sampleSmall": "Caratteri piccoli: didascalie, etichette, note legali."
+    },
+    "buttons": {
+      "title": "Pulsanti",
+      "description": "Tre varianti, un solo colore pieno. L'ambra porta l'azione; contorno e ghost restano su carta.",
+      "primary": "Primario",
+      "secondary": "Secondario",
+      "ghost": "Ghost",
+      "disabled": "Disattivato",
+      "statesNote": "Al passaggio del mouse il pulsante primario si inverte in ink e il contorno diventa ink; il focus da tastiera disegna un anello ambra con uno scarto ink. Con movimento ridotto ogni transizione scompare."
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Il logo chiaro su carta, quello scuro su ink e il simbolo da solo per gli spazi piccoli.",
+      "onPaper": "Su carta",
+      "onInk": "Su ink",
+      "symbolOnly": "Solo simbolo"
+    }
+  }
+}

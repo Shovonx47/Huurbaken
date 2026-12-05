@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Every colour is read from the shipped logo SVG fills
+ * (see README > Brand), so code and artwork cannot drift apart.
+ */
+@theme {
+  --color-ink: #10303a;
+  --color-ink-2: #1c4452;
+  --color-paper: #f5f1e8;
+  --color-paper-2: #ece6d8;
+  --color-stone: #cfc8b8;
+  --color-muted: #5b6b70;
+  --color-amber: #e9a23b;
+  --color-amber-deep: #b97a14;
+  --color-brick: #b5543a;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans:
+    var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
+
+  /* Fluid type scale: 16px body up to a display size of 8rem. */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.16em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-heading: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.01em;
+  --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.02em;
+  --text-display: clamp(3rem, 8vw, 8rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.035em;
+
+  /* Small radii; separation is done with hairlines, never with shadows. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --container-content: 80rem;
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    hyphens: auto;
+  }
+
+  p,
+  li,
+  dd,
+  dt {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Amber ring with an ink offset: the 2px ink band fills the outline offset,
+   * so the amber ring touches ink (6.44:1) and the ink band touches paper
+   * (12.37:1) — the indicator as a whole clears 3:1, which amber on paper
+   * alone (1.92:1) would not.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

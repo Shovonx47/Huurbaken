@@ -1,0 +1,107 @@
+{
+  "common": {
+    "brand": "Huurbaken",
+    "skipToContent": "Zum Inhalt springen",
+    "languageLabel": "Sprache",
+    "menu": "Menü",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "ctaOffer": "Angebot anfordern",
+    "meta": {
+      "titleTemplate": "%s — Huurbaken",
+      "defaultTitle": "Huurbaken kauft vermietete Wohnungen direkt von Eigentümern",
+      "defaultDescription": "Huurbaken kauft vermietete Wohnungen und Gebäude direkt von ihren Eigentümern: kein Makler, keine Besichtigungstermine, ein notarieller Verkauf in rund sechs Wochen."
+    }
+  },
+  "nav": {
+    "primaryLabel": "Hauptnavigation",
+    "howItWorks": "So funktioniert es",
+    "whyHuurbaken": "Warum Huurbaken",
+    "faq": "Häufige Fragen",
+    "about": "Über uns"
+  },
+  "footer": {
+    "tagline": "Wir kaufen vermietete Wohnungen und Gebäude direkt von ihren Eigentümern. Sitz in Berlin.",
+    "companyTitle": "Unternehmen",
+    "legalTitle": "Rechtliches",
+    "contactTitle": "Kontakt",
+    "addressLabel": "Fiktive Adresse (Testdaten)",
+    "addressLine1": "Huurbaken GmbH",
+    "addressLine2": "Beispielstraße 12",
+    "addressLine3": "10115 Berlin",
+    "phoneLabel": "Telefon",
+    "emailLabel": "E-Mail",
+    "privacy": "Datenschutz",
+    "impressum": "Impressum",
+    "disclaimer": "Fiktives Unternehmen — ausschließlich Testdaten",
+    "copyright": "© {year} Huurbaken"
+  },
+  "home": {
+    "eyebrow": "Direkt vom Eigentümer · Berlin",
+    "headline": "Wir kaufen Ihre vermietete Immobilie direkt von Ihnen.",
+    "lead": "Kein Makler, keine Besichtigungen, keine Käuferkette. Huurbaken übernimmt die Immobilie im bestehenden Zustand, samt Mietverhältnis, und begleitet die notarielle Abwicklung vom ersten Angebot bis zur Schlüsselübergabe.",
+    "secondaryCta": "So funktioniert es",
+    "placeholderNote": "Phase 1: das Fundament. Die vollständige Website folgt in den nächsten Phasen.",
+    "facts": {
+      "valuation": {
+        "label": "Bewertung",
+        "value": "Indikatives Angebot innerhalb von fünf Werktagen"
+      },
+      "closing": {
+        "label": "Verkauf",
+        "value": "Notarielle Übertragung in rund sechs Wochen"
+      },
+      "cost": {
+        "label": "Kosten",
+        "value": "Keine Maklerprovision für Verkäufer"
+      }
+    }
+  },
+  "styleguide": {
+    "title": "Styleguide",
+    "intro": "Farbe, Typografie, Buttons und Logo im Einsatz auf dieser Website. Jeder Kontrastwert ist aus den hinterlegten Farbwerten berechnet.",
+    "palette": {
+      "title": "Farbpalette",
+      "roleInk": "Fließtext, Überschriften und dunkle Abschnitte",
+      "roleInk2": "Zwischenüberschriften und begleitender Text",
+      "rolePaper": "Seitenhintergrund",
+      "rolePaper2": "Wechselnde Bänder und ruhige Flächen",
+      "roleStone": "Haarlinien und Trennlinien",
+      "roleMuted": "Bildunterschriften und Metadaten",
+      "roleAmber": "Handlungsaufrufe, Akzente, das beleuchtete Fenster",
+      "roleAmberDeep": "Nur für Nicht-Text: Ränder und Indikatoren",
+      "roleBrick": "Fehler und kritische Hinweise, Ränder und Symbole",
+      "contrastOnPaper": "Auf Papier",
+      "contrastOnInk": "Auf Ink",
+      "passAA": "AA",
+      "failAA": "Unter AA",
+      "ratio": "{ratio}:1"
+    },
+    "type": {
+      "title": "Typografische Skala",
+      "description": "Fraunces für Überschriften, Instrument Sans für Fließtext und Oberfläche. Die Größen skalieren fließend zwischen 375 und 1920 Pixeln.",
+      "sampleDisplay": "Mietshaus",
+      "sampleTitle": "Ein Haus, das bereits vermietet ist",
+      "sampleHeading": "Ohne Makler",
+      "sampleLead": "Ein Einleitungsabsatz, etwas größer gesetzt, für den Satz, der das Argument trägt.",
+      "sampleBody": "Fließtext mit 16 Pixeln: die Größe, in der diese Website überwiegend gelesen wird, auf Papier, mit großzügigem Zeilenabstand.",
+      "sampleSmall": "Kleingedrucktes: Bildunterschriften, Labels, rechtliche Hinweise."
+    },
+    "buttons": {
+      "title": "Buttons",
+      "description": "Drei Varianten, eine gefüllte Farbe. Amber trägt die Aktion; Outline und Ghost bleiben auf Papier.",
+      "primary": "Primär",
+      "secondary": "Sekundär",
+      "ghost": "Ghost",
+      "disabled": "Deaktiviert",
+      "statesNote": "Hover kehrt den primären Button zu Ink um und färbt die Kontur ink; Tastaturfokus zeichnet einen amberfarbenen Ring mit Ink-Versatz. Bei reduzierter Bewegung entfallen alle Übergänge."
+    },
+    "logo": {
+      "title": "Logo",
+      "description": "Das helle Logo auf Papier, das dunkle auf Ink und das Bildzeichen allein für kleine Flächen.",
+      "onPaper": "Auf Papier",
+      "onInk": "Auf Ink",
+      "symbolOnly": "Nur Bildzeichen"
+    }
+  }
+}
