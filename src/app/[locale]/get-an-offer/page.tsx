@@ -84,7 +84,9 @@ export default async function GetAnOfferPage({params}: PageProps) {
 
           <aside className="col-span-12 space-y-8 rounded-sm border border-stone bg-paper-2 p-7 lg:sticky lg:top-24 lg:col-span-5 lg:p-8">
             <div>
-              <Eyebrow>{t('sidebarEyebrow', {hours: COMPANY.offerHours})}</Eyebrow>
+              <Eyebrow tone="paper2">
+                {t('sidebarEyebrow', {hours: COMPANY.offerHours})}
+              </Eyebrow>
               <Heading as="h2" size="heading" className="mt-3">
                 {t('detailsTitle')}
               </Heading>
@@ -143,7 +145,7 @@ export default async function GetAnOfferPage({params}: PageProps) {
             />
 
             <div className="border-t border-stone pt-6">
-              <Eyebrow>{t('prepare.eyebrow')}</Eyebrow>
+              <Eyebrow tone="paper2">{t('prepare.eyebrow')}</Eyebrow>
               <h3 className="mt-2 font-display text-card font-normal text-ink">
                 {t('prepare.heading')}
               </h3>

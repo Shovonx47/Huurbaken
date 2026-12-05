@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "i18n:check": "tsx scripts/check-i18n.ts",
     "supabase:check": "tsx scripts/check-supabase.ts",

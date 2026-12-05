@@ -46,7 +46,7 @@ export function LitWindowProgress({steps, currentStep, ariaLabel}: LitWindowProg
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-eyebrow text-muted">{step.number}</span>
+                <span className="font-mono text-eyebrow text-ink-2">{step.number}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
