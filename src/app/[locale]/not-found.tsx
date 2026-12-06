@@ -31,9 +31,11 @@ export default async function LocaleNotFound() {
             {t('title')}
           </Heading>
           <p className="mt-5 text-lead text-ink-2">{t('body')}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <ButtonLink href={ROUTES.home}>{t('home')}</ButtonLink>
-            <ButtonLink href={ROUTES.getAnOffer} variant="secondary">
+          <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <ButtonLink href={ROUTES.home} className="w-full justify-center sm:w-auto">
+              {t('home')}
+            </ButtonLink>
+            <ButtonLink href={ROUTES.getAnOffer} variant="secondary" className="w-full justify-center sm:w-auto">
               {tCommon('ctaOffer')}
             </ButtonLink>
           </div>

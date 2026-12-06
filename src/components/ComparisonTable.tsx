@@ -43,17 +43,17 @@ export function ComparisonTable({caption, headers, rows, className}: ComparisonT
           <tr key={row.aspect} className="block border-b border-stone py-6 md:table-row md:py-0">
             <th
               scope="row"
-              className="block pb-3 font-display text-heading font-normal text-ink md:table-cell md:w-1/4 md:py-5 md:pr-6 md:align-top md:font-sans md:text-body md:font-medium"
+              className="block pb-3 font-display text-heading font-normal break-words hyphens-auto text-ink md:table-cell md:w-1/4 md:py-5 md:pr-6 md:align-top md:font-sans md:text-body md:font-medium"
             >
               {row.aspect}
             </th>
-            <td className="block pb-4 text-small text-ink-2 md:table-cell md:w-[37.5%] md:py-5 md:pr-6 md:align-top md:text-body">
+            <td className="block pb-4 text-small break-words text-ink-2 md:table-cell md:w-[37.5%] md:py-5 md:pr-6 md:align-top md:text-body">
               <span aria-hidden className="mb-1 block text-eyebrow text-ink-2 uppercase md:hidden">
                 {headers.market}
               </span>
               {row.market}
             </td>
-            <td className="block text-small font-medium text-ink md:table-cell md:w-[37.5%] md:py-5 md:align-top md:text-body">
+            <td className="block text-small font-medium break-words text-ink md:table-cell md:w-[37.5%] md:py-5 md:align-top md:text-body">
               <span aria-hidden className="mb-1 block text-eyebrow text-ink-2 uppercase md:hidden">
                 {headers.huurbaken}
               </span>

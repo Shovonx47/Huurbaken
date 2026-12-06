@@ -36,11 +36,11 @@ export default function LocaleError({error, reset}: ErrorPageProps) {
           {t('title')}
         </h1>
         <p className="mt-5 text-lead text-ink-2">{t('body', {phone: COMPANY.phone})}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button type="button" onClick={reset}>
+        <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <Button type="button" onClick={reset} className="w-full justify-center sm:w-auto">
             {t('retry')}
           </Button>
-          <ButtonLink href={ROUTES.home} variant="secondary">
+          <ButtonLink href={ROUTES.home} variant="secondary" className="w-full justify-center sm:w-auto">
             {t('home')}
           </ButtonLink>
         </div>

@@ -114,6 +114,7 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
   const [errorSummary, setErrorSummary] = useState<ErrorSummaryItem[]>([]);
   const [liveMessage, setLiveMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileSize, setTurnstileSize] = useState<'flexible' | 'compact'>('flexible');
 
   const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -207,6 +208,15 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
         return null;
       });
   }, [reset]);
+
+  // Keep the Turnstile widget inside the form on the narrowest phones.
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 371px)');
+    const update = () => setTurnstileSize(query.matches ? 'compact' : 'flexible');
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   // Persist non-consent draft values across reloads and locale switches until submitted.
   useEffect(() => {
@@ -500,7 +510,7 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
   const siteKey = clientEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
   return (
-    <div className="rounded-sm border border-stone bg-paper-2/40 p-6 sm:p-8">
+    <div className="rounded-sm border border-stone bg-paper-2/40 p-5 sm:p-8">
       <LitWindowProgress
         steps={stepsMeta}
         currentStep={step}
@@ -962,11 +972,13 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
                   className="pt-1"
                 >
                   <Turnstile
+                    key={turnstileSize}
                     ref={turnstileRef}
                     siteKey={siteKey}
                     options={{
                       language: TURNSTILE_LOCALE_MAP[locale],
                       theme: 'light',
+                      size: turnstileSize,
                     }}
                     onSuccess={(token) => {
                       setTurnstileToken(token);
@@ -990,7 +1002,7 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
               variant="secondary"
               onClick={handleBackStep}
               disabled={isSubmitting}
-              className="min-h-[44px]"
+              className="min-h-[44px] w-full sm:w-auto"
             >
               {t('actions.back')}
             </Button>
@@ -999,11 +1011,11 @@ export function LeadForm({initialConfigured}: LeadFormProps) {
           )}
 
           {step < 2 ? (
-            <Button type="button" onClick={handleNextStep} className="min-h-[44px]">
+            <Button type="button" onClick={handleNextStep} className="min-h-[44px] w-full sm:w-auto">
               {t('actions.next')}
             </Button>
           ) : (
-            <Button type="submit" disabled={isSubmitting} className="min-h-[44px]">
+            <Button type="submit" disabled={isSubmitting} className="min-h-[44px] w-full sm:w-auto">
               {isSubmitting ? t('actions.submitting') : t('actions.submit')}
             </Button>
           )}

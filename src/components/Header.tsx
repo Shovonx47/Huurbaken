@@ -36,12 +36,12 @@ export function Header() {
         isScrolled ? 'border-stone' : 'border-transparent',
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-20">
+      <Container className="flex h-16 items-center justify-between gap-3 sm:gap-4 lg:h-20">
         <Link href={ROUTES.home} className="shrink-0">
           <Logo label={t('brand', {name: COMPANY.name})} className="h-7 w-auto lg:h-8" />
         </Link>
 
-        <nav aria-label={tNav('primaryLabel')} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={tNav('primaryLabel')} className="hidden items-center gap-5 xl:flex xl:gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
 
@@ -65,17 +65,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <LanguageSwitcher className="hidden lg:inline-flex" />
+          <LanguageSwitcher className="hidden xl:inline-flex" />
           <ButtonLink
             href={ROUTES.getAnOffer}
             size="sm"
-            className="hidden sm:inline-flex"
+            className="hidden min-h-11 sm:inline-flex"
             aria-label={t('ctaOffer')}
             aria-current={pathname === ROUTES.getAnOffer ? 'page' : undefined}
           >
             {t('ctaOffer')}
           </ButtonLink>
-          <MobileMenu className="lg:hidden" />
+          <MobileMenu className="xl:hidden" />
         </div>
       </Container>
     </header>

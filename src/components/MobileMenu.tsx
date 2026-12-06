@@ -48,7 +48,11 @@ export function MobileMenu({className}: MobileMenuProps) {
   return (
     <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
       <Dialog.Trigger
-        className={cn(buttonVariants({variant: 'ghost', size: 'sm'}), 'px-2', className)}
+        className={cn(
+          buttonVariants({variant: 'ghost', size: 'sm'}),
+          'min-h-11 min-w-11 justify-center px-2',
+          className,
+        )}
         aria-label={t('menuOpen')}
       >
         <MenuIcon aria-hidden className="size-5" />
@@ -56,21 +60,24 @@ export function MobileMenu({className}: MobileMenuProps) {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-paper transition-opacity duration-300 ease-brand data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Viewport className="fixed inset-0 z-50">
-          <Dialog.Popup className="fixed inset-0 h-dvh w-full overflow-y-auto bg-paper text-ink transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [clip-path:circle(150%_at_calc(100%_-_2.25rem)_2rem)] data-ending-style:opacity-90 data-ending-style:[clip-path:circle(0px_at_calc(100%_-_2.25rem)_2rem)] data-starting-style:opacity-90 data-starting-style:[clip-path:circle(0px_at_calc(100%_-_2.25rem)_2rem)]">
-            <Container className="flex min-h-full flex-col py-4">
+          <Dialog.Popup className="fixed inset-0 h-dvh w-full overflow-y-auto overscroll-contain bg-paper text-ink transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [clip-path:circle(150%_at_calc(100%_-_2.25rem)_2rem)] data-ending-style:opacity-90 data-ending-style:[clip-path:circle(0px_at_calc(100%_-_2.25rem)_2rem)] data-starting-style:opacity-90 data-starting-style:[clip-path:circle(0px_at_calc(100%_-_2.25rem)_2rem)]">
+            <Container className="flex min-h-full flex-col py-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
               <Dialog.Title className="sr-only">{t('menu')}</Dialog.Title>
 
               <div className="flex h-12 items-center justify-between">
                 <Logo label={t('brand', {name: COMPANY.name})} className="h-7 w-auto" />
                 <Dialog.Close
-                  className={cn(buttonVariants({variant: 'ghost', size: 'sm'}), 'px-2')}
+                  className={cn(
+                    buttonVariants({variant: 'ghost', size: 'sm'}),
+                    'min-h-11 min-w-11 justify-center px-2',
+                  )}
                   aria-label={t('menuClose')}
                 >
                   <X aria-hidden className="size-5" />
                 </Dialog.Close>
               </div>
 
-              <nav aria-label={tNav('primaryLabel')} className="mt-8 border-t border-stone">
+              <nav aria-label={tNav('primaryLabel')} className="mt-6 border-t border-stone sm:mt-8">
                 <ul>
                   {NAV_ITEMS.map((item, idx) => {
                     const isActive = pathname === item.href;

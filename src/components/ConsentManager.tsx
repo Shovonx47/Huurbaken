@@ -85,7 +85,7 @@ export function ConsentManager() {
       {bannerOpen ? (
         <aside
           aria-label={t('title')}
-          className="fixed right-4 bottom-4 left-4 z-50 mx-auto max-w-2xl rounded-sm border border-stone bg-paper-2 p-5 text-ink shadow-sm sm:right-6 sm:bottom-6 sm:left-auto"
+          className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] max-w-2xl overflow-y-auto overscroll-contain rounded-sm border border-stone bg-paper-2 p-4 text-ink shadow-sm sm:right-6 sm:bottom-6 sm:left-auto sm:p-5"
         >
           <p className="font-display text-heading font-normal text-ink">{t('title')}</p>
           <p className="mt-2 text-small text-ink-2">{t('body')}</p>

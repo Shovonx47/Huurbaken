@@ -59,13 +59,13 @@ export function DetailedProcess({
   );
 
   return (
-    <div ref={containerRef} className="mt-5 grid grid-cols-12 items-start gap-y-12 lg:gap-x-12">
-      <div className="col-span-12 space-y-8 lg:sticky lg:top-28 lg:col-span-5">
+    <div ref={containerRef} className="mt-5 grid grid-cols-12 items-start gap-y-10 lg:gap-x-10 xl:gap-x-12">
+      <div className="col-span-12 min-w-0 space-y-8 lg:sticky lg:top-28 lg:col-span-5">
         <div>{introSlot}</div>
         <ProcessScene stepsCount={steps.length} activeStep={activeIndex} alt={sceneAlt} />
       </div>
 
-      <div className="col-span-12 lg:col-span-7">
+      <div className="col-span-12 min-w-0 lg:col-span-7">
         {stepsHeaderSlot}
         <ol className="mt-8 divide-y divide-stone border-y border-stone">
           {steps.map((step, index) => {

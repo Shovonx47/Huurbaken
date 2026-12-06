@@ -193,7 +193,7 @@ export default async function HomePage({params}: HomePageProps) {
       {/* 1. Hero with 3-fact bar */}
       <Section pad="lg" className="overflow-x-clip">
         <Container>
-          <div className="grid grid-cols-12 items-start gap-y-10 lg:items-center lg:gap-x-10">
+          <div className="grid grid-cols-12 items-start gap-y-10 lg:items-center lg:gap-x-10 xl:gap-x-12">
             <div className="col-span-12 lg:col-span-5">
               <Eyebrow>{t('eyebrow')}</Eyebrow>
               <Heading as="h1" size="display" className="mt-5 max-w-[17ch]">
@@ -203,23 +203,23 @@ export default async function HomePage({params}: HomePageProps) {
                 {t('lead', {name: COMPANY.name, hours: COMPANY.offerHours})}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <ButtonLink href={ROUTES.getAnOffer} size="lg">
+                <ButtonLink href={ROUTES.getAnOffer} size="lg" className="w-full justify-center sm:w-auto">
                   {tCommon('ctaOffer')}
                 </ButtonLink>
-                <ButtonLink href={ROUTES.howItWorks} variant="secondary" size="lg">
+                <ButtonLink href={ROUTES.howItWorks} variant="secondary" size="lg" className="w-full justify-center sm:w-auto">
                   {t('secondaryCta')}
                 </ButtonLink>
               </div>
             </div>
 
             <div className="col-span-12 lg:col-span-7">
-              <div className="h-[56svh] min-h-[340px] lg:h-[min(72svh,620px)] lg:w-[calc(100%+max(0px,(100vw-80rem)/2)+var(--spacing-gutter))]">
+              <div className="h-[46svh] min-h-[260px] sm:h-[52svh] lg:h-[min(72svh,620px)] lg:w-[calc(100%+max(0px,(100vw-80rem)/2)+var(--spacing-gutter))]">
                 <HeroScene alt={tMotion('posters.heroAlt')} />
               </div>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-stone pt-8 sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-stone pt-8 sm:grid-cols-3 sm:gap-8">
             <div>
               <p className="text-eyebrow tracking-wide text-muted uppercase">
                 {t('facts.valuation.label')}

@@ -31,7 +31,7 @@ export function Breadcrumbs({
         <li aria-hidden>
           <ChevronRight className="size-3.5 text-stone" />
         </li>
-        <li aria-current="page" className="text-ink-2">
+        <li aria-current="page" className="min-w-0 break-words text-ink-2">
           {currentLabel}
         </li>
       </ol>

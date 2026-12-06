@@ -25,8 +25,8 @@ export function LitWindowProgress({steps, currentStep, ariaLabel}: LitWindowProg
   const {reducedMotion} = useMotion();
 
   return (
-    <nav aria-label={ariaLabel} className="mb-8">
-      <ol className="grid grid-cols-3 gap-3 sm:gap-4">
+    <nav aria-label={ariaLabel} className="mb-6 sm:mb-8">
+      <ol className="grid grid-cols-3 gap-2 sm:gap-4">
         {steps.map((step, index) => {
           const isActive = index === currentStep;
           const isCompleted = index < currentStep;
@@ -37,7 +37,7 @@ export function LitWindowProgress({steps, currentStep, ariaLabel}: LitWindowProg
               key={step.number}
               aria-current={isActive ? 'step' : undefined}
               className={cn(
-                'relative rounded-sm border p-3 transition-colors duration-300 ease-brand',
+                'relative rounded-sm border p-2.5 transition-colors duration-300 ease-brand sm:p-3',
                 isActive
                   ? 'border-ink bg-paper-2'
                   : isCompleted
@@ -46,11 +46,11 @@ export function LitWindowProgress({steps, currentStep, ariaLabel}: LitWindowProg
               )}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-eyebrow text-ink-2">{step.number}</span>
+                <span className="font-mono text-[0.6875rem] text-ink-2 sm:text-eyebrow">{step.number}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'relative inline-block h-4 w-3 overflow-hidden rounded-[1px] border',
+                    'relative inline-block h-3.5 w-3 overflow-hidden rounded-[1px] border sm:h-4',
                     lit ? 'border-amber-deep bg-ink' : 'border-stone bg-paper',
                   )}
                 >
@@ -72,7 +72,7 @@ export function LitWindowProgress({steps, currentStep, ariaLabel}: LitWindowProg
               </div>
               <p
                 className={cn(
-                  'mt-2 text-small font-medium',
+                  'mt-2 text-[0.8125rem] leading-snug font-medium hyphens-auto sm:text-small',
                   isActive ? 'text-ink' : 'text-ink-2',
                 )}
               >

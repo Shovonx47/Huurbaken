@@ -82,12 +82,12 @@ export default async function GetAnOfferPage({params}: PageProps) {
           <p className="mt-3 text-body text-ink-2">{t('lead2')}</p>
         </div>
 
-        <div className="mt-10 grid grid-cols-12 items-start gap-y-12 lg:gap-x-12">
-          <div className="col-span-12 lg:col-span-7">
+        <div className="mt-10 grid grid-cols-12 items-start gap-y-10 lg:gap-x-10 xl:gap-x-12">
+          <div className="col-span-12 min-w-0 lg:col-span-7">
             <LeadForm initialConfigured={envCheck.ok} />
           </div>
 
-          <aside className="col-span-12 space-y-8 rounded-sm border border-stone bg-paper-2 p-7 lg:sticky lg:top-24 lg:col-span-5 lg:p-8">
+          <aside className="col-span-12 min-w-0 space-y-8 rounded-sm border border-stone bg-paper-2 p-6 sm:p-7 lg:sticky lg:top-24 lg:col-span-5 lg:p-8">
             <div>
               <Eyebrow tone="paper2">
                 {t('sidebarEyebrow', {hours: COMPANY.offerHours})}

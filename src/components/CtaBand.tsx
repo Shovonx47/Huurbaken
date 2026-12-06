@@ -61,7 +61,7 @@ export function CtaBand({
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-6">
-          <ButtonLink href={ROUTES.getAnOffer} size="lg">
+          <ButtonLink href={ROUTES.getAnOffer} size="lg" className="w-full justify-center sm:w-auto">
             {ctaLabel}
           </ButtonLink>
           <div className="space-y-0.5">

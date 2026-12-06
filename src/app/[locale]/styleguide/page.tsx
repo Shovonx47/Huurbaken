@@ -282,7 +282,7 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
                 <p className="font-mono text-[0.6875rem] tracking-wide text-ink-2 uppercase lg:col-span-2">
                   {row.token}
                 </p>
-                <p className={cn('text-ink lg:col-span-10', row.className)}>
+                <p className={cn('min-w-0 break-words text-ink lg:col-span-10', row.className)}>
                   {t(`type.${row.sample}`)}
                 </p>
               </div>
@@ -325,7 +325,7 @@ export default async function StyleguidePage({params}: StyleguidePageProps) {
             {t('logo.title')}
           </Heading>
           <p className="mt-3 max-w-[60ch] text-body text-ink-2">{t('logo.description')}</p>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
             <div className="rounded-sm border border-stone bg-paper p-8">
               <p className="text-eyebrow text-muted uppercase">{t('logo.onPaper')}</p>
               <div className="mt-6">

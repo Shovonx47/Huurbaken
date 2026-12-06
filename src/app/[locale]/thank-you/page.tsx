@@ -85,7 +85,7 @@ export default async function ThankYouPage({params, searchParams}: PageProps) {
           currentPath={ROUTES.thankYou}
         />
 
-        <div className="mt-6 grid grid-cols-12 items-start gap-y-10 lg:gap-x-12">
+        <div className="mt-6 grid grid-cols-12 items-start gap-y-10 lg:gap-x-10 xl:gap-x-12">
           <div className="col-span-12 lg:col-span-8">
             <Eyebrow>{t('eyebrow')}</Eyebrow>
             <Heading as="h1" size="title" className="mt-4 max-w-[18ch]">
@@ -133,7 +133,7 @@ export default async function ThankYouPage({params, searchParams}: PageProps) {
               </ol>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-stone pt-8">
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-stone pt-8">
               <ButtonLink href={ROUTES.home} variant="secondary" className="min-h-[44px]">
                 {t('backHome')}
               </ButtonLink>
@@ -174,7 +174,7 @@ export default async function ThankYouPage({params, searchParams}: PageProps) {
             </div>
           </div>
 
-          <aside className="col-span-12 lg:col-span-4">
+          <aside className="col-span-12 mx-auto w-full max-w-md lg:col-span-4 lg:mx-0">
             <ThankYouWindow />
           </aside>
         </div>

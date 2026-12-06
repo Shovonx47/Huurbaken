@@ -23,9 +23,9 @@ export async function Footer() {
 
   return (
     <footer className="bg-ink text-paper">
-      <Container className="py-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+      <Container className="pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] lg:pt-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Logo variant="dark" label={tCommon('brand', { name: COMPANY.name })} />
             <p className="mt-6 max-w-xs text-small text-stone">{t('tagline')}</p>
           </div>
@@ -59,7 +59,7 @@ export async function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-4">
             <h2 className="text-eyebrow text-stone uppercase">{t('addressTitle')}</h2>
             <address className="mt-4 space-y-4 not-italic">
               <p className="text-small whitespace-pre-line text-paper">
@@ -87,9 +87,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper/20 pt-6 text-small text-stone">
-          <p>{t('copyright', { year, company: COMPANY.brandName })}</p>
-          <div className="flex flex-wrap items-center gap-6">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-paper/20 pt-6 text-small text-stone sm:flex-row sm:items-center">
+          <p className="text-pretty">{t('copyright', { year, company: COMPANY.brandName })}</p>
+          <div className="flex flex-wrap items-center gap-x-6">
             <ConsentReopenButton className={linkClass} />
             <ReduceMotionToggle label={t('reduceMotion')} />
           </div>

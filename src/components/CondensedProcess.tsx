@@ -113,7 +113,7 @@ export function CondensedProcess({steps, ctaLabel, ctaHref, sceneAlt}: Condensed
           })}
         </div>
 
-        <div className="mt-10 pl-10">
+        <div className="mt-10 pl-8 sm:pl-10">
           <ButtonLink href={ctaHref} variant="secondary">
             {ctaLabel}
           </ButtonLink>
